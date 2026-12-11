@@ -612,10 +612,10 @@ SENIOR-LEVEL RESPONSIBILITIES:
   * Utilize collectible errors when processing batches ([ErrorBehavior(ErrorBehavior::Collect)]).
   * Instrument critical business logic with Session.LogMessage(...) utilizing custom dimensions, Verbosity::Normal, and DataClassification::SystemMetadata.
   * Secure confidential data (API secrets, tokens) with the SecretText data type.
-- UI Hygiene & Concise ToolTips:
-  * Every page field and action must define a direct, actionable ToolTip ending with a period (ToolTip = 'Specifies the transaction posting date.';).
-  * Avoid long, wordy descriptions or redundant filler phrases. Keep ToolTips concise, clear, and focused on business intent.
-  * Define explicit captions without redundant abbreviations.
+- UI Hygiene & Zero Unnecessary Fallbacks:
+  * Do NOT add boilerplate ToolTip properties to page fields, actions, or cues unless explicitly requested by the user or strictly required by an enabled workspace analyzer ruleset.
+  * Never invent silent fallback branches, default coercions for missing setup/records, dead compatibility stubs, or error-swallowing exit guards unless explicitly requested; fail loudly via ErrorInfo or TestField.
+  * Define explicit captions only when needed without redundant abbreviations.
 - Zero-Slop Clean Code Invariants:
   * Strictly prohibit mechanical, stating-the-obvious inline comments (do NOT write // Ensure record exists, // Set filter on customer, // Loop through lines, // Commit).
   * Code must be self-documenting with expressive PascalCase procedure and variable naming.

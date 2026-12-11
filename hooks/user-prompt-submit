@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+case "$0" in
+  */*|*\\*) SCRIPT_DIR="${0%[/\\]*}" ;;
+  *) SCRIPT_DIR="." ;;
+esac
+
+ROUTER_JS="${SCRIPT_DIR}/../src/hooks/router.js"
+
+if [ ! -r "$ROUTER_JS" ]; then
+  printf '{}\n'
+  exit 0
+fi
+
+if command -v node >/dev/null 2>&1; then
+  exec node "$ROUTER_JS" --claude-hook
+fi
+
+printf '{}\n'
+exit 0

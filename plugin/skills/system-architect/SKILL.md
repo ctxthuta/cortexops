@@ -25,7 +25,7 @@ All architectural deliverables must include clear, valid Mermaid diagrams repres
 
 ## Execution Procedure
 - Analyze business requirements and R&D findings from RESEARCH_REPORT.md.
-- Establish bounded contexts following Domain-Driven Design (DDD):
+- Establish bounded contexts following Domain-Driven Design (DDD), `codebase-design` (deep modules, interface-as-test-surface, Deletion Test), and `domain-modeling` (`GLOSSARY.md` + 3-part ADR gate):
   * Domain Layer: Pure business entities, value objects, and domain events.
   * Application Layer: Command/query use cases, DTOs, and transaction orchestrators.
   * Infrastructure Layer: Database repositories, message brokers, and third-party gateways.

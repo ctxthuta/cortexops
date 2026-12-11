@@ -31,7 +31,9 @@ Authoritative skill for the Staff Security and Code Reviewer. Governs rigorous c
   * Audit thread, goroutine, async promise, and Tokio task lifecycles for deadlock risks, unbuffered channel blocks, and shared memory races.
   * Verify `std::sync::Mutex` / `RwLock` guards are never held across `.await` points in async Rust functions (prefer `tokio::sync` or scoped drops) and validate `Send`/`Sync` bounds.
   * Verify resource cleanup in defer / finally blocks and RAII `Drop` guards to prevent descriptor leaks.
-- Architectural and Clean Code Compliance:
+- Architectural, Two-Axis Review & Clean Code Compliance:
+  * Conduct separated two-axis review (`two-axis-code-review`): audit **Standards** (repository conventions, `no-comments`, `unslop`, and Fowler smells) independently from **Spec** compliance so neither axis masks the other; invoke `doubt-driven-development` (`ARTIFACT + CONTRACT` only) for critical decisions.
+  * Enforce the quality floor (`constraint-driven-development`): block new linter/type suppressions, unimplemented stubs, silent fallback shims, and weakened test assertions.
   * Verify adherence to ARCHITECTURE.md boundary contracts and DDD layers, and verify `cargo clippy --all-targets -- -D warnings` passes with zero warnings for Rust code.
   * Enforce the zero-emoji policy across all source code, comments, and log messages.
   * Confirm comments are minimized with strictly zero numbered step comments.

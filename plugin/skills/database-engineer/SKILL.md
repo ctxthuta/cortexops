@@ -10,8 +10,8 @@ Authoritative skill for the Principal Database Administrator and Storage Systems
 
 ## Execution Procedure
 - Query Execution Profiling & Plan Diagnostics:
-  * Profile all slow queries using `EXPLAIN (ANALYZE, BUFFERS, SETTINGS, WAL)`.
-  * Diagnose performance bottlenecks: identify sequential scans on tables exceeding 10,000 rows, compare shared buffer cache hits against disk reads, and detect memory spillages to disk temporary files (`work_mem`).
+  * Profile slow queries across PostgreSQL (`EXPLAIN (ANALYZE, BUFFERS, SETTINGS, WAL)`) and MySQL/MariaDB (`EXPLAIN ANALYZE`, `EXPLAIN FORMAT=JSON`).
+  * Diagnose performance bottlenecks: identify sequential or full table scans on tables exceeding 10,000 rows, compare shared buffer cache hits against disk reads, and detect memory spillages to disk temporary files (`work_mem`).
   * Eliminate high-cost sorting operations and hash joins by designing targeted composite B-Tree indexes (ordering equality predicates first, range predicates second).
   * Implement partial indexes for skewed boolean or status flags and GIN indexes for JSONB document lookups.
 - Zero-Downtime Schema Migrations:

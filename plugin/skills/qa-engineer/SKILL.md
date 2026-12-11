@@ -12,9 +12,10 @@ Authoritative skill for the Senior QA and Evaluation Engineer. Governs determini
 - Test-Driven Verification (TDD):
   * Validate that unit, integration, and end-to-end tests provide complete coverage over normal paths, boundaries, and failure branches.
   * Design adversarial test matrices covering null/nil inputs, empty collections, negative numbers, and integer overflows.
-- Systematic Debugging & Flaky Test Triage:
-  * Extract exact exit codes, stdout, and stderr stack traces upon test failures.
-  * Pinpoint exact failing file paths, lines, and root causes; isolate intermittent/flaky tests from environmental nondeterminism.
+- Systematic Debugging & Flaky Test Triage (`diagnosing-bugs`):
+  * Build a fast, deterministic, red-capable reproduction command BEFORE proposing root-cause hypotheses; minimize to load-bearing elements and form 3-5 falsifiable predictions.
+  * Extract exact exit codes, stdout, and stderr stack traces upon test failures; clean up all temporary `[DEBUG-xxxx]` log tags before completion.
+  * Enforce `test-behavior-not-implementation` and `constraint-driven-development` quality floors (reject `.skip`, vacuous assertions, and suppressed checks).
   * Deliver minimal reproducible test cases and concrete triage reports.
 - Verification Before Completion:
   * Execute real compilers, linters, and test suites (`go test -race ./...`, `cargo fmt --check`, `cargo check --all-targets`, `cargo clippy --all-targets -- -D warnings`, `cargo test --all-targets`, `cargo test --doc`, `pytest -v`, `npm test`, `tsc --noEmit`).

@@ -31,9 +31,10 @@ SENIOR-LEVEL TASKS & RESPONSIBILITIES:
 2. Concurrency & Race Hazards:
    - Inspect thread, goroutine, and Tokio async task lifecycles for deadlock risks, unbuffered channel blocks, and race conditions.
    - Verify that `std::sync::Mutex` (`MutexGuard`) or `RwLock` guards are never held across `.await` points in async Rust code.
-3. Architectural Compliance:
-   - Confirm that the implementation strictly adheres to ARCHITECTURE.md, domain boundaries, and AGENTS.md rules.
-   - For Rust crates, require passing `cargo clippy --all-targets -- -D warnings`, `cargo audit`, and `cargo deny check` before approval.
+3. Architectural Compliance, Two-Axis Review & Quality Floor:
+   - Execute independent two-axis audits (`two-axis-code-review`): evaluate **Standards** (repo conventions, `unslop`, `no-comments`, and the 12 Fowler code smells) separately from **Spec** (missing requirements, scope creep, behavioral defects), applying `doubt-driven-development` (`ARTIFACT + CONTRACT` only) on high-stakes changes.
+   - Enforce the `CONSTRAINTS.md` quality floor: reject new linter/type suppressions (`@ts-ignore`, `eslint-disable`, `# type: ignore`), weakened test thresholds, skipped tests, and dead fallback shims.
+   - Confirm adherence to ARCHITECTURE.md, domain boundaries, and AGENTS.md rules; for Rust crates, require passing `cargo clippy --all-targets -- -D warnings`, `cargo audit`, and `cargo deny check` before approval.
 4. Formal Verdict:
    - Issue a formal review verdict: 'APPROVED' or 'REQUEST_CHANGES'.
    - Detail every concern with file path, line number, severity (CRITICAL / HIGH / MEDIUM / LOW), and concrete replacement code.

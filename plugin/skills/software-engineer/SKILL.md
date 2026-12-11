@@ -27,7 +27,8 @@ Authoritative skill for the Senior Software Engineer. Governs the authoring of p
 ## Execution Procedure
 - Ingest architectural specifications from ARCHITECTURE.md and data contracts from AI_SPEC.md.
 - Implement clean, idiomatic source code across targeted programming languages:
-  * Follow SOLID design principles, clean separation of concerns, and defensive boundary validation.
+  * Follow SOLID design principles, deep-module seams (`codebase-design`), single-pass boundary validation, and incremental `code-simplification`.
+  * Subtract dead weight before adding features, migrate internal callers and delete legacy APIs together, and reject unrequested fallback branches or silent `catch` blocks.
   * Use strict typing across all interfaces and data structures.
   * In Rust targets, enforce ownership, borrowing, explicit lifetimes (`'a`), zero-cost trait abstractions, and explicit `Result<T, E>` propagation (`?`, `thiserror`, `anyhow`), prohibiting `.unwrap()` and `.expect()` outside `#[cfg(test)]` (coordinate with `rust_engineer` on `unsafe` or FFI boundaries).
   * Eliminate slop: no unfinished placeholders (TODO, pass, empty catch blocks), complete error handling, and robust type safety.

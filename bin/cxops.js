@@ -14,6 +14,8 @@ const readline = require('readline/promises');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const PLUGIN_SOURCE = path.join(ROOT_DIR, 'plugin');
+const RULES_SOURCE = path.join(ROOT_DIR, 'rules');
+const ROUTER_PATH = path.join(ROOT_DIR, 'src', 'hooks', 'router.js');
 const REQ_FILE = path.join(ROOT_DIR, 'requirements.txt');
 const VERIFY_SCRIPT = path.join(ROOT_DIR, 'verify_agents.py');
 const DASHBOARD_SCRIPT = path.join(ROOT_DIR, 'src', 'dashboard.py');
@@ -154,6 +156,65 @@ function removePluginTarget(target) {
     }
 }
 
+function getModularRuleFiles(rulesSource = RULES_SOURCE) {
+    if (!fs.existsSync(rulesSource)) {
+        return [];
+    }
+    return fs.readdirSync(rulesSource)
+        .filter(f => f.endsWith('.md'))
+        .sort()
+        .map(name => ({
+            name,
+            src: path.join(rulesSource, name),
+        }));
+}
+
+function linkRulesToDir(targetDir, label, rulesSource = RULES_SOURCE) {
+    const ruleFiles = getModularRuleFiles(rulesSource);
+    if (ruleFiles.length === 0) {
+        return 0;
+    }
+    if (!fs.existsSync(targetDir)) {
+        fs.mkdirSync(targetDir, { recursive: true });
+    }
+    let linked = 0;
+    for (const rf of ruleFiles) {
+        const dest = path.join(targetDir, rf.name);
+        removePluginTarget(dest);
+        try {
+            fs.symlinkSync(rf.src, dest, 'file');
+        } catch (_) {
+            fs.copyFileSync(rf.src, dest);
+        }
+        linked += 1;
+    }
+    if (label) {
+        console.log(`[OK] Linked ${linked} modular rule(s) to ${label}: ${targetDir}`);
+    }
+    return linked;
+}
+
+function unlinkRulesFromDir(targetDir, label, rulesSource = RULES_SOURCE) {
+    const ruleFiles = getModularRuleFiles(rulesSource);
+    if (!fs.existsSync(targetDir) || ruleFiles.length === 0) {
+        return 0;
+    }
+    let removed = 0;
+    for (const rf of ruleFiles) {
+        const dest = path.join(targetDir, rf.name);
+        try {
+            if (fs.lstatSync(dest)) {
+                removePluginTarget(dest);
+                removed += 1;
+            }
+        } catch (_) {}
+    }
+    if (removed > 0 && label) {
+        console.log(`[OK] Unlinked ${removed} modular rule(s) from ${label}: ${targetDir}`);
+    }
+    return removed;
+}
+
 function linkWorkspace(workspaceDir = process.cwd()) {
     const resolvedWs = path.resolve(workspaceDir);
     if (resolvedWs === ROOT_DIR) {
@@ -200,6 +261,9 @@ function linkWorkspace(workspaceDir = process.cwd()) {
         }
         console.log(`[OK] Installed workspace subagents for instant @ discovery: ${wsAgentsDir}`);
     }
+
+    const wsRulesDir = path.join(agentsDir, 'rules');
+    linkRulesToDir(wsRulesDir, 'workspace rules');
 }
 
 function linkPlugin(options = {}) {
@@ -263,6 +327,9 @@ function linkPlugin(options = {}) {
         }
     }
 
+    const globalRulesDir = path.join(os.homedir(), '.gemini', 'config', 'rules');
+    linkRulesToDir(globalRulesDir, 'Antigravity global rules');
+
     if (options.workspace || (options.autoWorkspace && process.cwd() !== os.homedir() && fs.existsSync(path.join(process.cwd(), '.git')))) {
         linkWorkspace(process.cwd());
     }
@@ -296,7 +363,11 @@ function unlinkPlugin(options = {}) {
         }
     }
 
+    const globalRulesDir = path.join(os.homedir(), '.gemini', 'config', 'rules');
+    unlinkRulesFromDir(globalRulesDir, 'Antigravity global rules');
+
     if (options.workspace) {
+        unlinkRulesFromDir(path.join(process.cwd(), '.agents', 'rules'), 'workspace rules');
         removePluginTarget(path.join(process.cwd(), '.agents', 'plugins', 'cortexops'));
         removePluginTarget(path.join(process.cwd(), '.agents', 'agents'));
         console.log(`[OK] Unlinked workspace customizations: ${path.join(process.cwd(), '.agents')}`);
@@ -592,6 +663,41 @@ function runDoctor() {
         console.log(`[PASS] Declarative Subagents: ${count} verified roles discovered.`);
     }
 
+    // Modular linked rules check
+    const globalRulesDir = path.join(os.homedir(), '.gemini', 'config', 'rules');
+    const sourceRules = getModularRuleFiles();
+    if (sourceRules.length > 0) {
+        const linkedCount = sourceRules.filter(rf => {
+            try {
+                return Boolean(fs.lstatSync(path.join(globalRulesDir, rf.name)));
+            } catch (_) {
+                return false;
+            }
+        }).length;
+        const ruleStatus = linkedCount === sourceRules.length ? 'PASS' : 'WARN';
+        console.log(`[${ruleStatus}] Global Linked Rules: ${linkedCount}/${sourceRules.length} rules active in ${globalRulesDir}`);
+    }
+
+    // Lifecycle auto-router hooks check
+    const pluginHooksFile = path.join(PLUGIN_SOURCE, 'hooks.json');
+    if (fs.existsSync(pluginHooksFile) && fs.existsSync(ROUTER_PATH)) {
+        console.log('[PASS] Auto-Router Hooks: Keyword & workspace auto-detection enabled (plugin/hooks.json).');
+    } else {
+        console.log('[WARN] Auto-Router Hooks: Missing plugin/hooks.json or router engine.');
+    }
+
+    // Active workspace stack auto-detection preview
+    if (fs.existsSync(ROUTER_PATH)) {
+        try {
+            const { detectWorkspaceProfiles } = require(ROUTER_PATH);
+            const profiles = detectWorkspaceProfiles([process.cwd()]);
+            if (profiles.length > 0) {
+                const summary = profiles.map(p => `${p.label} (${p.agents.join(', ')})`).join('; ');
+                console.log(`[INFO] Active Workspace Profiles: ${summary}`);
+            }
+        } catch (_) {}
+    }
+
     // Workspace customizations check
     const wsAgentsDir = path.join(process.cwd(), '.agents');
     if (fs.existsSync(wsAgentsDir)) {
@@ -694,6 +800,99 @@ async function runVersion(detailed = false) {
     console.log('='.repeat(70));
 }
 
+function runRulesCommand(subArgs = []) {
+    const subcmd = (subArgs[0] && !subArgs[0].startsWith('-')) ? subArgs[0].toLowerCase() : 'status';
+    const hasWorkspace = subArgs.includes('--workspace') || subArgs.includes('-w');
+    const globalRulesDir = path.join(os.homedir(), '.gemini', 'config', 'rules');
+    const wsRulesDir = path.join(process.cwd(), '.agents', 'rules');
+
+    if (subcmd === 'link') {
+        linkRulesToDir(globalRulesDir, 'Antigravity global rules');
+        if (hasWorkspace || (process.cwd() !== os.homedir() && fs.existsSync(path.join(process.cwd(), '.git')) && path.resolve(process.cwd()) !== ROOT_DIR)) {
+            linkRulesToDir(wsRulesDir, 'workspace rules');
+        }
+        return;
+    }
+
+    if (subcmd === 'unlink') {
+        unlinkRulesFromDir(globalRulesDir, 'Antigravity global rules');
+        if (hasWorkspace) {
+            unlinkRulesFromDir(wsRulesDir, 'workspace rules');
+        }
+        return;
+    }
+
+    const ruleFiles = getModularRuleFiles();
+    console.log('='.repeat(70));
+    console.log('CORTEXOPS MODULAR RULES REGISTRY');
+    console.log('='.repeat(70));
+    for (const rf of ruleFiles) {
+        const sizeBytes = fs.statSync(rf.src).size;
+        const globalExists = fs.existsSync(path.join(globalRulesDir, rf.name));
+        const wsExists = fs.existsSync(path.join(wsRulesDir, rf.name));
+        const globalTag = globalExists ? 'global:LINKED' : 'global:unlinked';
+        const wsTag = wsExists ? 'workspace:LINKED' : 'workspace:unlinked';
+        console.log(`  - ${rf.name.padEnd(32)} (${String(sizeBytes).padStart(5)} B)  [${globalTag} | ${wsTag}]`);
+    }
+    console.log('='.repeat(70));
+}
+
+function runRouteCommand(subArgs = []) {
+    if (!fs.existsSync(ROUTER_PATH)) {
+        console.error('[ERROR] Router engine missing at src/hooks/router.js');
+        process.exit(1);
+    }
+    const { routePrompt, buildAlertMessage } = require(ROUTER_PATH);
+    const isJson = subArgs.includes('--json');
+    let workspaceDir = process.cwd();
+    const promptParts = [];
+
+    for (let i = 0; i < subArgs.length; i += 1) {
+        const arg = subArgs[i];
+        if (arg === '--json') {
+            continue;
+        }
+        if ((arg === '--workspace' || arg === '-w') && i + 1 < subArgs.length) {
+            i += 1;
+            workspaceDir = path.resolve(subArgs[i]);
+            continue;
+        }
+        promptParts.push(arg);
+    }
+
+    const promptText = promptParts.join(' ').trim();
+    const result = routePrompt(promptText, [workspaceDir]);
+    const alert = buildAlertMessage(result, { mode: promptText ? 'prompt' : 'session' });
+
+    if (isJson) {
+        console.log(JSON.stringify({ routeResult: result, alert }, null, 2));
+        return;
+    }
+
+    console.log('='.repeat(70));
+    console.log('CORTEXOPS AUTO-ROUTER INSPECTION');
+    console.log('='.repeat(70));
+    console.log(`Workspace: ${workspaceDir}`);
+    console.log(`Prompt:    ${promptText || '(none - workspace profile scan only)'}`);
+    if (!result.hasMatch) {
+        console.log('Result:    No specialized domain or workspace profile matched.');
+        console.log('='.repeat(70));
+        return;
+    }
+    console.log(`Agents:    ${result.agents.join(', ')}`);
+    if (result.rules.length > 0) {
+        console.log(`Rules:     ${result.rules.join(', ')}`);
+    }
+    const playbooks = [...result.skills, ...result.workflows];
+    if (playbooks.length > 0) {
+        console.log(`Playbooks: ${playbooks.join(', ')}`);
+    }
+    if (alert) {
+        console.log(`Alert:     ${alert.userMarkdown}`);
+    }
+    console.log('='.repeat(70));
+}
+
 function printHelp() {
     console.log(`CortexOps Multi-Agent Framework CLI
 
@@ -708,12 +907,14 @@ Commands:
   brief                     Print factual executive briefing of active agents and bottlenecks
   sessions                  List active agent conversations across all IDEs and terminals
   sources                   Inspect registered telemetry adapters and connection health
+  rules [status|link|unlink] List or link modular engineering rules globally and per workspace
+  route "<prompt>"          Preview automatic agent, rule, and workflow triggers for a prompt
   status, dashboard         Display operational & token telemetry dashboard
   watch                     Continuously monitor the dashboard (auto-refresh)
   verify                    Verify all declarative subagent definitions
   version, -v, --version    Display framework version and check for updates
-  link                      Link Antigravity global plugin and subagents
-  unlink                    Remove Antigravity global plugin and subagents
+  link                      Link Antigravity global plugin, subagents, and modular rules
+  unlink                    Remove Antigravity global plugin, subagents, and modular rules
   update, upgrade           Update @ctxthuta/cxops to the latest release and refresh links
   help, --help, -h          Display this command reference
 
@@ -797,6 +998,12 @@ async function main() {
             unlinkPlugin({ workspace: hasWorkspace });
             break;
         }
+        case 'rules':
+            runRulesCommand(args.slice(1));
+            break;
+        case 'route':
+            runRouteCommand(args.slice(1));
+            break;
         case 'status':
         case 'dashboard':
             executePythonScript(DASHBOARD_SCRIPT, args.slice(1));
@@ -859,7 +1066,18 @@ async function main() {
     }
 }
 
-main().catch((err) => {
-    console.error(`[FATAL] ${err.message}`);
-    process.exit(1);
-});
+if (require.main === module) {
+    main().catch((err) => {
+        console.error(`[FATAL] ${err.message}`);
+        process.exit(1);
+    });
+}
+
+module.exports = {
+    getModularRuleFiles,
+    linkRulesToDir,
+    unlinkRulesFromDir,
+    linkWorkspace,
+    linkPlugin,
+    unlinkPlugin
+};

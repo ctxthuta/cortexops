@@ -49,9 +49,13 @@ cortexops/
 ├── .agents/                   # Workspace agent definitions (auto-discovered by Antigravity)
 ├── plugin/                    # Antigravity global plugin package
 │   ├── plugin.json            # Plugin manifest
+│   ├── hooks.json             # Auto-routing SessionStart & PreInvocation hooks
+│   ├── hooks/                 # Self-contained keyword & workspace router scripts
 │   ├── agents/                # Standalone subagent definitions (.md with YAML frontmatter)
 │   ├── skills/                # Operational playbooks (SKILL.md) for all specialist roles
+│   ├── workflows/             # Superpowers + incorporated rigor/review/unslop playbooks
 │   └── rules/AGENTS.md        # Global engineering guidelines & manuscript authoring rules
+├── rules/                     # Modular linkable rules (auto-dispatch, clean AL, rigor, guardrails)
 ├── src/                       # Standalone Python framework
 │   ├── dashboard.py           # Cross-platform live status & token telemetry dashboard
 │   ├── main.py                # CLI runner and interactive driver
@@ -234,7 +238,31 @@ npm run release [patch|minor|major]
 
 ---
 
-## 4. Global Agent Monitor (`cxops monitor`)
+## 4. Automatic Keyword & Workspace Routing + Modular Rules
+
+CortexOps automatically alerts and activates specialist agents, modular rules, and workflow playbooks based on prompt keywords and repository markers via lifecycle hooks (`plugin/hooks.json` in Antigravity, `hooks/hooks.json` in Claude Code) and linked rules (`cxops link` / `cxops rules`):
+
+* **Frontend & UI Prompts** (`"fix the front end"`, `"fix the UI"`, `"react"`, `"tailwind"`): Automatically activates `@frontend_engineer` (and `@uiux_designer` on layout/wireframe terms) with anti-AI-aesthetic design scales and `code-simplification`.
+* **Backend & Database Prompts** (`"database"`, `"MySQL"`, `"PostgreSQL"`, `"API"`, `"backend"`): Automatically activates `@database_engineer` and `@backend_engineer` with parameterized query rules, index verification, and boundary validation.
+* **Business Central AL Auto-Detection** (`app.json`, `*.al`, `.alpackages/`, `"AL extension"`, `"AO project"`): Automatically recognizes AL workspaces, activates `@al_developer`, and links `cortexops-al-clean-code.md` (modern namespaces, `[EventSubscriber]`, `SetLoadFields`, zero unnecessary `ToolTip`s, zero unrequested fallbacks).
+* **Incorporated Engineering Workflows (`plugin/workflows/`)**: Bundles `constraint-driven-development`, `doubt-driven-development`, `source-driven-development`, `code-simplification`, `codebase-design`, `domain-modeling`, `two-axis-code-review`, `diagnosing-bugs`, `retro`, `engineering-principles`, `unslop`, `no-comments`, `typescript-best-practices`, and `hookify-guards`.
+
+```bash
+# Link global plugin, subagents, hooks, and modular rules (~/.gemini/config/rules/):
+cxops link --workspace
+
+# Inspect or manage modular linked rules:
+cxops rules status
+cxops rules link -w
+
+# Preview automatic agent/rule triggers for any prompt or project directory:
+cxops route "fix the UI layout"
+cxops route "optimize the MySQL database query"
+```
+
+---
+
+## 5. Global Agent Monitor (`cxops monitor`)
 
 The Global Agent Monitor provides a unified, real-time terminal control plane that opens from any directory and monitors active agent tasks across Google Antigravity (App, CLI, VS Code), OpenAI Codex (CLI, VS Code), Anthropic Claude Code (CLI, VS Code), and CortexOps framework actions.
 
@@ -355,7 +383,7 @@ Execute commands via `./cx [command]` (Linux/macOS) or `.\cx.ps1 [command]` (Win
 # Continuously monitor session telemetry (auto-refresh)
 ./cx watch
 
-# Verify all 26 declarative subagents and plugin link
+# Verify all 36 declarative subagents and plugin link
 ./cx verify
 
 # Re-run installation and link global plugin

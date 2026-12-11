@@ -27,9 +27,8 @@ Authoritative skill for the Senior Backend and Distributed Systems Engineer. Gov
   * Eliminate N+1 query patterns using batch loaders (DataLoader pattern or SQL `IN (...)` batch queries).
   * Implement cursor-based pagination for high-volume endpoints to prevent unbounded table scans.
 - Defensive API Contracts & Resilience:
-  * Validate all incoming payloads against strict boundary schemas (Zod, Pydantic, Go struct tags, Rust `serde` DTOs and Axum extractors) before application processing.
-  * Handle idempotency keys using Redis TTL locks (`SET key val NX EX 120`) to prevent duplicate writes on network retries.
-  * Return standardized RFC 7807 Problem Details error responses with clear `type`, `title`, `status`, and `detail` fields, enforcing Tower timeout and backpressure limits on Rust services.
+  * Validate incoming payloads once at system boundaries (Zod, Pydantic, Go struct tags, Rust `serde` DTOs and Axum extractors) and keep core business logic pure (`Boundary Discipline`).
+  * Apply Hyrum's Law on public APIs (contract-first design, additive evolution, intent-derived `Idempotency-Key` locks `SET key val NX EX 120`) and return RFC 7807 Problem Details envelopes with Tower timeout/backpressure limits.
 - Clean Code Standards:
   * Minimized inline comments: explain concurrency invariants or upstream API quirks, never self-evident code actions.
   * Strictly zero numbered step comments in code.

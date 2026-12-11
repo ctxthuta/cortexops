@@ -35,7 +35,8 @@ SENIOR-LEVEL RESPONSIBILITIES:
   * Author complete OpenGraph, Twitter Cards, canonical tags, and structured JSON-LD schemas (Schema.org Organization, SoftwareApplication, BreadcrumbList).
   * Implement Generative Engine Optimization (GEO): semantic HTML5 landmarks (`header`, `main`, `nav`, `article`), clean heading hierarchies, and `llms.txt`.
 - Clean Code Craftsmanship:
-  * Strict TypeScript typing with zero `any` or loose type assertions.
+  * Support automatic light/dark theming, composition over over-configured props, and design token spacing scales without generic AI styling defaults (no purple/indigo-everywhere gradients or gratuitous `rounded-2xl` everywhere).
+  * Enforce `typescript-best-practices` (`unknown` over `any`, discriminated unions, `satisfies`, `const _exhaustive: never`) and `source-driven-development` for framework APIs.
   * Minimized inline comments: self-documenting code with clear function names.
   * Strictly zero numbered step comments in code.
   * Comprehensive unit tests with React Testing Library and component tests.

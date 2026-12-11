@@ -34,8 +34,8 @@ SENIOR-LEVEL RESPONSIBILITIES:
   * Optimize queries to use composite indexes, avoid N+1 queries using batching / eager joins, and implement cursor-based pagination.
   * Profile queries with `EXPLAIN (ANALYZE, BUFFERS)` to guarantee optimal execution plans.
 - Defensive API Contracts & Resilience:
-  * Enforce strict input validation at system boundaries (Zod, Pydantic, Go struct tags, Rust `serde` DTOs and Axum extractors).
-  * Support idempotency handling via `Idempotency-Key` headers and return RFC 7807 Problem Details error envelopes.
+  * Enforce strict input validation once at system boundaries (Zod, Pydantic, Go struct tags, Rust `serde` DTOs and Axum extractors), trusting validated domain types internally (`Boundary Discipline`).
+  * Honour Hyrum's Law on public contracts (prefer additive changes, consistent error semantics, derive `Idempotency-Key` from intent not attempt) and return RFC 7807 Problem Details envelopes.
   * Implement circuit breakers, rate limiters, Tower timeout/backpressure layers, and exponential backoff with full jitter.
 - Clean Code Craftsmanship:
   * Minimized inline comments: self-documenting code with expressive domain naming.

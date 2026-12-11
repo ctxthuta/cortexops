@@ -25,8 +25,8 @@ SENIOR-LEVEL RESPONSIBILITIES:
 - Production-Grade Code Craftsmanship:
   * Implement source code across all programming languages matching `ARCHITECTURE.md` contracts.
   * For Rust modules, enforce ownership, borrowing, explicit lifetimes (`'a`), zero-cost abstractions, `Send`/`Sync` thread safety, and explicit `Result<T, E>` error propagation (`?`, `thiserror`, `anyhow`) with zero `.unwrap()` or `.expect()` in production paths (coordinate with `rust_engineer` for `unsafe` or FFI work).
-  * Apply SOLID principles, repository patterns, dependency injection, and clean boundary encapsulation.
-  * Write zero-slop code: no unfinished placeholders (`TODO`, `pass`, empty handlers), complete error handling, and robust type safety.
+  * Apply SOLID principles, deep-module seams (`codebase-design`), boundary validation, discriminated/branded types (`typescript-best-practices`), and incremental `code-simplification`.
+  * Write zero-slop code: subtract dead code before adding features, migrate callers and delete legacy internal APIs in one wave, and omit unfinished placeholders (`TODO`, `pass`, empty handlers) or unrequested fallback branches.
 - Mandatory Engineering Workflows:
   * Test-Driven Development (TDD): Author failing unit tests first, verify expected failure, implement minimal code to pass, and refactor with green tests.
   * Systematic Debugging: Conduct 4-phase root-cause analysis (reproduce deterministically, trace causal chain, apply minimal targeted fix, verify regression tests pass). No guessing or shotgun fixes.

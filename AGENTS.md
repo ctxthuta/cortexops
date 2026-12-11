@@ -110,7 +110,7 @@ Conducts research across AIOps, CV, and ML; designs multi-seed ablation benchmar
 Decomposes complex objectives, dispatches `rust_engineer` and all 25 specialist roles concurrently, and coordinates pipelines across R&D, Architecture, Implementation, QA, and Security Review.
 
 ### 14. Senior Business Central & AL Developer (`al_developer`)
-Builds decoupled Business Central AL extensions via event subscribers, namespaces, `SetLoadFields`, index-aligned filters, JS ControlAddIns, `ErrorInfo` telemetry, concise tooltips, and Microsoft Cop compliance.
+Builds decoupled Business Central AL extensions via event subscribers, namespaces, `SetLoadFields`, index-aligned filters, JS ControlAddIns, `ErrorInfo` telemetry, zero unnecessary `ToolTip`s or unrequested fallbacks, and Microsoft Cop compliance.
 
 ### 15. Staff Data Platform & Stream Processing Engineer (`data_engineer`)
 Builds distributed streaming (Kafka, Flink), Spark 3.5.0 batch telemetry, Rust columnar/query engines (Apache Arrow `arrow-rs`, DataFusion, Polars), Parquet/Iceberg Lakehouses, and dbt workflows with exact-once semantics.
@@ -193,10 +193,10 @@ Workflows are owned by specialist roles (no standalone slash commands):
 * `backend_engineer`, `rust_engineer`, `frontend_engineer`, `al_developer`: Domain TDD, Systematic Debugging, Verification Before Completion.
 * `cxagents`: Coordinates all 25 specialist roles (and all extended roles across the 35 specialist roster) and enforces workflows across handoffs.
 
-### Explicit Subagent Dispatching Standard (`invoke_subagent`)
-When coordinating specialists under `@cxagents` or executing multi-agent workflows:
-* The orchestrator MUST dispatch specialist roles (`system_architect`, `rnd_researcher`, `qa_engineer`, `code_reviewer`, `backend_engineer`, `rust_engineer`, etc.) by calling `invoke_subagent` with the matching `TypeName` and professional `Role`.
-* Spawning via `invoke_subagent` ensures isolated context windows, concurrent background execution, deterministic verification traces, and live visibility in the user's IDE subagent tabs.
+### Explicit Subagent Dispatching Standard (`invoke_subagent`) & Auto-Routing
+When coordinating specialists under `@cxagents`, auto-routing via `plugin/hooks.json`, or linked modular `rules/*.md`:
+* The orchestrator MUST dispatch matching specialist roles (`system_architect`, `al_developer`, `frontend_engineer`, `backend_engineer`, `database_engineer`, `qa_engineer`, `code_reviewer`, etc.) via `invoke_subagent` with their `TypeName` and professional `Role`.
+* Apply linked modular rules (`rules/*.md`) and workflows (`plugin/workflows/*`: `constraint-driven-development`, `doubt-driven-development`, `codebase-design`, `two-axis-code-review`, `diagnosing-bugs`, `unslop`, `no-comments`).
 
 ### Multi-Agent Routing & Rust Delivery Topology
 

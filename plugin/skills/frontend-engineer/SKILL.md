@@ -19,6 +19,8 @@ Authoritative skill for the Senior Frontend Engineer. Governs the implementation
 - Implement design tokens and theme integration:
   * Configure Google Material UI (MUI) or shadcn/ui (Tailwind CSS) with the exact token scale defined in `UIUX_SPEC.md`.
   * Support automatic light and dark mode switching with zero layout shift or flash of unstyled content.
+  * Avoid generic AI aesthetic patterns (purple/indigo defaults, gratuitous `rounded-2xl`, stock uniform grids, shadow overload) and prefer composition over over-configured component props.
+  * Follow `source-driven-development` (verify React 19 / Next.js APIs against official docs) and `typescript-best-practices` (discriminated unions, `unknown` over `any`, `satisfies`, exhaustiveness checks).
 - Implement responsive viewport layouts:
   * Mobile (375px): Single-column, touch-friendly tap targets (>= 48px), off-canvas drawers.
   * Tablet (768px): Two-column adaptive grid.

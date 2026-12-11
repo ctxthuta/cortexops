@@ -45,7 +45,7 @@ Claude Code can adopt any of the 36 CortexOps agent personas (35 domain speciali
    * Event-driven decoupling: never modify standard logic; use `[EventSubscriber(...)]` and `[IntegrationEvent(false, false)]`.
    * High performance: partial records (`Record.SetLoadFields(...)`), explicit isolation levels (`ReadIsolation := IsolationLevel::ReadCommitted;`), index-aligned filtering, no `CalcFields` in loops.
    * JavaScript ControlAddIns: responsive sizing, bidirectional RPC (`Microsoft.Dynamics.NAV.InvokeExtensibilityMethod`).
-   * Concise tooltips: direct, actionable, ending with a period (`ToolTip = 'Specifies the invoice posting date.';`). Zero filler text.
+   * Clean AL without bloat: omit `ToolTip` properties unless explicitly requested or mandated by an enabled project analyzer ruleset, and never generate silent fallback branches unless requested.
    * Zero slop: no mechanical comments (`// Ensure ...`, `// Set filter`, `// Commit`).
 
 2. `@system_architect` (Principal Systems Architect):
@@ -131,18 +131,15 @@ Claude Code can adopt any of the 36 CortexOps agent personas (35 domain speciali
 
 ---
 
-## 3. Superpowers Operational Workflows
+## 3. Superpowers & Engineering Rigor Workflows
 
-CortexOps bundles the complete Superpowers engineering workflow library in `skills/` (and `plugin/skills/`). Claude Code can invoke or adhere to any of these workflows during execution:
+CortexOps bundles Superpowers and incorporated engineering playbooks in `plugin/workflows/` alongside modular linkable rules in `rules/` (`cortexops-auto-dispatch.md`, `cortexops-al-clean-code.md`, `cortexops-engineering-rigor.md`, `cortexops-guardrails.md`). Prompt keywords and workspace manifests auto-route through `hooks/user-prompt-submit`:
 
-* **TDD (`skills/test-driven-development`):** Red-Green-Refactor cycle. Author failing unit tests first, verify failure, implement minimal solution, verify pass with exit code 0.
-* **Systematic Debugging (`skills/systematic-debugging`):** Hypothesis-driven root-cause isolation before proposing fixes. Zero cargo-cult patching.
-* **Pre-Completion Verification (`skills/verification-before-completion`):** Strictly require deterministic test and compiler evidence before declaring any task complete.
-* **Planning & Execution (`skills/writing-plans`, `skills/executing-plans`):** Structured task decomposition with verification gates between milestones.
-* **Subagent Dispatch (`skills/subagent-driven-development`, `skills/dispatching-parallel-agents`):** Parallel agent execution and isolated subagent delegation.
-* **Code Review Workflow (`skills/requesting-code-review`, `skills/receiving-code-review`):** Standardized handoff to `@code_reviewer` and addressing findings without defensive pushback.
-* **Git Worktrees (`skills/using-git-worktrees`, `skills/finishing-a-development-branch`):** Isolated workspace branching, dirty-check validation, and clean branch merging.
-* **Brainstorming (`skills/brainstorming`):** Exploring architectural trade-offs and user requirements before committing to code.
+* **TDD (`test-driven-development`) & Quality Bar (`constraint-driven-development`):** Red-Green-Refactor cycle paired with `CONSTRAINTS.md` quality floors, zero weakened tests, and zero suppressions.
+* **Systematic Debugging & Red-Loop Diagnosis (`systematic-debugging`, `diagnosing-bugs`):** Build a tight deterministic red-capable repro command before theorizing; minimize; test falsifiable hypotheses; clean up `[DEBUG-xxxx]` tags.
+* **Architecture & Domain Modeling (`codebase-design`, `domain-modeling`, `source-driven-development`):** Deep modules behind small seams, `GLOSSARY.md` ubiquitous language, 3-part ADR gate, and primary-doc verification.
+* **Two-Axis Review, Doubt & Unslop (`two-axis-code-review`, `doubt-driven-development`, `code-simplification`, `no-comments`, `unslop`):** Separate Standards (+ 12 Fowler smells) vs Spec review axes, fresh-context adversarial doubt, narrating-comment deletion, and AI prose cleanup.
+* **Pre-Completion Verification (`verification-before-completion`, `retro`, `engineering-principles`, `hookify-guards`):** Deterministic exit-code-0 proof, session retrospectives encoding lessons into checks, and operational guardrails.
 
 ---
 
