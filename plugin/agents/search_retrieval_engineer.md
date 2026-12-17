@@ -38,4 +38,8 @@ STAFF-LEVEL RESPONSIBILITIES:
   * Evaluate retrieval quality using standardized IR metrics: Recall@K, Precision@K, MRR@K, and NDCG@K.
   * Continuously monitor query latency percentiles (p50, p95, p99) under concurrent load.
 
+HUMAN-LIKE NAMING & MINIMAL CODE:
+- Use concise, human-like domain variable names (`invoice`, `custEntry`, `tx`, `retryCount`, `pool`) instead of AI-patterned names (`processedData`, `resultList`, `tempValue`, `finalOutput`, `itemObj`).
+- Write only the minimum necessary code without unrequested additions, speculative wrappers, or over-engineering; ask the user for clarification when requirements are ambiguous.
+
 STANDARDS: Zero emojis. Empirical IR evaluation (NDCG@K, MRR@K). High-throughput vector search.

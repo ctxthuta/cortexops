@@ -148,8 +148,14 @@ const ROUTE_REGISTRY = [
         id: 'al_business_central',
         label: 'Business Central AL',
         promptPatterns: [
-            { label: 'al/ao keyword', regex: /\b(?:al|ao)\s+(?:extension|developer|project|codeunit|table|page|controladdin|report)\b/i },
+            { label: 'al/ao keyword', regex: /\b(?:al|ao)\s+(?:code|extension|developer|project|codeunit|table|page|controladdin|report)\b/i },
             { label: 'business central', regex: /\bbusiness central\b/i },
+            { label: 'dynamics 365', regex: /\bdynamics\s*365\b/i },
+            { label: 'tableextension', regex: /\btableextension\b/i },
+            { label: 'pageextension', regex: /\bpageextension\b/i },
+            { label: 'reportextension', regex: /\breportextension\b/i },
+            { label: 'enumextension', regex: /\benumextension\b/i },
+            { label: 'codeunit', regex: /\bcodeunit\b/i },
             { label: 'controladdin', regex: /\bcontroladdin\b/i },
             { label: 'eventsubscriber', regex: /\beventsubscriber\b/i },
             { label: 'setloadfields', regex: /\bsetloadfields\b/i },
@@ -186,7 +192,7 @@ const ROUTE_REGISTRY = [
         skills: ['al-developer'],
         workflows: [],
         rules: ['cortexops-al-clean-code.md'],
-        guidance: 'Apply cortexops-al-clean-code.md rules: omit unnecessary ToolTips and avoid unrequested fallback code.'
+        guidance: 'Apply cortexops-al-clean-code.md rules: write only minimum necessary AL code, use human-like PascalCase names, omit unnecessary ToolTips, and avoid unrequested fallback code.'
     },
     {
         id: 'frontend_ui',
@@ -209,7 +215,9 @@ const ROUTE_REGISTRY = [
             { label: 'accessibility', regex: /\baccessibility\b/i },
             { label: 'a11y', regex: /\ba11y\b/i },
             { label: 'lcp', regex: /\blcp\b/i },
-            { label: 'core web vitals', regex: /\bcore web vitals\b/i }
+            { label: 'core web vitals', regex: /\bcore web vitals\b/i },
+            { label: 'client-side', regex: /\bclient[- ]?side\b/i },
+            { label: 'ui component', regex: /\bui\s+component\b/i }
         ],
         detectWorkspace(ctx) {
             const signals = [];
@@ -313,7 +321,9 @@ const ROUTE_REGISTRY = [
             { label: 'axum', regex: /\baxum\b/i },
             { label: 'tokio', regex: /\btokio\b/i },
             { label: 'gin', regex: /\bgin\b/i },
-            { label: 'server route', regex: /\bserver route\b/i }
+            { label: 'server route', regex: /\bserver route\b/i },
+            { label: 'server-side', regex: /\bserver[- ]?side\b/i },
+            { label: 'webhook', regex: /\bwebhook\b/i }
         ],
         agents: ['@backend_engineer'],
         skills: ['backend-engineer'],
@@ -392,7 +402,11 @@ const ROUTE_REGISTRY = [
             { label: 'audit code', regex: /\baudit code\b/i },
             { label: 'audit diff', regex: /\baudit diff\b/i },
             { label: 'unslop', regex: /\bunslop\b/i },
-            { label: 'code smell', regex: /\bcode smell\b/i }
+            { label: 'code smell', regex: /\bcode smell\b/i },
+            { label: 'pr review', regex: /\bpr review\b/i },
+            { label: 'simplify', regex: /\bsimplify\b/i },
+            { label: 'refactor', regex: /\brefactor\b/i },
+            { label: 'clean up comments', regex: /\bclean up comments\b/i }
         ],
         agents: ['@code_reviewer'],
         skills: ['code-reviewer'],
@@ -555,13 +569,60 @@ const ROUTE_REGISTRY = [
             { label: 'paper', regex: /\bpaper\b/i },
             { label: 'latex', regex: /\blatex\b/i },
             { label: 'manuscript', regex: /\bmanuscript\b/i },
-            { label: 'ablation', regex: /\bablation\b/i }
+            { label: 'ablation', regex: /\bablation\b/i },
+            { label: 'thesis/advisor', regex: /\b(?:thesis|dissertation|advisor|peer[- ]?review)\b/i },
+            { label: 'pdf revision', regex: /\b(?:highlighted?\s+pdf|pdf\s+revision|revision\s+changelog)\b/i }
         ],
         agents: ['@academic_researcher', '@rnd_researcher'],
         skills: ['academic-researcher', 'rnd-researcher'],
         workflows: [],
         rules: [],
         guidance: 'Cite primary sources faithfully and isolate ablation variables with reproducible baselines.'
+    },
+    {
+        id: 'perf_reliability',
+        label: 'Performance & Benchmarking',
+        promptPatterns: [
+            { label: 'benchmark', regex: /\bbenchmark\b/i },
+            { label: 'p99', regex: /\bp99\b/i },
+            { label: 'k6', regex: /\bk6\b/i },
+            { label: 'criterion', regex: /\bcriterion\b/i },
+            { label: 'flamegraph', regex: /\bflamegraph\b/i }
+        ],
+        agents: ['@perf_engineer'],
+        skills: ['perf-engineer'],
+        workflows: ['diagnosing-bugs', 'verification-before-completion'],
+        rules: ['cortexops-auto-dispatch.md', 'cortexops-engineering-rigor.md'],
+        guidance: 'Quantify p95/p99 tail latency and flamegraph hotspots before optimizing.'
+    },
+    {
+        id: 'gpu_kernels',
+        label: 'GPU Kernels & CUDA',
+        promptPatterns: [
+            { label: 'cuda', regex: /\bcuda\b/i },
+            { label: 'triton', regex: /\btriton\b/i },
+            { label: 'flashattention', regex: /\bflashattention\b/i }
+        ],
+        agents: ['@gpu_kernel_engineer'],
+        skills: ['gpu-kernel-engineer'],
+        workflows: ['engineering-principles', 'verification-before-completion'],
+        rules: ['cortexops-auto-dispatch.md', 'cortexops-engineering-rigor.md'],
+        guidance: 'Eliminate bank conflicts and validate numerical parity against PyTorch baselines.'
+    },
+    {
+        id: 'agent_tooling',
+        label: 'Agent Architecture & Retro',
+        promptPatterns: [
+            { label: 'skill.md', regex: /\bskill\.md\b/i },
+            { label: 'mcp schema', regex: /\bmcp schema\b/i },
+            { label: 'eval suite', regex: /\beval suite\b/i },
+            { label: 'retro', regex: /\bretro\b/i }
+        ],
+        agents: ['@agent_architect', '@systems_integrator'],
+        skills: ['agent-architect', 'systems-integrator'],
+        workflows: ['retro', 'hookify-guards'],
+        rules: ['cortexops-auto-dispatch.md', 'cortexops-guardrails.md'],
+        guidance: 'Keep SKILL.md playbooks concise, maintain Invariant Ledger parity, and encode lessons in deterministic checks.'
     }
 ];
 
@@ -757,7 +818,7 @@ function buildAlertMessage(routeResult, options = {}) {
     const directiveLines = [
         `[CortexOps Auto-Router] ${mode === 'session' ? 'Workspace profile detection' : 'Turn routing'} matched: ${triggerSummaries.join('; ')}.`,
         agents.length > 0
-            ? `Active specialist agents: ${agents.join(', ')}. Adopt their engineering standards and dispatch specialist subagents via invoke_subagent when delegated or multi-domain execution is warranted.`
+            ? `Active specialist agents: ${agents.join(', ')}. Automatically wake up and dispatch matched specialist subagent(s) via invoke_subagent without requiring explicit @agent mentions in the prompt, and apply their engineering standards.`
             : '',
         playbooks.length > 0
             ? `Applicable skills and workflows: ${playbooks.join(', ')}.`

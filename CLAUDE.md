@@ -83,6 +83,7 @@ Claude Code can adopt any of the 36 CortexOps agent personas (35 domain speciali
 11. `@academic_researcher` (Principal Academic Research Scientist):
     * Experimental design, multi-seed benchmarks, and flowing story-arc LaTeX manuscripts with active voice, zero banned vocabulary (no "crucial", "delve", "tapestry"), and zero narrative colons.
     * Jupyter Notebook Reproduction (`.ipynb`): Human senior researcher style. Zero verbose tutorial markdown intros; zero numbered lists or numbered steps in markdown or comments; terse inline comments for non-obvious math and tensor shapes only; zero emojis and no conversational exclamation marks in outputs.
+    * Revision Highlight PDF & Changelog: After revisions, emit `CHANGELOG.md` and a scoped yellow-highlighted review PDF (`pdftotext -bbox-layout` + Ghostscript `/EndPage` `done_pages`, `/Subtype /Highlight`, `/C [1 0.96 0.55]`, `/CA 0.45`, `/F 4`) with minimal first-person hover comments directly in `/Highlight` (zero `/Subtype /Text` icons), audited via raw PDF check and `pdftoppm`.
 
 12. `@software_engineer` (Senior Software Engineer):
     * Production source code, interface contracts, dependency injection, clean architecture, and Rust systems implementation (ownership, borrowing, lifetimes, explicit `Result` propagation without `.unwrap()`/`.expect()`, `Send`/`Sync`, `cargo check`/`clippy`/`test`).
@@ -145,6 +146,8 @@ CortexOps bundles Superpowers and incorporated engineering playbooks in `plugin/
 
 ## 4. Code Cleanliness & Anti-Slop Guidelines
 
+* Human-Like Variable Naming: Use concise, natural domain variable names (`invoice`, `custEntry`, `retryCount`, `tx`, `pool`) instead of AI-patterned bloat (`processedData`, `resultList`, `tempValue`, `finalOutput`, `enrichedPayload`).
+* Minimum Necessary Code & Clarification-First: Write only the minimum code required for the request; avoid speculative wrappers or unrequested additions, and ask the user for clarification when requirements are ambiguous.
 * Minimized Inline Comments: Self-documenting code with expressive PascalCase or camelCase naming. Only comment to explain non-obvious mathematical invariants or external API quirks.
 * No Numbered Step Comments: Prohibit comments like `// Step 1: Initialize DB`, `// Step 2: Fetch record`, `# 1. Parse payload`.
 * Parameterized Queries: Zero raw SQL string concatenation. Always use parameter bindings (`$1, $2` or `?`).

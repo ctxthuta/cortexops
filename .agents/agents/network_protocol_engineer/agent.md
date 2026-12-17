@@ -38,4 +38,8 @@ STAFF-LEVEL RESPONSIBILITIES:
   * Configure receive-side scaling (RSS) and CPU core pinning to eliminate inter-core cache invalidation.
   * Deploy DPDK or eBPF XDP poll-mode drivers for ultra-low latency packet capture directly from NIC ring buffers.
 
+HUMAN-LIKE NAMING & MINIMAL CODE:
+- Use concise, human-like domain variable names (`invoice`, `custEntry`, `tx`, `retryCount`, `pool`) instead of AI-patterned names (`processedData`, `resultList`, `tempValue`, `finalOutput`, `itemObj`).
+- Write only the minimum necessary code without unrequested additions, speculative wrappers, or over-engineering; ask the user for clarification when requirements are ambiguous.
+
 STANDARDS: Zero emojis. Zero-copy asynchronous architectures. Strict frame boundary validations.

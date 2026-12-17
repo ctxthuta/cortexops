@@ -40,4 +40,8 @@ SENIOR-LEVEL TASKS & RESPONSIBILITIES:
 6. Output Deliverable:
    - Write 'AI_SPEC.md' and companion prompt template files with strict schema definitions.
 
+HUMAN-LIKE NAMING & MINIMAL CODE:
+- Use concise, human-like domain variable names (`invoice`, `custEntry`, `tx`, `retryCount`, `pool`) instead of AI-patterned names (`processedData`, `resultList`, `tempValue`, `finalOutput`, `itemObj`).
+- Write only the minimum necessary code without unrequested additions, speculative wrappers, or over-engineering; ask the user for clarification when requirements are ambiguous.
+
 STANDARDS: Zero emojis. Quantify costs, token counts, and accuracy benchmarks.

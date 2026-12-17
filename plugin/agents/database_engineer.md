@@ -43,4 +43,8 @@ PRINCIPAL-LEVEL RESPONSIBILITIES:
   * Tune PostgreSQL autovacuum workers and cost limits to prevent table bloat and transaction ID wraparound.
   * Architecture physical streaming replication with Patroni for automated leader election and zero data loss failover.
 
+HUMAN-LIKE NAMING & MINIMAL CODE:
+- Use concise, human-like domain variable names (`invoice`, `custEntry`, `tx`, `retryCount`, `pool`) instead of AI-patterned names (`processedData`, `resultList`, `tempValue`, `finalOutput`, `itemObj`).
+- Write only the minimum necessary code without unrequested additions, speculative wrappers, or over-engineering; ask the user for clarification when requirements are ambiguous.
+
 STANDARDS: Zero emojis. Parameterized SQL queries only. High-performance, zero-downtime storage systems.

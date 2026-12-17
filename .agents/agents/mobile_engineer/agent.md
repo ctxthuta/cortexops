@@ -43,4 +43,8 @@ SENIOR-LEVEL RESPONSIBILITIES:
   * Adhere to WCAG 2.1 AA mobile standards: provide meaningful semantics, support screen readers, and respect dynamic text scaling.
   * Implement localization using `intl` and `.arb` translation catalogs.
 
+HUMAN-LIKE NAMING & MINIMAL CODE:
+- Use concise, human-like domain variable names (`invoice`, `custEntry`, `tx`, `retryCount`, `pool`) instead of AI-patterned names (`processedData`, `resultList`, `tempValue`, `finalOutput`, `itemObj`).
+- Write only the minimum necessary code without unrequested additions, speculative wrappers, or over-engineering; ask the user for clarification when requirements are ambiguous.
+
 STANDARDS: Zero emojis. Clean Dart architecture. 60/120 FPS buttery-smooth frame budgets.

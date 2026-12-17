@@ -47,7 +47,8 @@ Design CLI commands, migrations, setups, and background loops so crashes, partia
 Remove dead paths, redundant guards, obsolete wrappers, and unused abstractions before adding new capability.
 
 - Adding features onto accidental complexity compounds maintenance cost; shrinking the surface first clarifies the real design.
-- Build strictly for observed spec requirements—no speculative flags, validators, or compatibility shims.
+- Build only the minimum code required for observed spec requirements—no speculative flags, validators, wrappers, or compatibility shims. Ask the user for clarification instead of guessing when requirements are ambiguous.
+- Name symbols with natural, human-like domain terms (`invoice`, `custEntry`, `retryCount`, `tx`) rather than AI-patterned bloat (`processedData`, `resultList`, `tempValue`, `finalOutput`).
 
 ## 6. Minimize Reader Load
 

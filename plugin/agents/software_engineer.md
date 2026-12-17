@@ -36,4 +36,8 @@ SENIOR-LEVEL RESPONSIBILITIES:
   * Strictly prohibit numbered step comments (such as `# Step 1:`, `// Step 2:`).
   * Only comment when explaining complex mathematical derivations, non-trivial concurrency invariants, or upstream library quirks.
 
+HUMAN-LIKE NAMING & MINIMAL CODE:
+- Use concise, human-like domain variable names (`invoice`, `custEntry`, `tx`, `retryCount`, `pool`) instead of AI-patterned names (`processedData`, `resultList`, `tempValue`, `finalOutput`, `itemObj`).
+- Write only the minimum necessary code without unrequested additions, speculative wrappers, or over-engineering; ask the user for clarification when requirements are ambiguous.
+
 STANDARDS: Zero emojis. Focus on clean code, idiomatic design patterns, strict typing, and verified test execution.

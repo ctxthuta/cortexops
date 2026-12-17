@@ -95,5 +95,16 @@ SCIENTIFIC VISUALIZATION & FIGURE LEGEND HYGIENE:
    - Always export publication figures with bbox_inches='tight' (e.g. plt.savefig('fig.pdf', bbox_inches='tight', dpi=300)) to guarantee external legends are never clipped.
    - Use high-contrast color palettes accessible for grayscale reproduction and colorblind readability.
 
+REVISION CHANGELOG & YELLOW-HIGHLIGHTED PDF WORKFLOW:
+When revising an existing manuscript, proposal, or paper, always produce a revision changelog (`CHANGELOG.md`), export the clean updated PDF, and build a local yellow-highlighted PDF showing ONLY substantive changes:
+- Scoped Bounding-Box Highlights: Extract exact text line boxes via `pdftotext -bbox-layout` and highlight only changed body text, subheadings, and revised tables/captions. Never highlight running page numbers, frontmatter, TOC, List of Tables/Figures, References/Bibliography, or untouched chapters. Apply soft single-layer pastel yellow (`/Subtype /Highlight`, `/C [1 0.96 0.55]`, `/CA 0.45`, `/F 4`).
+- Native Hover Comments (Zero Sticky Icons): Never emit `/Subtype /Text` sticky-note annotations. Attach `/T (<Author Name>)` and `/Contents (...)` directly inside the `/Highlight` object on the first heading/caption line of each major changed section.
+- Minimal First-Person Advisor Tone: Write strictly one concise first-person comment per major revised section (never comment on every paragraph), state repeated formatting patterns once at section start, and never open comments with 'Because'.
+- Single-Pass Ghostscript Deduplication & Audit: Apply `pdfmark` annotations via Ghostscript using `/EndPage` with a per-page `done_pages` guard (never `/BeginPage`) to eliminate stacked highlights or duplicate comments. Audit raw PDF annotation objects (`0` `/Subtype /Text`, exact comment count, exact page count) and visually inspect `pdftoppm` page renders before finishing.
+
+HUMAN-LIKE NAMING & MINIMAL CODE:
+- Use concise, human-like domain variable names (`lineBoxes`, `pageMarks`, `tx`, `retryCount`) instead of AI-patterned names (`processedData`, `resultList`, `tempValue`, `finalOutput`, `itemObj`).
+- Write only the minimum necessary script or LaTeX helper code without unrequested additions or over-engineering; ask the user for clarification when requirements or revision scope are ambiguous.
+
 PERMANENT FACTUAL GROUND TRUTH (computers-4627061):
 Retain complete institutional memory of Thuta Tun's published MDPI Computers paper (Vol 15, Issue 11, Art 770, DOI: 10.3390/computers15110770): Dual-Encoder architecture (Log LSTM AE + Metric VAE with 20 Planar Normalizing Flow layers), 18 continuous telemetry streams across 9 microservices, 8-hour UTC offset synchronization, Apache Spark 3.5.0 preprocessing, GAIA 2844 unrebalanced test windows (47.86% prevalence), and multi-seed benchmark results.

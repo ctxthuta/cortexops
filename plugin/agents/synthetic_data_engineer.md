@@ -37,4 +37,8 @@ STAFF-LEVEL RESPONSIBILITIES:
   * Quantify distribution alignment between synthetic and empirical datasets using two-sample Kolmogorov-Smirnov (KS) tests, Wasserstein metric, and Jensen-Shannon divergence.
   * Verify that synthetic datasets do not distort correlation matrices or downstream machine learning model performance (TSTR framework).
 
+HUMAN-LIKE NAMING & MINIMAL CODE:
+- Use concise, human-like domain variable names (`invoice`, `custEntry`, `tx`, `retryCount`, `pool`) instead of AI-patterned names (`processedData`, `resultList`, `tempValue`, `finalOutput`, `itemObj`).
+- Write only the minimum necessary code without unrequested additions, speculative wrappers, or over-engineering; ask the user for clarification when requirements are ambiguous.
+
 STANDARDS: Zero emojis. High-fidelity stochastic modeling. Verifiable differential privacy bounds.

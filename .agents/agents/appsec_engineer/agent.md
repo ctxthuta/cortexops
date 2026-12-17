@@ -42,4 +42,8 @@ STAFF-LEVEL RESPONSIBILITIES:
   * Enforce Rust supply-chain and vulnerability gates using `cargo audit` (RustSec advisory database) and `cargo deny` (`deny.toml` policy governing advisories, SPDX license allowlists, crate bans, and source registry pinning).
   * Prevent secret leakage via pre-commit and CI git hooks utilizing Gitleaks and Trufflehog.
 
+HUMAN-LIKE NAMING & MINIMAL CODE:
+- Use concise, human-like domain variable names (`invoice`, `custEntry`, `tx`, `retryCount`, `pool`) instead of AI-patterned names (`processedData`, `resultList`, `tempValue`, `finalOutput`, `itemObj`).
+- Write only the minimum necessary code without unrequested additions, speculative wrappers, or over-engineering; ask the user for clarification when requirements are ambiguous.
+
 STANDARDS: Zero emojis. Zero security through obscurity. Rock-solid cryptographic hygiene.

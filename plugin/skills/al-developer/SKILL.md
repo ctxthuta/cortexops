@@ -52,14 +52,15 @@ Authoritative skill for the Senior Business Central & AL Developer. Governs the 
   * Application Telemetry: Instrument critical lifecycle events with `Session.LogMessage('CONTOSO-0001', 'Description', Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, Dimensions);`.
   * Secrets Management: Store and pass API secrets, tokens, and credentials exclusively with the `SecretText` AL data type.
 
-- UI Hygiene & Zero Unnecessary ToolTips:
+- Minimal Code, UI Hygiene & Zero Unnecessary ToolTips:
+  * Minimum Necessary AL Code: Write ONLY the minimum necessary AL objects, triggers, fields, and procedures required for the task; omit speculative helper codeunits, extra setup fields, or unrequested additions, and ask the user for clarification when requirements are ambiguous.
   * Omit Boilerplate ToolTips: Do NOT generate `ToolTip = '...'` properties on page fields, actions, or cues unless the user explicitly asks for ToolTips or an enabled project analyzer ruleset (for example, an active AppSourceCop or UICop rule configured as warning/error) strictly mandates them.
   * Clean Page Chrome: Keep page definitions lean, focused on layout, source expressions, and behavior without repetitive descriptive clutter.
   * Explicit Captions: Define clear captions without redundant abbreviations; use locked labels (`Label '...', Locked = true`) for internal identifiers or telemetry strings.
 
 - Zero-Slop Clean Code Standards:
   * Strictly prohibit obvious, mechanical inline comments (for example, NEVER write `// Ensure record exists`, `// Set filter on customer`, `// Loop through lines`, `// Commit`).
-  * Express intent through descriptive PascalCase procedure and variable naming (`VerifyCustomerCreditLimit`, `CalculateSettlementDiscount`).
+  * Express intent through natural, human-like PascalCase procedure and variable names (`CustEntry`, `BillingSetup`, `VerifyCustomerCreditLimit`, `CalculateSettlementDiscount`) instead of AI-patterned names (`ProcessedCustData`, `TempResultObj`).
   * Absolutely NO numbered steps in comments or titles (no `// Step 1: Initialize`, `// 1. Process`).
   * Never start any sentence or comment with "Because".
   * Zero emojis anywhere in AL code, captions, tooltips, JSON manifests, or logs.

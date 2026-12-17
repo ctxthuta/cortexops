@@ -2,7 +2,7 @@
 
 ## Mandatory `invoke_subagent` Dispatch Protocol
 
-When a task matches a specialist domain or spans multiple disciplines, dispatch the matching specialist role via `invoke_subagent` with its exact `TypeName` rather than collapsing specialist deliverables into the root thread.
+When a prompt mentions domain keywords (frontend, UI, backend, API, database, AL/Business Central, research, review, etc.) or a workspace matches a stack manifest, immediately wake up and dispatch the matching specialist role via `invoke_subagent` using its exact `TypeName`—never wait for the user to explicitly mention `@agent` or prompt phrasing to invoke subagents.
 
 - Emit a visible dispatch notice before or alongside invocation: `[DISPATCH] Routing <scope> to <role> via invoke_subagent.`
 - Fan out independent tasks concurrently via parallel `invoke_subagent` calls when they do not share mutable write targets.
@@ -47,4 +47,4 @@ Inspect root manifests before planning or dispatching:
 1. Detect workspace files and match keywords in the tables above.
 2. Load the matching `plugin/workflows/<workflow>/SKILL.md` before authoring code or plans.
 3. Dispatch specialist roles via `invoke_subagent`, passing exact file scope, `CONSTRAINTS.md` / `GLOSSARY.md` paths if present, and verification requirements.
-4. For Business Central AL repos (`app.json` / `*.al`), always route implementation through `al_developer` and enforce partial records (`SetLoadFields`), `[EventSubscriber]` decoupling, explicit `ReadIsolation`, zero unnecessary `ToolTip` properties or unrequested fallback boilerplate, and zero mechanical comments.
+4. For Business Central AL repos (`app.json` / `*.al`), always route implementation through `al_developer` and enforce minimal necessary AL code, partial records (`SetLoadFields`), `[EventSubscriber]` decoupling, explicit `ReadIsolation`, zero unnecessary `ToolTip` properties or unrequested fallback boilerplate, human-like variable names, and zero mechanical comments.

@@ -13,8 +13,9 @@ This rule activates automatically whenever an agent operates in an AL or Busines
 
 ---
 
-## 2. UI Hygiene: Zero Boilerplate ToolTips
+## 2. Minimal Code & UI Hygiene: Zero Unnecessary Additions or ToolTips
 
+* Write ONLY the minimum necessary AL code required for the requested behavior. Never invent extra codeunits, unused setup fields, speculative helper procedures, or unrequested additions; ask the user for clarification when requirements are ambiguous.
 * Do NOT generate `ToolTip = '...'` properties on page fields, actions, or cues by default.
 * Only emit `ToolTip` properties when the user explicitly requests ToolTips or when an enabled project analyzer ruleset (such as an active AppSourceCop or UICop rule in `ruleset.json` or `AppSourceCop.json`) strictly mandates them.
 * Keep page and pageextension definitions concise and free of redundant UI chrome.
@@ -59,6 +60,7 @@ This rule activates automatically whenever an agent operates in an AL or Busines
 
 * Instrument critical execution paths with `Session.LogMessage(...)` using custom dimensions, `Verbosity::Normal`, and `DataClassification::SystemMetadata`.
 * Handle API tokens, passwords, and secrets exclusively with `SecretText`.
+* Name procedures and variables in concise, natural PascalCase matching Business Central domain terms (`CustEntry`, `SalesLine`, `BillingSetup`) instead of AI-patterned bloat (`ProcessedRecordData`, `TempResultList`, `FinalOutputBuffer`).
 * Prohibit mechanical inline comments (`// Ensure record exists`, `// Set filter on customer`, `// Loop through lines`, `// Commit`).
 * Prohibit numbered step comments or titles (`// Step 1: Initialize`, `// 1. Validate`).
 * Never start any sentence or comment with "Because".

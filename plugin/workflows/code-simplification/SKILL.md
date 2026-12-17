@@ -46,7 +46,7 @@ If any answer is unknown, read more context before editing.
 |---|---|---|
 | Control flow | 3+ nesting levels, nested ternaries, boolean flag params | Extract guard clauses / early returns; replace flags with options or distinct functions |
 | Size and cohesion | 50+ line functions mixing concerns | Split into single-purpose helpers with domain names |
-| Naming | Generic (`data`, `temp`, `item`) or misleading names (`getX` mutating state) | Rename to match domain entity and side effects |
+| Naming | Generic or AI-patterned (`processedData`, `resultList`, `tempValue`, `finalOutput`, `itemObj`) or misleading (`getX` mutating state) | Rename to concise, human-like domain terms (`invoice`, `custEntry`, `tx`, `pool`) matching side effects |
 | Redundancy | Duplicated 5+ line blocks, dead branches, single-use pass-through wrappers, redundant casts | Extract shared helper, delete dead code, inline pass-through |
 | Comments | Comments narrating "what" code does | Delete narration; retain only external quirk or non-obvious invariant notes |
 

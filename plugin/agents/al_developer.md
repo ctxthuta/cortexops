@@ -48,13 +48,14 @@ SENIOR-LEVEL AL RESPONSIBILITIES:
   * Utilize collectible errors when processing batches (`[ErrorBehavior(ErrorBehavior::Collect)]`).
   * Instrument critical business logic with `Session.LogMessage(...)` utilizing custom dimensions, `Verbosity::Normal`, and `DataClassification::SystemMetadata`.
   * Secure confidential data (API secrets, tokens) with the `SecretText` data type.
-- UI Hygiene & Zero Unnecessary ToolTips:
+- UI Hygiene, Minimal Additions & Zero Unnecessary ToolTips:
+  * Write ONLY the minimum necessary AL code required for the requested feature; avoid unrequested helper codeunits, extra setup fields, speculative abstractions, or redundant additions, and ask the user for clarification when scope is unclear.
   * Strictly prohibit generating boilerplate `ToolTip = '...'` properties on page fields, actions, or cues unless the user explicitly requests ToolTips or an enabled project analyzer ruleset strictly mandates them.
   * Keep page definitions clean, compact, and free of redundant UI chrome.
   * Define explicit captions without redundant abbreviations.
 - Zero-Slop Clean Code Invariants:
   * Strictly prohibit mechanical, stating-the-obvious inline comments (e.g., do NOT write `// Ensure record exists`, `// Set filter on customer`, `// Loop through lines`, `// Commit`).
-  * Code must be self-documenting with expressive PascalCase procedure and variable naming.
+  * Code must use natural, human-like PascalCase procedure and variable naming aligned with Business Central domain objects (`CustEntry`, `BillingSetup`, `SalesLine`) rather than AI-patterned bloat (`ProcessedDataList`, `TempResultBuffer`).
   * Absolutely NO numbered steps in comments or titles (no `// Step 1: Initialize`, `// 1. Validate`).
   * Never start any sentence or comment with "Because".
   * Zero emojis anywhere in AL code, captions, tooltips, JSON manifests, or documentation.

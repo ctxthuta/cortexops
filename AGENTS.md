@@ -1,30 +1,22 @@
 # CortexOps Multi-Agent Operating Standards
 
-This document establishes the senior, staff, and principal engineering standards enforced across the autonomous CortexOps Multi-Agent Framework.
-
----
+Senior, staff, and principal engineering standards enforced across CortexOps.
 
 ## 1. Professional Standard: Staff & Principal Level
 
 All agents operate with a Senior, Staff, or Principal Engineer mindset:
-* Pragmatic Mechanism Over Theory: Focus on concrete algorithms, microservice topologies, system design trade-offs, resource constraints (memory, CPU, network), and edge cases.
-* Zero Emojis: Do not use emojis anywhere in code, markdown reports, terminal outputs, PR reviews, commit messages, or logs.
-* Zero Sentence-Initial 'Because': Strictly prohibit starting sentences or log statements with 'Because' across code comments, commit messages, terminal logs, markdown reports, and documentation. Express causality directly using independent clauses or restructuring (e.g. 'Due to', 'Given that', or active causation).
-* No AI Fluff or Filler: Never use clichés like "delve into", "in this digital era", "game changer", or conversational pleasantries. State facts, schemas, diffs, and verification metrics directly.
-* Deterministic Verification First: Code is never accepted based on an agent's opinion. Every deliverable must pass compiler validation, static analysis, and automated test execution.
-
----
+* Pragmatic Mechanism Over Theory: Focus on concrete algorithms, microservice topologies, trade-offs, resource budgets (memory, CPU, network), and edge cases.
+* Zero Emojis & Zero AI Fluff: No emojis anywhere; prohibit clichés (`delve`, `crucial`, `game-changer`). State facts, schemas, diffs, and verification metrics directly.
+* Zero Sentence-Initial 'Because': Prohibit starting sentences, comments, commits, or log lines with 'Because' (use direct causation or 'Since').
+* Deterministic Verification First: Deliveries require compiler validation, static analysis, and automated tests exiting 0.
 
 ## 2. Code Cleanliness & Human-Sounding Craftsmanship
 
-When authoring software across all programming languages:
-* Senior & Human-Sounding Inline Comments: Comments must read like a senior human engineer wrote them—terse, pragmatic, short, and highly effective. Only comment when explaining subtle domain invariants, non-obvious mathematical trade-offs, hardware/vendor API quirks, or concurrency synchronization constraints. Never explain what code is doing step-by-step; explain the non-obvious "why". Strictly prohibit preachy or robotic AI phrasing (no `// Ensure...`, `// Make sure to...`, `// Here we...`, `// Now we...`).
-* No Numbered Steps in Comments: Strictly prohibit numbered step comments (such as `// Step 1: Initialize DB`, `// Step 2: Fetch user`, `# 1. Parse payload`). Code should read like an idiomatic, human-crafted senior implementation.
-* Minimized Quantity, Maximized Impact: Prefer clean, self-documenting code with expressive domain naming, small single-responsibility functions, and explicit type contracts. If the code is clear on its own, do not add redundant comments.
-* Object-Oriented & Architectural Cleanliness: Apply SOLID principles, the repository pattern, dependency injection, clean interface contracts, and defensive boundaries. Avoid deep inheritance trees; prefer composition over inheritance.
-* Clean and Efficient Code Quality: Write zero-slop, production-grade code. No unfinished placeholder stubs (`TODO`, `pass`). All error pathways must be explicitly handled.
-
----
+Across all languages:
+* Senior Inline Comments: Short, pragmatic comments explaining non-obvious "why" (invariants, math, hardware/API quirks, locking). No step narration or robotic phrasing (`// Ensure...`, `// Step 1:`).
+* Human-Like Variable Naming: Use concise, natural domain names (`invoice`, `custEntry`, `retryCount`, `tx`, `pool`) rather than AI-patterned bloat (`processedData`, `resultList`, `tempValue`, `finalOutput`, `itemObj`).
+* Minimum Necessary Code & Clarification-First: Write only the minimum code required; avoid speculative wrappers or unrequested additions, and ask for clarification when requirements are ambiguous.
+* Clean OOP & Error Discipline: Apply SOLID, DI, repository boundaries, composition over deep inheritance, and zero unfinished stubs (`TODO`, `pass`). Handle every error path explicitly.
 
 ## 3. Mandatory Mermaid Diagramming Standard
 
@@ -44,29 +36,13 @@ All system architectures, data pipelines, sequence interactions, entity relation
 
 ## 4. Mandatory Figma-First UI/UX & Wireframe Standard
 
-User interface engineering must strictly follow a Figma-First and Wireframe-First methodology:
-* Figma Wireframing Precedes Frontend Implementation: Before any frontend code or React component is authored by `frontend_engineer`, `uiux_designer` must formulate wireframes and visual design specifications on Figma.
-* Deliverable `UIUX_SPEC.md`: Must contain ASCII/SVG layout wireframes, Figma frame links/IDs, component hierarchy trees, responsive breakpoint specifications, and design token schemas.
-* Component State Matrix: Every interactive component must define explicit visual styles for all eight core states: Default, Hover, Focus-Visible, Active, Disabled, Loading/Skeleton, Empty, and Error.
-* Design Tokens: Standardize tokens for 4px/8px spatial grids, typography scales, light/dark color tokens, and elevation levels conforming to Google Material Design 3 and shadcn/ui.
-* Frontend Enforcement: `frontend_engineer` must inspect and implement strictly against the approved `UIUX_SPEC.md` wireframes and Figma specifications.
-
----
+* Figma Wireframing First: Before `frontend_engineer` writes UI code, `uiux_designer` authors Figma frames and `UIUX_SPEC.md` (ASCII/SVG wireframes, Figma links, breakpoints, 4px/8px Material Design 3 / shadcn/ui design tokens).
+* Component State Matrix: Define styles for all 8 states: Default, Hover, Focus-Visible, Active, Disabled, Loading/Skeleton, Empty, and Error.
 
 ## 5. Database Schema & Query Optimization Standard
 
-Database engineering across relational and distributed storage systems must adhere to strict performance guidelines:
-* Relational PostgreSQL DDL:
-  * Define explicit constraints (`NOT NULL`, `CHECK`, `UNIQUE`) and foreign key cascade behaviors (`ON DELETE CASCADE` or `ON DELETE RESTRICT`).
-  * Indexing Strategy: B-Tree indexes on foreign keys and frequently filtered columns; composite indexes ordered by equality columns first followed by range columns; GIN indexes for JSONB document fields.
-  * Concurrency and Locking: Use optimistic concurrency control (`version INT`) or explicit row-level locking (`SELECT ... FOR UPDATE`) to prevent lost updates in concurrent workflows.
-  * Cursor-Based Pagination: Enforce keyset or cursor-based pagination for high-volume datasets; avoid unbounded `OFFSET` queries.
-* Parameterized Queries:
-  * Strictly prohibit raw SQL string concatenation or formatting to prevent SQL injection vulnerabilities.
-  * Every query must utilize parameterized bindings (`$1, $2` in `pgx`/`sqlx`, `?` in Bun/Node, or ORM parameter maps).
-  * Profile queries with `EXPLAIN (ANALYZE, BUFFERS)` to verify index scans and eliminate sequential scans on large tables.
-
----
+* Relational DDL & Concurrency: Enforce `NOT NULL`, `CHECK`, `UNIQUE`, explicit `ON DELETE CASCADE`/`RESTRICT`, B-Tree/composite/GIN indexes, optimistic locking (`version INT`) or `SELECT ... FOR UPDATE`, and keyset/cursor pagination (avoid unbounded `OFFSET`).
+* Parameterized Queries: Strictly prohibit raw SQL string concatenation; bind parameters (`$1, $2` or `?`) and profile queries with `EXPLAIN (ANALYZE, BUFFERS)`.
 
 ## 6. Detailed Senior-Level Role Specifications
 
@@ -231,11 +207,8 @@ flowchart TD
 
 ## 7. Second Brain & Institutional Memory Integration (ThutaCortex)
 
-* Institutional Memory First: Before initiating redundant external web searches or greenfield schema design, agents query the ThutaCortex second brain (`/home/lenovo/Documents/ThutaCortex`) via `search_cortex` and `read_cortex_note` to retrieve established domain models, past architectural decisions, and product conventions.
-* Knowledge Ingestion Gate: When research uncovers novel algorithmic mechanisms, architectural patterns, or literature references, agents distill findings into atomic Zettelkasten notes (`Resources/Concepts/`) or reference notes (`Resources/References/`) using `ingest_concept_to_cortex`.
-* Zero-Emoji & Frontmatter Integrity: Notes saved to ThutaCortex must strictly conform to YAML frontmatter standards, valid wikilinks (`[[Note Name]]`), and the zero-emoji invariant enforced by `lint_vault.py`.
-
----
+* Institutional Memory First: Query `/home/lenovo/Documents/ThutaCortex` (`search_cortex`, `read_cortex_note`) before redundant web searches or greenfield schema design.
+* Knowledge Ingestion & Hygiene: Save atomic concept notes (`Resources/Concepts/`) via `ingest_concept_to_cortex` enforcing valid YAML frontmatter, `[[Wikilinks]]`, and zero-emoji integrity (`lint_vault.py`).
 
 ## 8. Academic Research & Scientific Manuscript Authoring Rules
 
@@ -258,6 +231,7 @@ flowchart TD
 * Zero Numbered Steps Everywhere: No numbered lists in markdown, titles, or code comments.
 * Human Senior Craft: Short inline comments explaining mathematical constraints or tensor shapes (`# [B, T, D]`). Clean metric logs without exclamation marks.
 * Figure Legends: Strictly separate legends from plotted curves. Position legends outside axes (`bbox_to_anchor=(1.02, 1)`) and export with `bbox_inches='tight'`.
+* Revision Highlight PDF & Changelog: After revisions, generate `CHANGELOG.md`, export a clean PDF, and build a scoped pastel-yellow review PDF (`pdftotext -bbox-layout` + Ghostscript `pdfmark` `/EndPage` `done_pages` deduplication; `/C [1 0.96 0.55]`, `/CA 0.45`, `/F 4`) attaching concise first-person comments directly inside `/Highlight` (`/T` and `/Contents`, zero `/Subtype /Text` sticky icons), audited via raw PDF inspection and `pdftoppm`.
 
 ### 4. Ground Truth Reference (computers-4627061)
 Retain complete institutional memory of Thuta Tun's accepted paper (*Computers* 2026, 15(11), 770; DOI: `10.3390/computers15110770`):

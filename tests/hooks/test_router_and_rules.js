@@ -83,6 +83,37 @@ function main() {
     const resAo = ROUTER.routePrompt('help with AO extension in Business Central AO project', []);
     assert.ok(resAo.agents.includes('@al_developer'), 'Must activate @al_developer on AO typo');
     assert.ok(resAo.rules.includes('cortexops-al-clean-code.md'), 'Must attach AL clean-code rule on AO typo');
+
+    const resTableExt = ROUTER.routePrompt('add a tableextension and pageextension for Dynamics 365 Customer Balance codeunit', []);
+    assert.ok(resTableExt.agents.includes('@al_developer'), 'Must activate @al_developer on AL object keywords');
+    assert.ok(resTableExt.guidance.some(g => g.includes('minimum necessary AL code')), 'AL guidance must include minimal AL code rule');
+
+    const resFe = ROUTER.routePrompt('optimize client-side button layout', []);
+    assert.ok(resFe.agents.includes('@frontend_engineer'), 'Must activate @frontend_engineer on client-side');
+
+    const resBe = ROUTER.routePrompt('add server-side webhook retry handler', []);
+    assert.ok(resBe.agents.includes('@backend_engineer'), 'Must activate @backend_engineer on server-side/webhook');
+
+    const alert = ROUTER.buildAlertMessage(resAo, { mode: 'prompt' });
+    assert.ok(alert.systemMessage.includes('without requiring explicit @agent mentions'), 'Router must direct automatic wake-up without explicit mention');
+  });
+
+  check('R03b Prompt Keyword Routing: Academic, Perf, GPU, Review & Agent Tooling', () => {
+    const resAcad = ROUTER.routePrompt('export highlighted pdf revision changelog for advisor thesis', []);
+    assert.ok(resAcad.hasMatch, 'Academic PDF highlight prompt must match');
+    assert.ok(resAcad.agents.includes('@academic_researcher'), 'Must activate @academic_researcher');
+
+    const resPerf = ROUTER.routePrompt('run k6 benchmark and inspect p99 flamegraph', []);
+    assert.ok(resPerf.agents.includes('@perf_engineer'), 'Must activate @perf_engineer');
+
+    const resGpu = ROUTER.routePrompt('optimize CUDA Triton kernel', []);
+    assert.ok(resGpu.agents.includes('@gpu_kernel_engineer'), 'Must activate @gpu_kernel_engineer');
+
+    const resReview = ROUTER.routePrompt('refactor and simplify pr review', []);
+    assert.ok(resReview.agents.includes('@code_reviewer'), 'Must activate @code_reviewer on refactor/simplify/pr review');
+
+    const resAgent = ROUTER.routePrompt('update SKILL.md and mcp schema eval suite', []);
+    assert.ok(resAgent.agents.includes('@agent_architect'), 'Must activate @agent_architect');
   });
 
   check('R04 Workspace Auto-Detection: Business Central AL & Polyglot Stacks', () => {
@@ -270,12 +301,37 @@ function main() {
     }
   });
 
-  check('R08 Clean AL Policy & Incorporated Workflows Presence', () => {
+  check('R08 Clean AL, Human Naming & Incorporated Workflows Presence', () => {
     const alAgent = fs.readFileSync(path.join(ROOT_DIR, 'plugin', 'agents', 'al_developer.md'), 'utf8').toLowerCase();
     const alRule = fs.readFileSync(path.join(ROOT_DIR, 'rules', 'cortexops-al-clean-code.md'), 'utf8').toLowerCase();
+    const rigorRule = fs.readFileSync(path.join(ROOT_DIR, 'rules', 'cortexops-engineering-rigor.md'), 'utf8').toLowerCase();
+    const acadSkill = fs.readFileSync(path.join(ROOT_DIR, 'plugin', 'skills', 'academic-researcher', 'SKILL.md'), 'utf8').toLowerCase();
     assert.ok(alAgent.includes('tooltip') && (alAgent.includes('prohibit') || alAgent.includes('do not')), 'al_developer must prohibit unnecessary ToolTips');
     assert.ok(alAgent.includes('fallback'), 'al_developer must prohibit unrequested fallbacks');
-    assert.ok(alRule.includes('tooltip') && alRule.includes('fallback'), 'AL clean-code rule must cover ToolTips and fallbacks');
+    assert.ok(alAgent.includes('minimum necessary al code'), 'al_developer must require minimum necessary AL code');
+    assert.ok(alRule.includes('tooltip') && alRule.includes('fallback') && alRule.includes('minimum necessary al code'), 'AL clean-code rule must cover ToolTips, fallbacks, and minimum AL code');
+    assert.ok(rigorRule.includes('human-like') && rigorRule.includes('clarification'), 'Engineering rigor rule must enforce human-like naming and clarification-first');
+    assert.ok(acadSkill.includes('pdftotext -bbox-layout') && acadSkill.includes('done_pages') && acadSkill.includes('/subtype /highlight'), 'academic-researcher skill must embed scoped PDF highlight workflow');
+
+    const agentsRoot = fs.readFileSync(path.join(ROOT_DIR, 'AGENTS.md'));
+    const agentsMirror = fs.readFileSync(path.join(ROOT_DIR, 'plugin', 'rules', 'AGENTS.md'));
+    assert.ok(agentsRoot.equals(agentsMirror), 'AGENTS.md and plugin/rules/AGENTS.md must remain byte-identical');
+    assert.ok(agentsRoot.length <= 24000, `AGENTS.md must remain <= 24000 bytes (got ${agentsRoot.length})`);
+
+    const agentFiles = fs.readdirSync(path.join(ROOT_DIR, 'plugin', 'agents')).filter(f => f.endsWith('.md'));
+    assert.strictEqual(agentFiles.length, 36, 'Must maintain 36 plugin agents');
+    for (const file of agentFiles) {
+      const role = file.replace(/\.md$/, '');
+      const pluginAgent = fs.readFileSync(path.join(ROOT_DIR, 'plugin', 'agents', file), 'utf8');
+      const localMirror = fs.readFileSync(path.join(ROOT_DIR, '.agents', 'agents', role, 'agent.md'), 'utf8');
+      assert.strictEqual(pluginAgent, localMirror, `Agent mirror diverged: ${role}`);
+      assert.ok(pluginAgent.toLowerCase().includes('human-like') || pluginAgent.toLowerCase().includes('minimum necessary'), `Agent missing human-like/minimal rule: ${role}`);
+      assert.strictEqual(/^[ \t#>*0-9.-]*Because\b/m.test(pluginAgent), false, `Sentence-initial Because found in ${file}`);
+    }
+
+    const personasSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'agents', 'personas.py'), 'utf8');
+    assert.ok(personasSrc.includes('HUMAN-LIKE NAMING & MINIMAL CODE'), 'personas.py must enforce human-like naming & minimal code');
+    assert.ok(personasSrc.includes('without requiring explicit @agent mentions'), 'CXAGENTS_INSTRUCTIONS must include automatic prompt-keyword wake-up');
 
     const incorporatedWorkflows = [
       'constraint-driven-development',
