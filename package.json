@@ -1,6 +1,6 @@
 {
   "name": "@ctxthuta/cxops",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "CortexOps Multi-Agent Framework with Superpowers: Autonomous engineering operating system across Google Antigravity, Claude Code, and OpenAI Codex.",
   "main": "bin/cxops.js",
   "bin": {
@@ -19,7 +19,7 @@
     "verify": "node ./bin/cxops.js verify",
     "doctor": "node ./bin/cxops.js doctor",
     "monitor": "node ./bin/cxops.js monitor",
-    "test": "node tests/monitor/test_agentmon.js && node tests/hooks/test_router_and_rules.js",
+    "test": "node tests/monitor/test_agentmon.js && node tests/hooks/test_router_and_rules.js && node tests/git/test_pr_ops.js",
     "version": "node ./bin/cxops.js version",
     "update": "node ./bin/cxops.js update",
     "upgrade": "node ./bin/cxops.js update",
@@ -47,7 +47,10 @@
     "tokio",
     "axum",
     "ebpf",
-    "systems-programming"
+    "systems-programming",
+    "seo",
+    "lighthouse",
+    "git-governance"
   ],
   "author": "Thuta Tun <thutatun533@gmail.com> (https://github.com/ctxthuta)",
   "license": "MIT",

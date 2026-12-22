@@ -11,12 +11,13 @@ Integrated with the [ThutaCortex](file:///home/lenovo/Documents/ThutaCortex) sec
 ```text
 [Lead Technical Product Manager & Engineering Director] (Root Agent)
   │
-  ├── [Collective Swarm Orchestrator (@cxagents)]                      ── Multi-agent collective swarm orchestrator (25 specialists)
+  ├── [Collective Swarm Orchestrator (@cxagents)]                      ── Multi-agent collective swarm orchestrator (36 specialists)
   ├── [Principal Academic Researcher (@academic_researcher)]           ── Literature synthesis, experiment design, story-arc manuscripts
   ├── [Staff R&D Research Engineer (@rnd_researcher)]                  ── Academic search (arXiv), PDF analysis, web blogs
   ├── [Principal Systems Architect (@system_architect)]                ── Microservices, DDD, PostgreSQL DDL, Rust crate/FFI ABI contracts
   ├── [Senior UI/UX Engineer & Technologist (@uiux_designer)]          ── Wireframes, design tokens, Figma maps, WCAG AA
   ├── [Senior Frontend Engineer (@frontend_engineer)]                  ── Next.js, Material UI, TanStack, shadcn, SEO/GEO
+  ├── [Staff SEO & Lighthouse Engineer (@seo_lighthouse_engineer)]     ── 100/100/100/100 Lighthouse, SERP Sitelinks, JSON-LD, live standards
   ├── [Senior Mobile Application Engineer (@mobile_engineer)]          ── Flutter & Dart, offline-first sync (Drift/Isar), platform channels
   ├── [Senior Backend Engineer (@backend_engineer)]                    ── Go Gin, Rust (Tokio/Axum/Tower/sqlx), Bun Express, Fastify, NestJS, Python
   ├── [Staff Rust Systems & Backend Engineer (@rust_engineer)]         ── Memory-safe Rust, Tokio/Axum, sqlx, C FFI, Aya/libbpf-rs
@@ -243,6 +244,8 @@ npm run release [patch|minor|major]
 CortexOps automatically alerts and activates specialist agents, modular rules, and workflow playbooks based on prompt keywords and repository markers via lifecycle hooks (`plugin/hooks.json` in Antigravity, `hooks/hooks.json` in Claude Code) and linked rules (`cxops link` / `cxops rules`):
 
 * **Frontend & UI Prompts** (`"fix the front end"`, `"fix the UI"`, `"react"`, `"tailwind"`): Automatically activates `@frontend_engineer` (and `@uiux_designer` on layout/wireframe terms) with anti-AI-aesthetic design scales and `code-simplification`.
+* **Web, Landing Page, SEO & Lighthouse Prompts** (`"landing page"`, `"website"`, `"seo"`, `"lighthouse"`, `"sitelinks"`): Automatically activates `@seo_lighthouse_engineer` (and `@frontend_engineer`) with `seo-lighthouse-100` and `cortexops-web-seo-lighthouse.md` to target 100/100/100/100 Lighthouse scores, Google SERP Sitelinks architecture, and live standards updates.
+* **Git, Pull Request & Merge Prompts** (`"pull request"`, `"merge"`, `"rebase"`, `"git hook"`, `"pr template"`): Automatically activates `@code_reviewer`, `@devops_engineer`, and `@software_engineer` with `git-pr-merge-mastery` and `cortexops-git-pr-governance.md`.
 * **Backend & Database Prompts** (`"database"`, `"MySQL"`, `"PostgreSQL"`, `"API"`, `"backend"`): Automatically activates `@database_engineer` and `@backend_engineer` with parameterized query rules, index verification, and boundary validation.
 * **Business Central AL Auto-Detection** (`app.json`, `*.al`, `.alpackages/`, `"AL extension"`, `"AO project"`): Automatically recognizes AL workspaces, activates `@al_developer`, and links `cortexops-al-clean-code.md` (modern namespaces, `[EventSubscriber]`, `SetLoadFields`, zero unnecessary `ToolTip`s, zero unrequested fallbacks).
 * **Incorporated Engineering Workflows (`plugin/workflows/`)**: Bundles `constraint-driven-development`, `doubt-driven-development`, `source-driven-development`, `code-simplification`, `codebase-design`, `domain-modeling`, `two-axis-code-review`, `diagnosing-bugs`, `retro`, `engineering-principles`, `unslop`, `no-comments`, `typescript-best-practices`, and `hookify-guards`.
@@ -307,7 +310,7 @@ cxops monitor --no-color --no-motion
 
 ### Mode A: Native Antigravity Subagents (No External API Key Required)
 When working inside Google Antigravity (IDE or CLI):
-- All 36 agents (35 specialists plus `@cxagents`) are loaded globally via the linked plugin (`~/.gemini/config/plugins/cortexops`) and locally in `.agents/`.
+- All 37 agents (36 specialists plus `@cxagents`) are loaded globally via the linked plugin (`~/.gemini/config/plugins/cortexops`) and locally in `.agents/`.
 - Subagents execute directly through Antigravity's authenticated session.
 - Mention individual specialists directly (`@rust_engineer`, `@backend_engineer`, `@system_architect`, `@code_reviewer`), or mention `@cxagents` to mobilize the entire relevant team concurrently.
 
@@ -383,8 +386,14 @@ Execute commands via `./cx [command]` (Linux/macOS) or `.\cx.ps1 [command]` (Win
 # Continuously monitor session telemetry (auto-refresh)
 ./cx watch
 
-# Verify all 36 declarative subagents and plugin link
+# Verify all 37 declarative subagents and plugin link
 ./cx verify
+
+# Run Git/PR preflight, inspect merge-base scope, or generate PR body draft
+cxops git preflight
+cxops git scope
+cxops git pr-draft
+cxops git init-hooks
 
 # Re-run installation and link global plugin
 ./cx install

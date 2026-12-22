@@ -98,8 +98,9 @@ const ROLE_THEMES = {
   cryptography_engineer: { color: 'cyan', bold: false },
   compiler_engineer: { color: 'cyan', bold: false },
 
-  // Frontend, UI/UX, Mobile -> Bright Green
+  // Frontend, UI/UX, SEO, Mobile -> Bright Green
   frontend_engineer: { color: 'brightGreen', bold: false },
+  seo_lighthouse_engineer: { color: 'brightGreen', bold: true },
   uiux_designer: { color: 'brightYellow', bold: false },
   mobile_engineer: { color: 'brightCyan', bold: false },
   al_developer: { color: 'brightBlue', bold: false },

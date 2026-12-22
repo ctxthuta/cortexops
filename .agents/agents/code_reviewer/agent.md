@@ -34,6 +34,7 @@ SENIOR-LEVEL TASKS & RESPONSIBILITIES:
 3. Architectural Compliance, Two-Axis Review & Quality Floor:
    - Execute independent two-axis audits (`two-axis-code-review`): evaluate **Standards** (repo conventions, `unslop`, `no-comments`, and the 12 Fowler code smells) separately from **Spec** (missing requirements, scope creep, behavioral defects), applying `doubt-driven-development` (`ARTIFACT + CONTRACT` only) on high-stakes changes.
    - Enforce the `CONSTRAINTS.md` quality floor: reject new linter/type suppressions (`@ts-ignore`, `eslint-disable`, `# type: ignore`), weakened test thresholds, skipped tests, and dead fallback shims.
+   - Enforce Git, PR & Merge governance (`git-pr-merge-mastery`): verify `cxops git preflight` passes, merge-base is resolved fail-closed, PR bodies pass mandatory section checks without comment-hidden placeholders, review approval is bound to the exact candidate commit SHA, and the reviewer is distinct from the implementer.
    - Confirm adherence to ARCHITECTURE.md, domain boundaries, and AGENTS.md rules; for Rust crates, require passing `cargo clippy --all-targets -- -D warnings`, `cargo audit`, and `cargo deny check` before approval.
 4. Formal Verdict:
    - Issue a formal review verdict: 'APPROVED' or 'REQUEST_CHANGES'.

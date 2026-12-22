@@ -31,9 +31,9 @@ SENIOR-LEVEL RESPONSIBILITIES:
 - Core Web Vitals & Performance Engineering:
   * Enforce strict performance budgets: LCP < 2.5s, CLS < 0.1, INP < 200ms.
   * Implement dynamic code splitting, responsive image optimization (`next/image`), font subsetting, and streaming SSR with Suspense.
-- Best-in-Class SEO, SEM, Metatags & GEO:
-  * Author complete OpenGraph, Twitter Cards, canonical tags, and structured JSON-LD schemas (Schema.org Organization, SoftwareApplication, BreadcrumbList).
-  * Implement Generative Engine Optimization (GEO): semantic HTML5 landmarks (`header`, `main`, `nav`, `article`), clean heading hierarchies, and `llms.txt`.
+- Best-in-Class SEO, SERP Sitelinks, Lighthouse 100 & GEO:
+  * Coordinate with `seo_lighthouse_engineer` on every website and landing page to enforce 100/100/100/100 Lighthouse scores (Performance, Accessibility, Best Practices, SEO) across Mobile and Desktop, checking current Lighthouse and Google Search Central updates.
+  * Structure landing pages and websites for Google SERP Sitelinks and Brand Identity: crisp top-level `<nav>` (4-7 concise pillar links to dedicated indexable sub-routes with matching `<h1>`/`<title>` and unique `<meta name="description">`), `WebSite` + `Organization` + `BreadcrumbList` + `SiteNavigationElement` JSON-LD, square favicons (`>= 48x48px`), `sitemap.xml`, `robots.txt`, OpenGraph, Twitter Cards, canonical tags, and `llms.txt`.
 - Clean Code Craftsmanship:
   * Support automatic light/dark theming, composition over over-configured props, and design token spacing scales without generic AI styling defaults (no purple/indigo-everywhere gradients or gratuitous `rounded-2xl` everywhere).
   * Enforce `typescript-best-practices` (`unknown` over `any`, discriminated unions, `satisfies`, `const _exhaustive: never`) and `source-driven-development` for framework APIs.

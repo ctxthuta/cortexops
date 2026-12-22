@@ -16,6 +16,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const PLUGIN_SOURCE = path.join(ROOT_DIR, 'plugin');
 const RULES_SOURCE = path.join(ROOT_DIR, 'rules');
 const ROUTER_PATH = path.join(ROOT_DIR, 'src', 'hooks', 'router.js');
+const GIT_OPS_PATH = path.join(ROOT_DIR, 'src', 'git', 'pr_ops.js');
 const REQ_FILE = path.join(ROOT_DIR, 'requirements.txt');
 const VERIFY_SCRIPT = path.join(ROOT_DIR, 'verify_agents.py');
 const DASHBOARD_SCRIPT = path.join(ROOT_DIR, 'src', 'dashboard.py');
@@ -893,6 +894,137 @@ function runRouteCommand(subArgs = []) {
     console.log('='.repeat(70));
 }
 
+function readCliFlag(args, flag) {
+    const idx = args.indexOf(flag);
+    if (idx !== -1 && idx + 1 < args.length) {
+        return args[idx + 1];
+    }
+    return '';
+}
+
+function runGitCommand(subArgs = []) {
+    if (!fs.existsSync(GIT_OPS_PATH)) {
+        console.error('[ERROR] Git governance module missing at src/git/pr_ops.js');
+        process.exit(1);
+    }
+    const prOps = require(GIT_OPS_PATH);
+    const subcmd = (subArgs[0] && !subArgs[0].startsWith('-')) ? subArgs[0].toLowerCase() : 'preflight';
+    const isJson = subArgs.includes('--json');
+    const baseRef = readCliFlag(subArgs, '--base');
+    const cwd = readCliFlag(subArgs, '--repo') ? path.resolve(readCliFlag(subArgs, '--repo')) : process.cwd();
+
+    if (subcmd === 'scope') {
+        const base = prOps.resolveMergeBase(cwd, baseRef);
+        const scope = base.kind === 'resolved'
+            ? prOps.classifyLandedCommits(cwd, base.sha, 'HEAD')
+            : { scope: 'full', reason: `merge base unresolved (${base.triedRefs.join(', ')})`, commitsCount: 0, touchedPaths: [] };
+        if (isJson) {
+            console.log(JSON.stringify({ base, ...scope }, null, 2));
+        } else {
+            console.log(`scope=${scope.scope} base=${base.kind === 'resolved' ? `${base.ref}@${base.sha.slice(0, 10)}` : 'unresolved'} commits=${scope.commitsCount} reason=${scope.reason}`);
+        }
+        process.exit(base.kind === 'resolved' ? 0 : 1);
+    }
+
+    if (subcmd === 'pr-draft') {
+        try {
+            process.stdout.write(prOps.generatePrDraft(cwd, baseRef));
+            process.exit(0);
+        } catch (err) {
+            console.error(`[ERROR] ${err.message}`);
+            process.exit(1);
+        }
+    }
+
+    if (subcmd === 'verify-pr') {
+        const bodyPath = readCliFlag(subArgs, '--body');
+        if (!bodyPath || !fs.existsSync(bodyPath)) {
+            console.error('[ERROR] --body <file> is required and must exist.');
+            process.exit(1);
+        }
+        const failures = prOps.validatePrBody(fs.readFileSync(bodyPath, 'utf8'));
+        if (isJson) {
+            console.log(JSON.stringify({ ok: failures.length === 0, failures }, null, 2));
+        } else if (failures.length === 0) {
+            console.log('[PASS] Pull request body passed mandatory section and comment-strip checks.');
+        } else {
+            for (const f of failures) {
+                console.error(`[FAIL] ${f.section}: ${f.reason}`);
+            }
+        }
+        process.exit(failures.length === 0 ? 0 : 1);
+    }
+
+    if (subcmd === 'verify-head') {
+        const claimed = subArgs[1] && !subArgs[1].startsWith('-') ? subArgs[1] : readCliFlag(subArgs, '--sha');
+        try {
+            const verdict = prOps.verifyHeadBinding(cwd, claimed);
+            if (isJson) {
+                console.log(JSON.stringify(verdict, null, 2));
+            } else if (verdict.agrees) {
+                console.log(`[PASS] Verified ${verdict.isMergeRef ? 'merge second parent' : 'HEAD'} matches ${verdict.boundHead}`);
+            } else {
+                console.error(`[FAIL] ${verdict.reason}`);
+            }
+            process.exit(verdict.agrees ? 0 : 1);
+        } catch (err) {
+            console.error(`[FAIL] ${err.message}`);
+            process.exit(1);
+        }
+    }
+
+    if (subcmd === 'init-hooks') {
+        try {
+            const res = prOps.installGitHooks(cwd, { force: subArgs.includes('--force') });
+            if (isJson) {
+                console.log(JSON.stringify(res, null, 2));
+            } else {
+                console.log(`[OK] Hooks dir: ${res.hooksDir}`);
+                console.log(`     Installed: ${res.installed.length ? res.installed.join(', ') : 'none'}`);
+                if (res.skipped.length > 0) {
+                    console.log(`     Skipped existing (pass --force to overwrite): ${res.skipped.join(', ')}`);
+                }
+            }
+            process.exit(0);
+        } catch (err) {
+            console.error(`[ERROR] ${err.message}`);
+            process.exit(1);
+        }
+    }
+
+    const prBodyFile = readCliFlag(subArgs, '--pr-body');
+    const report = prOps.runPreflight(cwd, {
+        base: baseRef,
+        prBodyFile: prBodyFile ? path.resolve(prBodyFile) : '',
+        allowMain: subArgs.includes('--allow-main'),
+        strict: subArgs.includes('--strict')
+    });
+
+    if (isJson) {
+        console.log(JSON.stringify(report, null, 2));
+    } else {
+        console.log('='.repeat(70));
+        console.log('CORTEXOPS GIT & PR PREFLIGHT');
+        console.log('='.repeat(70));
+        console.log(`Branch:   ${report.branch || '(detached)'}`);
+        console.log(`Base:     ${report.base.kind === 'resolved' ? `${report.base.ref} (${report.base.sha.slice(0, 10)})` : 'UNRESOLVED'}`);
+        if (report.classification) {
+            console.log(`Scope:    ${report.classification.scope} (${report.classification.commitsCount} commits, ${report.changedFilesCount} files)`);
+        }
+        for (const warn of report.warnings) {
+            console.log(`[WARN] ${warn}`);
+        }
+        for (const blk of report.blockers) {
+            console.log(`[FAIL] ${blk}`);
+        }
+        if (report.ok) {
+            console.log('[PASS] Preflight checks passed.');
+        }
+        console.log('='.repeat(70));
+    }
+    process.exit(report.ok ? 0 : 1);
+}
+
 function printHelp() {
     console.log(`CortexOps Multi-Agent Framework CLI
 
@@ -909,6 +1041,7 @@ Commands:
   sources                   Inspect registered telemetry adapters and connection health
   rules [status|link|unlink] List or link modular engineering rules globally and per workspace
   route "<prompt>"          Preview automatic agent, rule, and workflow triggers for a prompt
+  git <subcommand>          Git, PR & merge gates (preflight, scope, pr-draft, verify-pr, verify-head, init-hooks)
   status, dashboard         Display operational & token telemetry dashboard
   watch                     Continuously monitor the dashboard (auto-refresh)
   verify                    Verify all declarative subagent definitions
@@ -1003,6 +1136,10 @@ async function main() {
             break;
         case 'route':
             runRouteCommand(args.slice(1));
+            break;
+        case 'git':
+        case 'pr':
+            runGitCommand(args.slice(1));
             break;
         case 'status':
         case 'dashboard':

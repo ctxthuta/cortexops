@@ -114,6 +114,20 @@ function main() {
 
     const resAgent = ROUTER.routePrompt('update SKILL.md and mcp schema eval suite', []);
     assert.ok(resAgent.agents.includes('@agent_architect'), 'Must activate @agent_architect');
+
+    const resSeo = ROUTER.routePrompt('create a landing page website with lighthouse 100 seo and google sitelinks', []);
+    assert.ok(resSeo.hasMatch, 'Landing page SEO/Lighthouse prompt must match');
+    assert.ok(resSeo.agents.includes('@seo_lighthouse_engineer'), 'Must activate @seo_lighthouse_engineer');
+    assert.ok(resSeo.agents.includes('@frontend_engineer'), 'Must activate @frontend_engineer for landing page');
+    assert.ok(resSeo.workflows.includes('seo-lighthouse-100'), 'Must attach seo-lighthouse-100 workflow');
+    assert.ok(resSeo.rules.includes('cortexops-web-seo-lighthouse.md'), 'Must attach web SEO/Lighthouse rule');
+
+    const resGit = ROUTER.routePrompt('prepare pull request merge and pre-commit git hook', []);
+    assert.ok(resGit.hasMatch, 'Git PR/Merge prompt must match');
+    assert.ok(resGit.agents.includes('@code_reviewer'), 'Must activate @code_reviewer for PR/merge');
+    assert.ok(resGit.agents.includes('@devops_engineer'), 'Must activate @devops_engineer for git hooks/CI');
+    assert.ok(resGit.workflows.includes('git-pr-merge-mastery'), 'Must attach git-pr-merge-mastery workflow');
+    assert.ok(resGit.rules.includes('cortexops-git-pr-governance.md'), 'Must attach git PR governance rule');
   });
 
   check('R04 Workspace Auto-Detection: Business Central AL & Polyglot Stacks', () => {
@@ -319,7 +333,7 @@ function main() {
     assert.ok(agentsRoot.length <= 24000, `AGENTS.md must remain <= 24000 bytes (got ${agentsRoot.length})`);
 
     const agentFiles = fs.readdirSync(path.join(ROOT_DIR, 'plugin', 'agents')).filter(f => f.endsWith('.md'));
-    assert.strictEqual(agentFiles.length, 36, 'Must maintain 36 plugin agents');
+    assert.strictEqual(agentFiles.length, 37, 'Must maintain 37 plugin agents');
     for (const file of agentFiles) {
       const role = file.replace(/\.md$/, '');
       const pluginAgent = fs.readFileSync(path.join(ROOT_DIR, 'plugin', 'agents', file), 'utf8');
@@ -347,7 +361,9 @@ function main() {
       'unslop',
       'no-comments',
       'typescript-best-practices',
-      'hookify-guards'
+      'hookify-guards',
+      'seo-lighthouse-100',
+      'git-pr-merge-mastery'
     ];
     for (const wf of incorporatedWorkflows) {
       const wfPath = path.join(ROOT_DIR, 'plugin', 'workflows', wf, 'SKILL.md');

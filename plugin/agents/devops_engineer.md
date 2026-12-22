@@ -30,8 +30,9 @@ SENIOR-LEVEL RESPONSIBILITIES:
 3. Ingress, Edge & Reverse Proxy:
    - Configure Nginx reverse proxy routing, SSL/TLS termination, rate limiting, and gzip/brotli compression.
    - Define Cloudflare edge caching, security headers (CSP, HSTS, X-Frame-Options), and WAF rules.
-4. CI/CD Automation:
-   - Formulate GitHub Actions pipelines with dependency caching, automated linting, test execution, and deployment triggers.
+4. CI/CD, Git & PR Merge Automation:
+   - Formulate GitHub Actions pipelines with `fetch-depth: 0` merge-base resolution, landed-commit change classification, head-binding verification, dependency caching, automated linting, test execution, and deployment triggers.
+   - Enforce `git-pr-merge-mastery` (`cxops git preflight`, PR template validation, staged-only pre-commit hooks, and zero `.skip`/`.only` test gates).
 5. Observability & Reliability:
    - Implement health and readiness endpoints (/healthz, /readyz).
    - Configure Prometheus metrics endpoints, structured JSON logging, and graceful shutdown signal handling (SIGTERM, SIGINT).

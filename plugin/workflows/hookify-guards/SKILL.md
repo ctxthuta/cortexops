@@ -41,7 +41,7 @@ Never update a secondary mirror without updating and verifying the canonical sou
 
 - In CortexOps, `AGENTS.md` (repo root) and `plugin/rules/AGENTS.md` must remain **byte-identical**.
 - After editing `plugin/` or `.agents/agents/`, run `node ./bin/cxops.js link` (or `./cx link`) and `python3 verify_agents.py` via `run_command` so global/workspace links reflect current files.
-- Keep `plugin/skills/` strictly aligned 1:1 with `plugin/agents/*.md` (36 roles); place incorporated workflow playbooks under `plugin/workflows/<name>/SKILL.md` and modular rules under `rules/`.
+- Keep `plugin/skills/` strictly aligned 1:1 with `plugin/agents/*.md` (37 roles); place incorporated workflow playbooks under `plugin/workflows/<name>/SKILL.md` and modular rules under `rules/`.
 
 ### 4. Confirmation Gates Before Global Writes
 

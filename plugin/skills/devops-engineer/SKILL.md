@@ -19,9 +19,9 @@ Authoritative skill for the Senior DevOps and Site Reliability Engineer. Governs
 - Ingress Gateway & Edge Configuration:
   * Configure Nginx reverse proxies with SSL/TLS termination, rate limiting, and gzip/brotli compression.
   * Set up Cloudflare edge caching, CDN rules, and security headers (CSP, HSTS, X-Content-Type-Options).
-- CI/CD Automation:
-  * Author GitHub Actions workflows (`.github/workflows/*.yml`) with deterministic dependency caching.
-  * Enforce automated linting, test execution, container image scanning (Trivy), and deployment stages.
+- CI/CD, Git & PR Merge Automation:
+  * Author GitHub Actions workflows (`.github/workflows/*.yml`) with `fetch-depth: 0` merge-base resolution, landed-commit scope classification, exact head-binding checks, and deterministic dependency caching.
+  * Enforce automated linting, test execution, `cxops git preflight`, PR template validation, container image scanning (Trivy), and deployment stages.
 - Observability & Health Probes:
   * Implement `/healthz` (liveness) and `/readyz` (readiness) endpoints with upstream dependency checks.
   * Expose Prometheus metrics endpoints (`/metrics`) and configure structured JSON logging.

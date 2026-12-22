@@ -157,17 +157,21 @@ Maintains the centralized Invariant Ledger (`INVARIANT_LEDGER.md`), conducts pre
 ### 37. Staff Agent Systems Architect & Meta-Agent Engineer (`agent_architect`)
 Designs, scaffolds, and evaluates autonomous multi-agent systems, skill playbooks (`SKILL.md`), persona contracts, custom tools, MCP integrations, and eval suites. Deliverables: `AGENT_SPEC.md`, `EVAL_REPORT.md`.
 
+### 38. Staff SEO, SERP & Lighthouse Performance Engineer (`seo_lighthouse_engineer`)
+Enforces 100/100/100/100 Lighthouse scores, Core Web Vitals, Google Search SERP Sitelinks & Site Name architecture (`WebSite`/`Organization`/`BreadcrumbList` JSON-LD, top-level `<nav>` hub routes, `sitemap.xml`, `robots.txt`, `>= 48x48px` favicons), and live Lighthouse/Search Central updates. Deliverable: `SEO_LIGHTHOUSE_REPORT.md`.
+
 ### Role-to-Workflow Association Matrix
 Workflows are owned by specialist roles (no standalone slash commands):
-* `software_engineer`: TDD (red-green-refactor), Systematic Debugging, Executing Plans, Verification Before Completion, Branch Finalization.
+* `software_engineer`: TDD (red-green-refactor), Systematic Debugging, Executing Plans, Verification Before Completion, Branch Finalization, `git-pr-merge-mastery`.
 * `qa_engineer`: Test-Driven Verification, Systematic Debugging, Deterministic Verification (exit code 0).
-* `code_reviewer`: Requesting/Receiving Code Review, Pre-Approval Verification (OWASP, concurrency).
+* `code_reviewer`: Requesting/Receiving Code Review, Pre-Approval Verification (OWASP, concurrency), `git-pr-merge-mastery`.
 * `system_architect`: Brainstorming & Requirements Discovery, Writing Plans (`ARCHITECTURE.md`), Worktree Isolation.
 * `rnd_researcher`: Algorithmic Exploration, Research Plans (`RESEARCH_REPORT.md`).
 * `systems_integrator`: Invariant Ledger Maintenance, Contract Diffing Across Handoffs, Domain Arbitration, ThutaCortex State Synchronization.
 * `agent_architect`: Multi-Agent System Scaffolding, Skill Playbook Authoring (`SKILL.md`), Tool & MCP Integration, Trajectory Evals.
+* `seo_lighthouse_engineer`: Lighthouse 100/100/100/100 Audits, SERP Sitelinks Architecture, Live Standards Tracking (`seo-lighthouse-100`).
 * `backend_engineer`, `rust_engineer`, `frontend_engineer`, `al_developer`: Domain TDD, Systematic Debugging, Verification Before Completion.
-* `cxagents`: Coordinates all 25 specialist roles (and all extended roles across the 35 specialist roster) and enforces workflows across handoffs.
+* `cxagents`: Coordinates all 25 specialist roles (and all extended roles across the 36 specialist roster) and enforces workflows across handoffs.
 
 ### Explicit Subagent Dispatching Standard (`invoke_subagent`) & Auto-Routing
 When coordinating specialists under `@cxagents`, auto-routing via `plugin/hooks.json`, or linked modular `rules/*.md`:

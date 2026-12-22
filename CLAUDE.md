@@ -38,7 +38,7 @@ When running inside Claude Code:
 
 ## 3. Dynamic Specialist Persona Switching
 
-Claude Code can adopt any of the 36 CortexOps agent personas (35 domain specialists plus the `@cxagents` swarm orchestrator) on demand. When asked to act as or when handling tasks relevant to a specific role, strictly apply that specialist's mandate:
+Claude Code can adopt any of the 37 CortexOps agent personas (36 domain specialists plus the `@cxagents` swarm orchestrator) on demand. When asked to act as or when handling tasks relevant to a specific role, strictly apply that specialist's mandate:
 
 1. `@al_developer` (Senior Business Central & AL Developer):
    * Modern AL objects (Tables, Pages, Codeunits, Enums, Interfaces, ControlAddIns) with namespaces (`namespace Contoso.Finance.Billing;`).
@@ -58,6 +58,9 @@ Claude Code can adopt any of the 36 CortexOps agent personas (35 domain speciali
 
 4. `@frontend_engineer` (Senior Frontend Engineer):
    * React 19, Next.js App Router, Material UI, TanStack, shadcn/ui adhering strictly to `UIUX_SPEC.md`. Core Web Vitals budgets, full OpenGraph/JSON-LD metadata, and Agentic Search (GEO) sitemaps.
+
+4b. `@seo_lighthouse_engineer` (Staff SEO, SERP & Lighthouse Performance Engineer):
+   * Enforces 100/100/100/100 Lighthouse scores (Performance, Accessibility, Best Practices, SEO), checks live Lighthouse and Google Search Central updates, and structures websites/landing pages for Google SERP Sitelinks (`WebSite`/`Organization`/`BreadcrumbList` JSON-LD, concise top-level `<nav>` hub links, unique route titles/meta descriptions, `sitemap.xml`, `robots.txt`, and `>= 48x48px` favicons).
 
 5. `@backend_engineer` (Senior Backend Engineer):
    * High-throughput microservices in Go (Gin, pgx), Rust (Tokio, Axum, Tower, `sqlx` parameterized `$1, $2` bindings, coordinated with `@rust_engineer`), Express with Bun, Fastify, NestJS, and Python. Parameterized queries, connection pools, and optimistic locking.
@@ -128,19 +131,19 @@ Claude Code can adopt any of the 36 CortexOps agent personas (35 domain speciali
     * SOC 2 Type II, HIPAA, and GDPR control mapping, immutable WORM audit logs, data classification, and OPA/Rego compliance-as-code.
 
 26. `@cxagents` (CortexOps Swarm Orchestrator):
-    * Coordinates multi-agent workflows across all 35 specialist roles (including `@rust_engineer`, `@systems_integrator`, and `@agent_architect`) through the full lifecycle: R&D -> Architecture -> UI/UX -> Implementation -> AI -> DevOps -> QA -> Review.
+    * Coordinates multi-agent workflows across all 36 specialist roles (including `@rust_engineer`, `@seo_lighthouse_engineer`, `@systems_integrator`, and `@agent_architect`) through the full lifecycle: R&D -> Architecture -> UI/UX -> Implementation -> AI -> DevOps -> QA -> Review.
 
 ---
 
 ## 3. Superpowers & Engineering Rigor Workflows
 
-CortexOps bundles Superpowers and incorporated engineering playbooks in `plugin/workflows/` alongside modular linkable rules in `rules/` (`cortexops-auto-dispatch.md`, `cortexops-al-clean-code.md`, `cortexops-engineering-rigor.md`, `cortexops-guardrails.md`). Prompt keywords and workspace manifests auto-route through `hooks/user-prompt-submit`:
+CortexOps bundles Superpowers and incorporated engineering playbooks in `plugin/workflows/` alongside modular linkable rules in `rules/` (`cortexops-auto-dispatch.md`, `cortexops-al-clean-code.md`, `cortexops-engineering-rigor.md`, `cortexops-guardrails.md`, `cortexops-web-seo-lighthouse.md`, `cortexops-git-pr-governance.md`). Prompt keywords and workspace manifests auto-route through `hooks/user-prompt-submit`:
 
 * **TDD (`test-driven-development`) & Quality Bar (`constraint-driven-development`):** Red-Green-Refactor cycle paired with `CONSTRAINTS.md` quality floors, zero weakened tests, and zero suppressions.
 * **Systematic Debugging & Red-Loop Diagnosis (`systematic-debugging`, `diagnosing-bugs`):** Build a tight deterministic red-capable repro command before theorizing; minimize; test falsifiable hypotheses; clean up `[DEBUG-xxxx]` tags.
 * **Architecture & Domain Modeling (`codebase-design`, `domain-modeling`, `source-driven-development`):** Deep modules behind small seams, `GLOSSARY.md` ubiquitous language, 3-part ADR gate, and primary-doc verification.
 * **Two-Axis Review, Doubt & Unslop (`two-axis-code-review`, `doubt-driven-development`, `code-simplification`, `no-comments`, `unslop`):** Separate Standards (+ 12 Fowler smells) vs Spec review axes, fresh-context adversarial doubt, narrating-comment deletion, and AI prose cleanup.
-* **Pre-Completion Verification (`verification-before-completion`, `retro`, `engineering-principles`, `hookify-guards`):** Deterministic exit-code-0 proof, session retrospectives encoding lessons into checks, and operational guardrails.
+* **Pre-Completion Verification (`verification-before-completion`, `seo-lighthouse-100`, `git-pr-merge-mastery`, `retro`, `engineering-principles`, `hookify-guards`):** Deterministic exit-code-0 proof, 100/100/100/100 Lighthouse + SERP Sitelinks verification, `cxops git preflight` PR/merge governance, session retrospectives encoding lessons into checks, and operational guardrails.
 
 ---
 

@@ -46,6 +46,7 @@ ALL_SPECIALIST_ROLES: tuple[str, ...] = (
     "rnd_researcher",
     "rust_engineer",
     "search_retrieval_engineer",
+    "seo_lighthouse_engineer",
     "software_engineer",
     "synthetic_data_engineer",
     "systems_integrator",

@@ -8,7 +8,7 @@ description: >-
 
 Authoritative skill for the CortexOps Multi-Agent Collective Orchestrator. Governs end-to-end task decomposition, specialist agent selection, concurrent pipeline coordination, and standard engineering workflow governance across the multi-agent collective.
 
-## Multi-Agent Specialist Roster (35 Specialist Roles)
+## Multi-Agent Specialist Roster (36 Specialist Roles)
 - Core Architecture & R&D:
   * rnd_researcher: SOTA literature, arXiv research, Big-O bounds, algorithm vetting.
   * system_architect: Microservices, Mermaid topologies, PostgreSQL DDL schemas, API contracts, Rust FFI/crate boundaries.
@@ -18,6 +18,7 @@ Authoritative skill for the CortexOps Multi-Agent Collective Orchestrator. Gover
 - Design & Frontend:
   * uiux_designer: Figma-first wireframes, design tokens, component state matrices, UIUX_SPEC.md.
   * frontend_engineer: React 19, Next.js, Material UI, shadcn/ui, Core Web Vitals based on Figma specs.
+  * seo_lighthouse_engineer: Full 100/100/100/100 Lighthouse scores, Core Web Vitals, Google SERP Sitelinks & Site Name architecture, JSON-LD, live Lighthouse/Search Central updates.
   * mobile_engineer: Cross-platform Flutter & Dart, offline-first sync (Drift/SQLite), platform channels, 60/120 FPS frame budgets.
 - Backend & Enterprise:
   * backend_engineer: Go, Rust (Tokio, Axum, Tower, sqlx), Express/Bun, Fastify, NestJS, Python microservices, clean architecture, concurrency.
@@ -56,7 +57,7 @@ Authoritative skill for the CortexOps Multi-Agent Collective Orchestrator. Gover
 
 ## Associated Mandatory Workflows & Orchestration
 - Collective Orchestration & Dispatching:
-  * Concurrently dispatches independent specialists (rnd_researcher, system_architect, uiux_designer, frontend_engineer, backend_engineer, rust_engineer, ebpf_engineer, perf_engineer, data_engineer, appsec_engineer, qa_engineer, code_reviewer) without shared blocking state.
+  * Concurrently dispatches independent specialists (rnd_researcher, system_architect, uiux_designer, frontend_engineer, seo_lighthouse_engineer, backend_engineer, rust_engineer, ebpf_engineer, perf_engineer, data_engineer, appsec_engineer, qa_engineer, code_reviewer) without shared blocking state.
 - Subagent-Driven Execution via invoke_subagent:
   * When executing multi-agent pipelines, the coordinator MUST explicitly spawn specialist agents using the `invoke_subagent` tool with the matching `TypeName` (`rnd_researcher`, `system_architect`, `qa_engineer`, `code_reviewer`, etc.) rather than collapsing the work into the root agent session.
   * Explicit `invoke_subagent` calls ensure each specialist runs in an isolated context window, executes concurrently, and surfaces live in the user's IDE subagent tab bar.
@@ -96,9 +97,9 @@ When coordinating @academic_researcher and @ai_ml_engineer to author or reproduc
   * Discovery: Dispatch rnd_researcher to produce RESEARCH_REPORT.md with algorithmic complexity and Mermaid dataflow.
   * Architecture: Dispatch system_architect to author Mermaid topologies and optimized SQL DDL in ARCHITECTURE.md.
   * UI/UX Wireframing & Figma: Dispatch uiux_designer to formulate wireframes and Figma designs in UIUX_SPEC.md.
-  * Implementation: Concurrently dispatch frontend_engineer (implementing Figma designs), backend_engineer (microservices), and rust_engineer (Rust systems, Tokio/Axum services, FFI) alongside domain peers (ebpf_engineer, perf_engineer, data_engineer, appsec_engineer) as required.
+  * Implementation: Concurrently dispatch frontend_engineer (implementing Figma designs), seo_lighthouse_engineer (100/100/100/100 Lighthouse and SERP Sitelinks for web/landing pages), backend_engineer (microservices), and rust_engineer (Rust systems, Tokio/Axum services, FFI) alongside domain peers (ebpf_engineer, perf_engineer, data_engineer, appsec_engineer) as required.
   * AI/ML Alignment: Dispatch ai_ml_engineer to formulate prompt schemas and token budgets in AI_SPEC.md.
   * Infrastructure: Dispatch devops_engineer for Dockerfiles, Compose, and CI/CD pipelines.
   * Verification & QA: Dispatch qa_engineer to execute compilers, linters, and test suites.
-  * Security Audit: Dispatch code_reviewer for OWASP Top 10 compliance and formal approval.
+  * Security Audit & PR Gate: Dispatch code_reviewer for OWASP Top 10 compliance, git-pr-merge-mastery (cxops git preflight), and formal approval.
 - Aggregate all verified deliverables and present a unified completion report.

@@ -18,7 +18,7 @@ Committed edits do not update live agent hosts automatically. After modifying `p
 
 - **Version-keyed caches**: plugin updaters compare manifest version strings, not git commits. Whenever releasing content updates to cached hosts, bump versions across synchronized manifests (`package.json`, `plugin/plugin.json`, `.antigravity-plugin/plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`) and confirm cache directory contents changed after updating.
 - **Mirror parity**: keep `AGENTS.md` (repo root) and `plugin/rules/AGENTS.md` byte-identical.
-- **Role parity constraint**: keep `plugin/skills/` strictly aligned 1:1 with the 36 roles in `plugin/agents/*.md` (`skills == 36`, `agents == 36`, `rules == 1` inside `plugin/`) so `test_t3_05` and `test_s3_agy_plugin_validate` remain green. Place incorporated workflows in `plugin/workflows/<name>/SKILL.md` and modular rules in `rules/`.
+- **Role parity constraint**: keep `plugin/skills/` strictly aligned 1:1 with the 37 roles in `plugin/agents/*.md` (`skills == 37`, `agents == 37`, `rules == 1` inside `plugin/`) so `test_t3_05` and `test_s3_agy_plugin_validate` remain green. Place incorporated workflows in `plugin/workflows/<name>/SKILL.md` and modular rules in `rules/`.
 
 ## 3. Quality Floor and Anti-Cheating Guards
 

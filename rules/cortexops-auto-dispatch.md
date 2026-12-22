@@ -7,7 +7,7 @@ When a prompt mentions domain keywords (frontend, UI, backend, API, database, AL
 - Emit a visible dispatch notice before or alongside invocation: `[DISPATCH] Routing <scope> to <role> via invoke_subagent.`
 - Fan out independent tasks concurrently via parallel `invoke_subagent` calls when they do not share mutable write targets.
 - Enforce depth boundary: only the root session or `@cxagents` spawns subagents; leaf specialists must never recursively spawn subagents.
-- Keep `plugin/skills/` strictly 1:1 with the 36 roles in `plugin/agents/*.md`; activate cross-cutting workflow playbooks from `plugin/workflows/<name>/SKILL.md`.
+- Keep `plugin/skills/` strictly 1:1 with the 37 roles in `plugin/agents/*.md`; activate cross-cutting workflow playbooks from `plugin/workflows/<name>/SKILL.md`.
 
 ## Workspace Project Auto-Detection
 
@@ -30,7 +30,9 @@ Inspect root manifests before planning or dispatching:
 | Business Central, AL, tableextension, pageextension, ControlAddIn, `SetLoadFields` | `al_developer` | `source-driven-development` |
 | Architecture, DDL, schema, bounded context, Mermaid, FFI ABI | `system_architect`, `systems_integrator` | `codebase-design`, `domain-modeling` |
 | Wireframe, Figma, tokens, UI state matrix, layout | `uiux_designer` | `source-driven-development` |
-| React, Next.js, TypeScript UI, Core Web Vitals, shadcn/ui | `frontend_engineer` | `typescript-best-practices`, `source-driven-development` |
+| React, Next.js, TypeScript UI, Core Web Vitals, shadcn/ui | `frontend_engineer` | `typescript-best-practices`, `source-driven-development`, `seo-lighthouse-100` |
+| Website, landing page, SEO, SERP Sitelinks, Lighthouse 100 | `seo_lighthouse_engineer`, `frontend_engineer` | `seo-lighthouse-100`, `verification-before-completion` |
+| Pull request, merge, rebase, git hooks, PR template, worktree | `code_reviewer`, `devops_engineer`, `software_engineer` | `git-pr-merge-mastery`, `two-axis-code-review` |
 | Bug, failing test, panic, stack trace, slow regression, flake | `diagnosing` track -> `software_engineer` / `qa_engineer` | `diagnosing-bugs`, `systematic-debugging` |
 | Code review, PR audit, smells, diff check | `code_reviewer` (+ spec auditor) | `two-axis-code-review`, `no-comments` |
 | Simplify, refactor, reduce nesting, clean up comments | `software_engineer`, `code_reviewer` | `code-simplification`, `no-comments` |

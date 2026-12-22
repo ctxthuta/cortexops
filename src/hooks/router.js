@@ -217,7 +217,10 @@ const ROUTE_REGISTRY = [
             { label: 'lcp', regex: /\blcp\b/i },
             { label: 'core web vitals', regex: /\bcore web vitals\b/i },
             { label: 'client-side', regex: /\bclient[- ]?side\b/i },
-            { label: 'ui component', regex: /\bui\s+component\b/i }
+            { label: 'ui component', regex: /\bui\s+component\b/i },
+            { label: 'website', regex: /\bweb\s*site\b/i },
+            { label: 'landing page', regex: /\blanding\s*page\b/i },
+            { label: 'webpage', regex: /\bweb\s*page\b/i }
         ],
         detectWorkspace(ctx) {
             const signals = [];
@@ -245,15 +248,50 @@ const ROUTE_REGISTRY = [
         },
         agents: ['@frontend_engineer'],
         resolveExtraAgents(promptText) {
+            const extra = [];
             if (/\b(?:layout|wireframe|figma|design)\b/i.test(promptText)) {
-                return ['@uiux_designer'];
+                extra.push('@uiux_designer');
+            }
+            if (/\b(?:web\s*site|landing\s*page|web\s*page|seo|sem|geo|lighthouse|sitelinks?|serp|sitemap|robots\.txt|json-ld|metadata)\b/i.test(promptText)) {
+                extra.push('@seo_lighthouse_engineer');
+            }
+            return extra;
+        },
+        skills: ['frontend-engineer'],
+        workflows: ['codebase-design', 'code-simplification', 'typescript-best-practices', 'seo-lighthouse-100'],
+        rules: ['cortexops-auto-dispatch.md', 'cortexops-engineering-rigor.md', 'cortexops-web-seo-lighthouse.md'],
+        guidance: 'Follow frontend-ui-engineering, codebase-design, code-simplification, and seo-lighthouse-100 (100/100/100/100 Lighthouse + Google SERP Sitelinks); avoid generic AI styling.'
+    },
+    {
+        id: 'seo_lighthouse',
+        label: 'SEO, SERP Sitelinks & Lighthouse 100',
+        promptPatterns: [
+            { label: 'seo', regex: /\bseo\b/i },
+            { label: 'sem', regex: /\bsem\b/i },
+            { label: 'lighthouse', regex: /\blighthouse\b/i },
+            { label: 'sitelinks', regex: /\bsitelinks?\b/i },
+            { label: 'serp', regex: /\bserp\b/i },
+            { label: 'json-ld', regex: /\bjson[- ]?ld\b/i },
+            { label: 'schema.org', regex: /\bschema\.org\b/i },
+            { label: 'sitemap', regex: /\bsitemap(?:\.xml)?\b/i },
+            { label: 'robots.txt', regex: /\brobots\.txt\b/i },
+            { label: 'opengraph', regex: /\bopen\s*graph\b/i },
+            { label: 'canonical', regex: /\bcanonical\b/i },
+            { label: 'page speed', regex: /\bpage\s*speed\b/i },
+            { label: 'landing page', regex: /\blanding\s*page\b/i },
+            { label: 'website', regex: /\bweb\s*site\b/i }
+        ],
+        agents: ['@seo_lighthouse_engineer'],
+        resolveExtraAgents(promptText) {
+            if (/\b(?:build|create|landing\s*page|web\s*site|web\s*page|page|ui|next\.?js|react)\b/i.test(promptText)) {
+                return ['@frontend_engineer'];
             }
             return [];
         },
-        skills: ['frontend-engineer'],
-        workflows: ['codebase-design', 'code-simplification', 'typescript-best-practices'],
-        rules: ['cortexops-auto-dispatch.md', 'cortexops-engineering-rigor.md'],
-        guidance: 'Follow frontend-ui-engineering, codebase-design, and code-simplification workflows; avoid generic AI styling.'
+        skills: ['seo-lighthouse-engineer'],
+        workflows: ['seo-lighthouse-100', 'verification-before-completion'],
+        rules: ['cortexops-auto-dispatch.md', 'cortexops-web-seo-lighthouse.md'],
+        guidance: 'Target 100/100/100/100 Lighthouse scores, check live Lighthouse and Google Search Central updates, and structure top-level nav, dedicated crawlable sub-routes, WebSite/Organization/BreadcrumbList JSON-LD, sitemap.xml, and favicons for Google SERP Sitelinks.'
     },
     {
         id: 'database_sql',
@@ -608,6 +646,27 @@ const ROUTE_REGISTRY = [
         workflows: ['engineering-principles', 'verification-before-completion'],
         rules: ['cortexops-auto-dispatch.md', 'cortexops-engineering-rigor.md'],
         guidance: 'Eliminate bank conflicts and validate numerical parity against PyTorch baselines.'
+    },
+    {
+        id: 'git_pr_merge',
+        label: 'Git, Pull Request & Merge Governance',
+        promptPatterns: [
+            { label: 'pull request', regex: /\bpull\s+request\b/i },
+            { label: 'merge', regex: /\bmerge(?:\s+(?:base|conflict|branch|pr|queue))?\b/i },
+            { label: 'rebase', regex: /\brebase\b/i },
+            { label: 'cherry-pick', regex: /\bcherry[- ]?pick\b/i },
+            { label: 'pr template', regex: /\bpr\s+template\b/i },
+            { label: 'git hook', regex: /\bgit\s+hooks?\b/i },
+            { label: 'pre-commit', regex: /\bpre[- ]?commit\b/i },
+            { label: 'worktree', regex: /\bworktree\b/i },
+            { label: 'branch protection', regex: /\bbranch\s+protection\b/i },
+            { label: 'codeowners', regex: /\bcodeowners\b/i }
+        ],
+        agents: ['@code_reviewer', '@devops_engineer', '@software_engineer'],
+        skills: ['code-reviewer', 'devops-engineer', 'software-engineer'],
+        workflows: ['git-pr-merge-mastery', 'two-axis-code-review', 'verification-before-completion'],
+        rules: ['cortexops-git-pr-governance.md', 'cortexops-guardrails.md'],
+        guidance: 'Run cxops git preflight, resolve merge-base fail-closed, classify all landed commits, verify head binding, and enforce independent review before merging.'
     },
     {
         id: 'agent_tooling',

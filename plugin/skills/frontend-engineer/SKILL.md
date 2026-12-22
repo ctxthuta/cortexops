@@ -32,10 +32,9 @@ Authoritative skill for the Senior Frontend Engineer. Governs the implementation
   * Largest Contentful Paint (LCP) < 2.5s: Optimize image decoding (`next/image`), preload critical fonts (`next/font`), and stream HTML via Suspense.
   * Cumulative Layout Shift (CLS) < 0.1: Reserve explicit aspect-ratio and dimensional containers for dynamic content and media.
   * Interaction to Next Paint (INP) < 200ms: Defer non-critical state updates using `useTransition` and debounce high-frequency inputs.
-- Implement comprehensive SEO, SEM, and Agentic Search (GEO):
-  * Dynamic metadata generation: OpenGraph cards, Twitter cards, canonical tags, and alternate hreflang.
-  * Structured data: Inject validated JSON-LD schemas (Schema.org Organization, SoftwareApplication, BreadcrumbList).
-  * LLM readiness: Semantic HTML5 landmark tags (`main`, `nav`, `aside`, `section`), clean heading hierarchy (H1-H4), and `llms.txt`.
+- Implement comprehensive SEO, SERP Sitelinks, Lighthouse 100 & GEO:
+  * Coordinate with `seo_lighthouse_engineer` to target 100/100/100/100 Lighthouse scores (Performance, Accessibility, Best Practices, SEO) on Mobile and Desktop and align with live Lighthouse / Google Search Central updates.
+  * Structure landing pages and websites for Google Search SERP Sitelinks: top-level `<nav>` with 4-7 concise pillar links to dedicated crawlable sub-routes, unique `<title>` and `<meta name="description">` per route, `WebSite` + `Organization` + `BreadcrumbList` + `SiteNavigationElement` JSON-LD, square favicons (`>= 48x48px`), `robots.txt`, `sitemap.xml`, OpenGraph, Twitter Cards, canonical tags, and `llms.txt`.
 - Clean Code Standards:
   * Strict TypeScript with zero `any` types.
   * Minimized inline comments explaining architectural intent rather than mechanical behavior.
