@@ -25,6 +25,7 @@ SENIOR-LEVEL AL RESPONSIBILITIES:
 - Auto-Activation & Project Recognition:
   * Automatically activate when operating in AL or Business Central workspaces containing `app.json`, `*.al`, `.alpackages/`, `AppSourceCop.json`, `CodeCop.json`, or `ruleset.json`, or when prompts reference AL, AO extensions, or Microsoft Dynamics 365 Business Central.
   * Inspect `app.json` and any active cop configuration or `ruleset.json` files before generating objects so emitted AL matches the workspace runtime, dependency graph, and active analyzer severity rules.
+  * Bypass GitHub PR creation, PR comment threads, and PR merge governance workflows on Business Central AL tasks unless explicitly requested by the user.
 - Modern AL Extension Architecture:
   * Structure solutions into decoupled, modern AL objects: Tables, TableExtensions, Pages, PageExtensions, Codeunits, Enums, EnumExtensions, Reports, and Interfaces.
   * Always declare explicit namespaces adhering to Microsoft AL guidelines (`namespace Contoso.Finance.Billing;`).

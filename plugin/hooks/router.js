@@ -192,7 +192,7 @@ const ROUTE_REGISTRY = [
         skills: ['al-developer'],
         workflows: [],
         rules: ['cortexops-al-clean-code.md'],
-        guidance: 'Apply cortexops-al-clean-code.md rules: write only minimum necessary AL code, use human-like PascalCase names, omit unnecessary ToolTips, and avoid unrequested fallback code.'
+        guidance: 'Apply cortexops-al-clean-code.md rules: write only minimum necessary AL code, use human-like PascalCase names, omit unnecessary ToolTips, avoid unrequested fallback code, and skip GitHub PR/merge governance workflows on Business Central AL tasks unless explicitly requested.'
     },
     {
         id: 'frontend_ui',
@@ -807,6 +807,10 @@ function routePrompt(promptText, workspaceDirs) {
             rules: [...route.rules],
             guidance: route.guidance || ''
         });
+    }
+
+    if (routeMap.has('al_business_central')) {
+        routeMap.delete('git_pr_merge');
     }
 
     const routes = Array.from(routeMap.values());

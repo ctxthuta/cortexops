@@ -20,3 +20,7 @@ Modular rule governing Git operations, pull requests, CI gates, and merges (`cxo
 - On GitHub-backed repositories, open Pull Requests via `cxops git pr-open` rather than pushing directly to `main`, and collaborate across specialists directly on the PR thread (`cxops git pr-thread`, `cxops git pr-comment`, `cxops git pr-review`) with branded `thutatun.dev` agent identity cards and SHA-bound verdicts.
 - Run `cxops git preflight` (plus native tests/linters) before opening or merging a PR; reject `.skip`/`.only` test exclusions, added suppressions, and staged credentials.
 - Merge only via `cxops git pr-merge` after CI passes and an independent `APPROVED` review is bound to `headRefOid`; clean up temporary worktrees and branches only after confirming the PR is merged or closed.
+
+## 4. Scope Exemption (Business Central & AL Extensions)
+
+- Exempt Microsoft Dynamics 365 Business Central / AL projects (`al_developer`, workspaces with `app.json` or `*.al`) from GitHub PR creation, PR comment threads, PR review verdicts, and PR merge gates unless the user explicitly asks for PR operations.

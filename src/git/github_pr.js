@@ -9,6 +9,48 @@ const prOps = require('./pr_ops');
 
 const AGENT_LOGO_LIGHT = 'https://thutatun.dev/assets/Images/icon/icon-light.png';
 const AGENT_LOGO_DARK = 'https://thutatun.dev/assets/Images/icon/icon-dark.png';
+const AGENT_LOGO_CDN_BASE = 'https://raw.githubusercontent.com/ctxthuta/cortexops/main/assets/agents';
+const ASSETS_AGENTS_DIR = path.resolve(__dirname, '..', '..', 'assets', 'agents');
+
+const AGENT_DISPLAY_NAMES = {
+  academic_researcher: 'Academic Researcher',
+  agent_architect: 'Agent Architect',
+  ai_ml_engineer: 'AI/ML Engineer',
+  ai_redteam_engineer: 'AI Red Team Engineer',
+  al_developer: 'Business Central AL Developer',
+  appsec_engineer: 'AppSec Engineer',
+  backend_engineer: 'Backend Engineer',
+  chaos_engineer: 'Chaos Engineer',
+  code_reviewer: 'Code Reviewer',
+  compiler_engineer: 'Compiler Engineer',
+  compliance_engineer: 'Compliance Engineer',
+  consensus_engineer: 'Consensus Engineer',
+  cryptography_engineer: 'Cryptography Engineer',
+  cxagents: 'CortexOps Orchestrator',
+  data_engineer: 'Data Platform Engineer',
+  database_engineer: 'Database Engineer',
+  devops_engineer: 'DevOps Engineer',
+  ebpf_engineer: 'eBPF Kernel Engineer',
+  embedded_systems_engineer: 'Embedded Systems Engineer',
+  finops_engineer: 'FinOps Engineer',
+  frontend_engineer: 'Frontend Engineer',
+  gpu_kernel_engineer: 'GPU Kernel Engineer',
+  mlops_engineer: 'MLOps Engineer',
+  mobile_engineer: 'Mobile Engineer',
+  network_protocol_engineer: 'Network Protocol Engineer',
+  perf_engineer: 'Performance Engineer',
+  platform_engineer: 'Platform Engineer',
+  qa_engineer: 'QA Engineer',
+  rnd_researcher: 'R&D Researcher',
+  rust_engineer: 'Rust Systems Engineer',
+  search_retrieval_engineer: 'Search & Retrieval Engineer',
+  seo_lighthouse_engineer: 'SEO & Lighthouse Engineer',
+  software_engineer: 'Software Engineer',
+  synthetic_data_engineer: 'Synthetic Data Engineer',
+  system_architect: 'System Architect',
+  systems_integrator: 'Systems Integrator',
+  uiux_designer: 'UI/UX Designer'
+};
 
 const VALID_STATUSES = new Set([
   'OPENED',
@@ -46,15 +88,43 @@ function escapeHtml(text) {
     .replace(/"/g, '&quot;');
 }
 
+function formatAgentDisplayName(agentHandle) {
+  const raw = String(agentHandle || '').trim();
+  const slug = raw.replace(/^@/, '').toLowerCase();
+  if (slug && Object.prototype.hasOwnProperty.call(AGENT_DISPLAY_NAMES, slug)) {
+    return AGENT_DISPLAY_NAMES[slug];
+  }
+  if (!slug) {
+    return 'CortexOps Orchestrator';
+  }
+  return slug
+    .split(/[_-]+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
+function resolveAgentLogoUrls(agentHandle) {
+  const slug = String(agentHandle || '').trim().replace(/^@/, '').toLowerCase();
+  if (/^[a-z0-9_]+$/.test(slug) && fs.existsSync(path.join(ASSETS_AGENTS_DIR, `${slug}.png`))) {
+    const roleLogo = `${AGENT_LOGO_CDN_BASE}/${slug}.png`;
+    return { light: roleLogo, dark: roleLogo };
+  }
+  return { light: AGENT_LOGO_LIGHT, dark: AGENT_LOGO_DARK };
+}
+
 function renderAgentBadgeHtml({ agent, to = '', status = 'COMMENT', sha = '', prNumber = '' }) {
   const fromHandle = normalizeHandle(agent, '@cxagents');
   const toHandle = to ? normalizeHandle(to, '') : '';
+  const fromName = formatAgentDisplayName(fromHandle);
+  const toName = toHandle ? formatAgentDisplayName(toHandle) : '';
   const cleanStatus = String(status || 'COMMENT').toUpperCase();
   const shortSha = sha ? String(sha).slice(0, 10) : '';
+  const logoUrls = resolveAgentLogoUrls(fromHandle);
 
-  const routeLine = toHandle
-    ? `<strong>CortexOps | ${escapeHtml(fromHandle)}</strong> -&gt; <strong>${escapeHtml(toHandle)}</strong>`
-    : `<strong>CortexOps | ${escapeHtml(fromHandle)}</strong>`;
+  const routeLine = toName
+    ? `<strong>${escapeHtml(fromName)}</strong> -&gt; <strong>${escapeHtml(toName)}</strong>`
+    : `<strong>${escapeHtml(fromName)}</strong>`;
 
   const metaParts = [`Status: <code>${escapeHtml(cleanStatus)}</code>`];
   if (shortSha) {
@@ -69,8 +139,8 @@ function renderAgentBadgeHtml({ agent, to = '', status = 'COMMENT', sha = '', pr
     '  <tr>',
     '    <td width="34" valign="middle">',
     '      <picture>',
-    `        <source media="(prefers-color-scheme: dark)" srcset="${AGENT_LOGO_DARK}">`,
-    `        <img src="${AGENT_LOGO_LIGHT}" width="24" height="24" alt="CortexOps Agent" />`,
+    `        <source media="(prefers-color-scheme: dark)" srcset="${logoUrls.dark}">`,
+    `        <img src="${logoUrls.light}" width="24" height="24" alt="${escapeHtml(fromName)}" />`,
     '      </picture>',
     '    </td>',
     '    <td valign="middle">',
@@ -634,6 +704,10 @@ jobs:
 module.exports = {
   AGENT_LOGO_LIGHT,
   AGENT_LOGO_DARK,
+  AGENT_LOGO_CDN_BASE,
+  AGENT_DISPLAY_NAMES,
+  formatAgentDisplayName,
+  resolveAgentLogoUrls,
   normalizePrRef,
   renderAgentBadgeHtml,
   buildAgentMarker,

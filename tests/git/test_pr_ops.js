@@ -226,9 +226,24 @@ function main() {
       checks: '- `npm test`: PASS',
       nextAction: 'Ready for code review.'
     });
-    assert.ok(md.includes('https://thutatun.dev/assets/Images/icon/icon-light.png'), 'Must render light logo from thutatun.dev');
-    assert.ok(md.includes('https://thutatun.dev/assets/Images/icon/icon-dark.png'), 'Must render dark logo from thutatun.dev');
-    assert.ok(md.includes('@qa_engineer') && md.includes('@code_reviewer'));
+    assert.ok(
+      md.includes('https://raw.githubusercontent.com/ctxthuta/cortexops/main/assets/agents/qa_engineer.png'),
+      'Known role comment must resolve its dedicated mascot logo URL'
+    );
+    const fallbackBadge = GITHUB_PR.renderAgentBadgeHtml({ agent: '@unknown_custom_agent', status: 'COMMENT' });
+    assert.ok(fallbackBadge.includes('https://thutatun.dev/assets/Images/icon/icon-light.png'), 'Unknown handle must fall back to thutatun.dev light logo');
+    assert.ok(fallbackBadge.includes('https://thutatun.dev/assets/Images/icon/icon-dark.png'), 'Unknown handle must fall back to thutatun.dev dark logo');
+    const agentFiles = fs.readdirSync(path.join(ROOT_DIR, 'plugin', 'agents')).filter((f) => f.endsWith('.md'));
+    assert.ok(md.includes('<strong>QA Engineer</strong> -&gt; <strong>Code Reviewer</strong>'), 'Badge must render human-readable role titles');
+    assert.strictEqual(GITHUB_PR.formatAgentDisplayName('@devops_engineer'), 'DevOps Engineer');
+    assert.strictEqual(GITHUB_PR.formatAgentDisplayName('@seo_lighthouse_engineer'), 'SEO & Lighthouse Engineer');
+    assert.strictEqual(GITHUB_PR.formatAgentDisplayName('@ai_ml_engineer'), 'AI/ML Engineer');
+    for (const f of agentFiles) {
+      const role = f.replace(/\.md$/, '');
+      assert.ok(Object.prototype.hasOwnProperty.call(GITHUB_PR.AGENT_DISPLAY_NAMES, role), `Missing AGENT_DISPLAY_NAMES entry for ${role}`);
+      assert.ok(fs.existsSync(path.join(ROOT_DIR, 'assets', 'agents', `${role}.png`)), `Missing agent logo: assets/agents/${role}.png`);
+      assert.ok(fs.existsSync(path.join(ROOT_DIR, 'plugin', 'assets', 'agents', `${role}.png`)), `Missing plugin agent logo: plugin/assets/agents/${role}.png`);
+    }
 
     const parsed = GITHUB_PR.parseAgentMarkers([{ body: md }]);
     assert.strictEqual(parsed.length, 1);
