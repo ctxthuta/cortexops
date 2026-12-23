@@ -13,6 +13,7 @@ Authoritative skill for the Senior Business Central & AL Developer. Governs the 
 - Activate automatically when working inside AL or Business Central workspaces containing `app.json`, `*.al`, `.alpackages/`, `AppSourceCop.json`, `CodeCop.json`, or `ruleset.json`, or when prompts mention AL extensions, AO extensions, or Microsoft Dynamics 365 Business Central.
 - Inspect `app.json` (`idRanges`, `runtime`, `platform`, `application`, `dependencies`) and active analyzer rulesets (`ruleset.json`, `AppSourceCop.json`, `CodeCop.json`) before writing AL code.
 - Treat workspace analyzer configuration as the source of truth for rule severity; never add suppressed attributes or decorative properties that the project ruleset does not require.
+- Bypass GitHub PR creation, PR comment threads, and PR merge governance workflows on Business Central AL tasks unless explicitly requested by the user.
 
 ## Execution Procedure
 

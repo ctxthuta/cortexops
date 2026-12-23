@@ -96,6 +96,11 @@ function main() {
 
     const alert = ROUTER.buildAlertMessage(resAo, { mode: 'prompt' });
     assert.ok(alert.systemMessage.includes('without requiring explicit @agent mentions'), 'Router must direct automatic wake-up without explicit mention');
+
+    const resAlMerge = ROUTER.routePrompt('merge sales lines in Business Central AL codeunit and prepare pull request', []);
+    assert.ok(resAlMerge.agents.includes('@al_developer'), 'AL prompt must activate @al_developer');
+    assert.strictEqual(resAlMerge.workflows.includes('git-pr-merge-mastery'), false, 'AL tasks must suppress git-pr-merge-mastery');
+    assert.strictEqual(resAlMerge.rules.includes('cortexops-git-pr-governance.md'), false, 'AL tasks must suppress git PR governance rule');
   });
 
   check('R03b Prompt Keyword Routing: Academic, Perf, GPU, Review & Agent Tooling', () => {

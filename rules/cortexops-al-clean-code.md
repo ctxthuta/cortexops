@@ -10,6 +10,7 @@ This rule activates automatically whenever an agent operates in an AL or Busines
 * Workspace markers: `app.json`, `*.al`, `.alpackages/`, `AppSourceCop.json`, `CodeCop.json`, `ruleset.json`.
 * Prompt signals: References to AL language, AO extensions, Business Central objects, or JavaScript ControlAddIns.
 * Before emitting AL objects, inspect `app.json` (`runtime`, `idRanges`, `dependencies`) and any active cop configuration or `ruleset.json` so object IDs, target features, and analyzer expectations align with the repository.
+* Exempt from PR governance: Business Central AL tasks bypass GitHub PR creation, PR comment threads, and PR merge gates unless explicitly requested.
 
 ---
 

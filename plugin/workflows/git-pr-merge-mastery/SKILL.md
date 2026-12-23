@@ -10,6 +10,10 @@ disable-slash-command: true
 
 Treat Git history, branch protection, pull requests, and merges as deterministic engineering gates rather than informal conventions. Never bypass checks with shallow assumptions, label trust, or blind `git add -A`.
 
+## Scope Exemption
+
+Do not apply GitHub PR creation, PR agent comment threads, or PR merge gates to Microsoft Dynamics 365 Business Central / AL extension tasks (`al_developer`, workspaces matching `app.json` or `*.al`) unless explicitly requested by the user.
+
 ## Branching & Staging Hygiene
 
 - Never commit directly to `main` or `master` or run `git push --force` against shared branches. Always isolate work on scoped branches (`feat/...`, `fix/...`, `chore/...`) or dedicated worktrees (`using-git-worktrees`).
