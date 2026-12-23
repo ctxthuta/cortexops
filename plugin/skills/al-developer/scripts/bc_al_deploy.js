@@ -478,6 +478,27 @@ function runAltool(toolchain, args) {
   }
 }
 
+const BOOLEAN_FLAGS = new Set([
+  'warnaserror',
+  'nocache',
+  'confirm-production',
+  'confirm-destructive-sync'
+]);
+
+function coerceFlagValue(key, rawValue) {
+  if (!BOOLEAN_FLAGS.has(key)) {
+    return rawValue;
+  }
+  const normalized = String(rawValue).trim().toLowerCase();
+  if (normalized === 'true' || normalized === '1') {
+    return true;
+  }
+  if (normalized === 'false' || normalized === '0') {
+    return false;
+  }
+  throw new Error(`Flag --${key} is boolean; do not pass non-boolean value '${rawValue}'.`);
+}
+
 function parseCliArgs(argv) {
   const command = argv[0] && !argv[0].startsWith('-') ? argv[0] : 'status';
   const rest = argv[0] && !argv[0].startsWith('-') ? argv.slice(1) : argv;
@@ -490,11 +511,16 @@ function parseCliArgs(argv) {
     }
     const eq = arg.indexOf('=');
     if (eq !== -1) {
-      opts[arg.slice(2, eq).toLowerCase()] = arg.slice(eq + 1);
+      const key = arg.slice(2, eq).toLowerCase();
+      opts[key] = coerceFlagValue(key, arg.slice(eq + 1));
       continue;
     }
     const key = arg.slice(2).toLowerCase();
     const next = rest[i + 1];
+    if (BOOLEAN_FLAGS.has(key)) {
+      opts[key] = true;
+      continue;
+    }
     if (next && !next.startsWith('--')) {
       opts[key] = next;
       i++;
@@ -590,8 +616,11 @@ function main() {
     if (opts.nocache) {
       args.push('--nocache');
     }
-    runAltool(toolchain, args);
-    hardenTokenCaches(toolchain.alBinDir);
+    try {
+      runAltool(toolchain, args);
+    } finally {
+      hardenTokenCaches(toolchain.alBinDir);
+    }
     return;
   }
 
@@ -687,7 +716,11 @@ function main() {
     }
 
     hardenTokenCaches(toolchain.alBinDir);
-    runAltool(toolchain, args);
+    try {
+      runAltool(toolchain, args);
+    } finally {
+      hardenTokenCaches(toolchain.alBinDir);
+    }
     return;
   }
 
