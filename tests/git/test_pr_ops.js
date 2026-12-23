@@ -235,6 +235,7 @@ function main() {
     assert.ok(fallbackBadge.includes('https://thutatun.dev/assets/Images/icon/icon-dark.png'), 'Unknown handle must fall back to thutatun.dev dark logo');
     const agentFiles = fs.readdirSync(path.join(ROOT_DIR, 'plugin', 'agents')).filter((f) => f.endsWith('.md'));
     assert.ok(md.includes('<strong>QA Engineer</strong> -&gt; <strong>Code Reviewer</strong>'), 'Badge must render human-readable role titles');
+    assert.ok(md.includes('width="40" align="left"') && !md.includes('height="24"'), 'Badge image must preserve 1:1 aspect ratio without narrow table squishing');
     assert.strictEqual(GITHUB_PR.formatAgentDisplayName('@devops_engineer'), 'DevOps Engineer');
     assert.strictEqual(GITHUB_PR.formatAgentDisplayName('@seo_lighthouse_engineer'), 'SEO & Lighthouse Engineer');
     assert.strictEqual(GITHUB_PR.formatAgentDisplayName('@ai_ml_engineer'), 'AI/ML Engineer');
