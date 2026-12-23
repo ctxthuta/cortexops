@@ -389,10 +389,15 @@ Execute commands via `./cx [command]` (Linux/macOS) or `.\cx.ps1 [command]` (Win
 # Verify all 37 declarative subagents and plugin link
 ./cx verify
 
-# Run Git/PR preflight, inspect merge-base scope, or generate PR body draft
+# Run Git/PR preflight, inspect merge-base scope, or open/collaborate on GitHub PRs
 cxops git preflight
 cxops git scope
-cxops git pr-draft
+cxops git pr-open --title "feat: implement feature" --agent @software_engineer --to @qa_engineer
+cxops git pr-thread
+cxops git pr-comment --agent @qa_engineer --to @code_reviewer --status PASS --body "All tests passed."
+cxops git pr-review --agent @code_reviewer --author @software_engineer --verdict APPROVED --body "Verified diff."
+cxops git pr-merge --method squash
+cxops git init-pr
 cxops git init-hooks
 
 # Re-run installation and link global plugin

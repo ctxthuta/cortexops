@@ -101,5 +101,5 @@ When coordinating @academic_researcher and @ai_ml_engineer to author or reproduc
   * AI/ML Alignment: Dispatch ai_ml_engineer to formulate prompt schemas and token budgets in AI_SPEC.md.
   * Infrastructure: Dispatch devops_engineer for Dockerfiles, Compose, and CI/CD pipelines.
   * Verification & QA: Dispatch qa_engineer to execute compilers, linters, and test suites.
-  * Security Audit & PR Gate: Dispatch code_reviewer for OWASP Top 10 compliance, git-pr-merge-mastery (cxops git preflight), and formal approval.
+  * Security Audit & GitHub PR Gate: Dispatch code_reviewer for OWASP Top 10 compliance, git-pr-merge-mastery (cxops git preflight, pr-open, pr-comment, pr-review, pr-merge on GitHub PR threads), and formal approval.
 - Aggregate all verified deliverables and present a unified completion report.

@@ -15,7 +15,8 @@ Modular rule governing Git operations, pull requests, CI gates, and merges (`cxo
 - Bind pull-request checks to the exact head SHA (second parent on 2-parent merge refs, `HEAD` on single-parent checkouts) and require independent review distinct from the implementer.
 - Validate PR descriptions (`## What and why`, `## How it was checked`) with real check outcomes and zero `N/A` or comment-hidden placeholders.
 
-## 3. Anti-Bypass & Post-Merge Cleanup
+## 3. GitHub Agent PR Collaboration & Post-Merge Cleanup
 
+- On GitHub-backed repositories, open Pull Requests via `cxops git pr-open` rather than pushing directly to `main`, and collaborate across specialists directly on the PR thread (`cxops git pr-thread`, `cxops git pr-comment`, `cxops git pr-review`) with branded `thutatun.dev` agent identity cards and SHA-bound verdicts.
 - Run `cxops git preflight` (plus native tests/linters) before opening or merging a PR; reject `.skip`/`.only` test exclusions, added suppressions, and staged credentials.
-- Clean up temporary worktrees and branches only after confirming the PR is merged or closed with no unmerged unique commits.
+- Merge only via `cxops git pr-merge` after CI passes and an independent `APPROVED` review is bound to `headRefOid`; clean up temporary worktrees and branches only after confirming the PR is merged or closed.

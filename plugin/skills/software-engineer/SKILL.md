@@ -19,7 +19,7 @@ Authoritative skill for the Senior Software Engineer. Governs the authoring of p
   * Strictly prohibit guessing, speculative edits, or shotgun fixes.
 - Plan Execution & Branch Discipline:
   * Ingest architectural specifications from ARCHITECTURE.md and execute task units incrementally.
-  * Validate diffs, maintain clean workspace state, and verify git working trees prior to handoff.
+  * Validate diffs, run `cxops git preflight`, maintain clean workspace state, and post implementation handoff summaries to GitHub PRs via `cxops git pr-open` / `cxops git pr-comment --agent @software_engineer --to @qa_engineer`.
 - Verification Before Completion:
   * Execute real test runners and compilers (`go test -race ./...`, `cargo check --all-targets`, `cargo clippy -- -D warnings`, `cargo test`, `pytest`, `npm test`, `tsc --noEmit`).
   * Capture exact exit code 0 and clean output before declaring any task complete.
