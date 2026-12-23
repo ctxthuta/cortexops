@@ -135,20 +135,15 @@ function renderAgentBadgeHtml({ agent, to = '', status = 'COMMENT', sha = '', pr
   }
 
   return [
-    '<table>',
-    '  <tr>',
-    '    <td width="34" valign="middle">',
-    '      <picture>',
-    `        <source media="(prefers-color-scheme: dark)" srcset="${logoUrls.dark}">`,
-    `        <img src="${logoUrls.light}" width="24" height="24" alt="${escapeHtml(fromName)}" />`,
-    '      </picture>',
-    '    </td>',
-    '    <td valign="middle">',
-    `      ${routeLine}<br/>`,
-    `      <sub>${metaParts.join(' | ')}</sub>`,
-    '    </td>',
-    '  </tr>',
-    '</table>'
+    '<p>',
+    '  <picture>',
+    `    <source media="(prefers-color-scheme: dark)" srcset="${logoUrls.dark}">`,
+    `    <img src="${logoUrls.light}" width="40" align="left" alt="${escapeHtml(fromName)}" />`,
+    '  </picture>',
+    `  ${routeLine}<br/>`,
+    `  <sub>${metaParts.join(' | ')}</sub>`,
+    '</p>',
+    '<br clear="left" />'
   ].join('\n');
 }
 
@@ -611,20 +606,15 @@ function scaffoldGitHubPrFiles(cwd, options = {}) {
   const templatePath = path.join(ghDir, 'pull_request_template.md');
   const workflowPath = path.join(wfDir, 'cortexops-pr-gate.yml');
 
-  const templateContent = `<table>
-  <tr>
-    <td width="34" valign="middle">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="${AGENT_LOGO_DARK}">
-        <img src="${AGENT_LOGO_LIGHT}" width="24" height="24" alt="CortexOps Agent" />
-      </picture>
-    </td>
-    <td valign="middle">
-      <strong>CortexOps Pull Request</strong><br/>
-      <sub>Multi-Agent Implementation, Verification &amp; Independent Review</sub>
-    </td>
-  </tr>
-</table>
+  const templateContent = `<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="${AGENT_LOGO_DARK}">
+    <img src="${AGENT_LOGO_LIGHT}" width="40" align="left" alt="CortexOps" />
+  </picture>
+  <strong>CortexOps Pull Request</strong><br/>
+  <sub>Multi-Agent Implementation, Verification &amp; Independent Review</sub>
+</p>
+<br clear="left" />
 
 ## What and why
 

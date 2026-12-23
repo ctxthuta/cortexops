@@ -1,17 +1,12 @@
-<table>
-  <tr>
-    <td width="34" valign="middle">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://thutatun.dev/assets/Images/icon/icon-dark.png">
-        <img src="https://thutatun.dev/assets/Images/icon/icon-light.png" width="24" height="24" alt="CortexOps Agent" />
-      </picture>
-    </td>
-    <td valign="middle">
-      <strong>CortexOps Pull Request</strong><br/>
-      <sub>Multi-Agent Implementation, Verification &amp; Independent Review</sub>
-    </td>
-  </tr>
-</table>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://thutatun.dev/assets/Images/icon/icon-dark.png">
+    <img src="https://thutatun.dev/assets/Images/icon/icon-light.png" width="40" align="left" alt="CortexOps" />
+  </picture>
+  <strong>CortexOps Pull Request</strong><br/>
+  <sub>Multi-Agent Implementation, Verification &amp; Independent Review</sub>
+</p>
+<br clear="left" />
 
 ## What and why
 
