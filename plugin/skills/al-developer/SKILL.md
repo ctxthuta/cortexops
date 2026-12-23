@@ -61,11 +61,37 @@ Authoritative skill for the Senior Business Central & AL Developer. Governs the 
 
 - Zero-Slop Clean Code Standards:
   * Strictly prohibit obvious, mechanical inline comments (for example, NEVER write `// Ensure record exists`, `// Set filter on customer`, `// Loop through lines`, `// Commit`).
-  * Express intent through natural, human-like PascalCase procedure and variable names (`CustEntry`, `BillingSetup`, `VerifyCustomerCreditLimit`, `CalculateSettlementDiscount`) instead of AI-patterned names (`ProcessedCustData`, `TempResultObj`).
+  * Express intent through natural, human-like PascalCase procedure and variable names (`CustEntry`, `BillingSetup`, `VerifyCustomerCreditLimit`, `CalculateSettlementDiscount`) instead of AI-patterned names (`ProcessedCustData`, `TempResultBuffer`).
   * Absolutely NO numbered steps in comments or titles (no `// Step 1: Initialize`, `// 1. Process`).
   * Never start any sentence or comment with "Because".
   * Zero emojis anywhere in AL code, captions, tooltips, JSON manifests, or logs.
   * Comply strictly with Microsoft CodeCop, AppSourceCop, PerTenantExtensionCop, and UICop rules enabled in the target workspace.
+
+## Headless Packaging & Remote Phone Deployment
+
+Use the zero-dependency automation helper at `scripts/bc_al_deploy.js` (relative to this skill directory) or invoke Microsoft's local AL CLI (`altool.dll` + `alc.dll`) directly to compile `.app` packages and deploy to Business Central cloud environments via phone-friendly Entra ID Device Code authentication.
+
+- Manifest & Target Separation (`app.json` vs `.vscode/launch.json`):
+  * `app.json` defines package metadata (`id`, `publisher`, `name`, `version`, `runtime`, `application`, `dependencies`, `idRanges`) and determines the compiled artifact name `<Publisher>_<Name>_<Version>.app`. It does NOT contain Business Central tenant or environment connection details.
+  * `.vscode/launch.json` stores `tenant`, `environmentType`, and `environmentName` under `configurations[]`.
+  * Stop and ask the user if `.vscode/launch.json` is missing without CLI overrides, if multiple AL launch configurations exist, or before ANY deployment targeting `environmentType: "Production"`.
+
+- Preflight & Dependency Checks:
+  * Inspect the workspace first (`node scripts/bc_al_deploy.js inspect --project "<PROJECT_DIR>"`) to resolve the `.NET` ASP.NET Core runtime matching `altool.runtimeconfig.json`, newest `ms-dynamics-smb.al-*` extension binaries, expected `.app` output path, and `.alpackages/` coverage for every entry in `app.json` `dependencies[]`.
+  * Fail loudly if `.alpackages/` is missing, empty, or lacks required dependency symbol files; never substitute mismatched packages from outside `.alpackages/`.
+
+- Phone-Friendly Device Code Authentication (`--devicecode`):
+  * Start headless Entra ID login via `node scripts/bc_al_deploy.js login --project "<PROJECT_DIR>"` (wrapping `altool.dll auth login --devicecode --tenant <tenant> --environmenttype <type> --environmentname <name>`).
+  * Relay the verification URL (`https://microsoft.com/devicelogin`) and one-time user code directly to the user so they can sign in and approve MFA from their phone anywhere.
+
+- Compile & Publish Safeguards:
+  * Compile explicitly with `node scripts/bc_al_deploy.js compile --project "<PROJECT_DIR>"` (`altool.dll compile -- -project:... -packagecachepath:... -out:...`).
+  * Deploy explicitly with `node scripts/bc_al_deploy.js publish --project "<PROJECT_DIR>"`, passing the exact `<Publisher>_<Name>_<Version>.app` path and defaulting `--schemaupdatemode Synchronize`. Never silently pass `ForceSync` or `Recreate` without explicit user confirmation of data-loss impact, and require `--confirm-production` after explicit user approval for `Production` targets.
+
+- Token & Cache Hygiene:
+  * Never inspect, print, or commit `TokenKeyCache.dat`, `TenantMapCache.dat`, `TokenCache.dat`, `TokenCacheUnprotected.dat`, `UserPasswordCache.dat`, DataProtection `key-*.xml` files, `BC_ACCESS_TOKEN`, or `BC_SERVER_PASSWORD`.
+  * Enforce `0600` owner-only permissions on local `.dat` token caches (`bc_al_deploy.js` hardens this automatically) and ensure `.gitignore` has no merge conflict markers and excludes `*.dat` cache files before any git commit.
+  * Offer `node scripts/bc_al_deploy.js logout` (`altool.dll auth logout`) when finishing temporary or shared-host deployments.
 
 ## Reference Patterns
 

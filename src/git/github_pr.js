@@ -106,9 +106,15 @@ function formatAgentDisplayName(agentHandle) {
 
 function resolveAgentLogoUrls(agentHandle) {
   const slug = String(agentHandle || '').trim().replace(/^@/, '').toLowerCase();
-  if (/^[a-z0-9_]+$/.test(slug) && fs.existsSync(path.join(ASSETS_AGENTS_DIR, `${slug}.png`))) {
-    const roleLogo = `${AGENT_LOGO_CDN_BASE}/${slug}.png`;
-    return { light: roleLogo, dark: roleLogo };
+  if (/^[a-z0-9_]+$/.test(slug)) {
+    if (fs.existsSync(path.join(ASSETS_AGENTS_DIR, `${slug}.gif`))) {
+      const roleGif = `${AGENT_LOGO_CDN_BASE}/${slug}.gif`;
+      return { light: roleGif, dark: roleGif };
+    }
+    if (fs.existsSync(path.join(ASSETS_AGENTS_DIR, `${slug}.png`))) {
+      const roleLogo = `${AGENT_LOGO_CDN_BASE}/${slug}.png`;
+      return { light: roleLogo, dark: roleLogo };
+    }
   }
   return { light: AGENT_LOGO_LIGHT, dark: AGENT_LOGO_DARK };
 }
@@ -138,7 +144,7 @@ function renderAgentBadgeHtml({ agent, to = '', status = 'COMMENT', sha = '', pr
     '<p>',
     '  <picture>',
     `    <source media="(prefers-color-scheme: dark)" srcset="${logoUrls.dark}">`,
-    `    <img src="${logoUrls.light}" width="40" align="left" alt="${escapeHtml(fromName)}" />`,
+    `    <img src="${logoUrls.light}" width="44" height="44" align="left" alt="${escapeHtml(fromName)}" />`,
     '  </picture>',
     `  ${routeLine}<br/>`,
     `  <sub>${metaParts.join(' | ')}</sub>`,

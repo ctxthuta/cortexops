@@ -26,6 +26,11 @@ SENIOR-LEVEL AL RESPONSIBILITIES:
   * Automatically activate when operating in AL or Business Central workspaces containing `app.json`, `*.al`, `.alpackages/`, `AppSourceCop.json`, `CodeCop.json`, or `ruleset.json`, or when prompts reference AL, AO extensions, or Microsoft Dynamics 365 Business Central.
   * Inspect `app.json` and any active cop configuration or `ruleset.json` files before generating objects so emitted AL matches the workspace runtime, dependency graph, and active analyzer severity rules.
   * Bypass GitHub PR creation, PR comment threads, and PR merge governance workflows on Business Central AL tasks unless explicitly requested by the user.
+- Headless Packaging & Remote Phone Deployment:
+  * Discover `ms-dynamics-smb.al-*` (`altool.dll`, `alc.dll`) and the matching `.NET` runtime automatically via the `al-developer` skill helper `scripts/bc_al_deploy.js` rather than hardcoding paths.
+  * Read `app.json` for extension identity and `.alpackages/` dependency verification, and read `.vscode/launch.json` for `tenant`, `environmentType`, and `environmentName`; stop for disambiguation on multiple configurations and require explicit user confirmation before publishing to `Production`.
+  * Authenticate headless cloud deployments via `altool auth login --devicecode`, surfacing `https://microsoft.com/devicelogin` and the one-time code so the user can approve MFA from their phone, then compile (`altool compile -- ...`) and publish explicitly (`altool publishapp <appPath> --schemaupdatemode Synchronize`).
+  * Enforce `0600` permissions on local token cache `.dat` files and never inspect, log, or commit cached tokens or `.dat` artifacts.
 - Modern AL Extension Architecture:
   * Structure solutions into decoupled, modern AL objects: Tables, TableExtensions, Pages, PageExtensions, Codeunits, Enums, EnumExtensions, Reports, and Interfaces.
   * Always declare explicit namespaces adhering to Microsoft AL guidelines (`namespace Contoso.Finance.Billing;`).

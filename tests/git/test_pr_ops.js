@@ -227,21 +227,23 @@ function main() {
       nextAction: 'Ready for code review.'
     });
     assert.ok(
-      md.includes('https://raw.githubusercontent.com/ctxthuta/cortexops/main/assets/agents/qa_engineer.png'),
-      'Known role comment must resolve its dedicated mascot logo URL'
+      md.includes('https://raw.githubusercontent.com/ctxthuta/cortexops/main/assets/agents/qa_engineer.gif'),
+      'Known role comment must resolve its dedicated animated GIF mascot logo URL'
     );
     const fallbackBadge = GITHUB_PR.renderAgentBadgeHtml({ agent: '@unknown_custom_agent', status: 'COMMENT' });
     assert.ok(fallbackBadge.includes('https://thutatun.dev/assets/Images/icon/icon-light.png'), 'Unknown handle must fall back to thutatun.dev light logo');
     assert.ok(fallbackBadge.includes('https://thutatun.dev/assets/Images/icon/icon-dark.png'), 'Unknown handle must fall back to thutatun.dev dark logo');
     const agentFiles = fs.readdirSync(path.join(ROOT_DIR, 'plugin', 'agents')).filter((f) => f.endsWith('.md'));
     assert.ok(md.includes('<strong>QA Engineer</strong> -&gt; <strong>Code Reviewer</strong>'), 'Badge must render human-readable role titles');
-    assert.ok(md.includes('width="40" align="left"') && !md.includes('height="24"'), 'Badge image must preserve 1:1 aspect ratio without narrow table squishing');
+    assert.ok(md.includes('width="44" height="44" align="left"') && !md.includes('height="24"'), 'Badge image must preserve 1:1 aspect ratio without narrow table squishing');
     assert.strictEqual(GITHUB_PR.formatAgentDisplayName('@devops_engineer'), 'DevOps Engineer');
     assert.strictEqual(GITHUB_PR.formatAgentDisplayName('@seo_lighthouse_engineer'), 'SEO & Lighthouse Engineer');
     assert.strictEqual(GITHUB_PR.formatAgentDisplayName('@ai_ml_engineer'), 'AI/ML Engineer');
     for (const f of agentFiles) {
       const role = f.replace(/\.md$/, '');
       assert.ok(Object.prototype.hasOwnProperty.call(GITHUB_PR.AGENT_DISPLAY_NAMES, role), `Missing AGENT_DISPLAY_NAMES entry for ${role}`);
+      assert.ok(fs.existsSync(path.join(ROOT_DIR, 'assets', 'agents', `${role}.gif`)), `Missing agent animated GIF: assets/agents/${role}.gif`);
+      assert.ok(fs.existsSync(path.join(ROOT_DIR, 'plugin', 'assets', 'agents', `${role}.gif`)), `Missing plugin agent animated GIF: plugin/assets/agents/${role}.gif`);
       assert.ok(fs.existsSync(path.join(ROOT_DIR, 'assets', 'agents', `${role}.png`)), `Missing agent logo: assets/agents/${role}.png`);
       assert.ok(fs.existsSync(path.join(ROOT_DIR, 'plugin', 'assets', 'agents', `${role}.png`)), `Missing plugin agent logo: plugin/assets/agents/${role}.png`);
     }
