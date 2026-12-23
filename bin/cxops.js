@@ -17,6 +17,7 @@ const PLUGIN_SOURCE = path.join(ROOT_DIR, 'plugin');
 const RULES_SOURCE = path.join(ROOT_DIR, 'rules');
 const ROUTER_PATH = path.join(ROOT_DIR, 'src', 'hooks', 'router.js');
 const GIT_OPS_PATH = path.join(ROOT_DIR, 'src', 'git', 'pr_ops.js');
+const GITHUB_PR_PATH = path.join(ROOT_DIR, 'src', 'git', 'github_pr.js');
 const REQ_FILE = path.join(ROOT_DIR, 'requirements.txt');
 const VERIFY_SCRIPT = path.join(ROOT_DIR, 'verify_agents.py');
 const DASHBOARD_SCRIPT = path.join(ROOT_DIR, 'src', 'dashboard.py');
@@ -992,6 +993,130 @@ function runGitCommand(subArgs = []) {
         }
     }
 
+    if (['init-pr', 'pr-open', 'pr-thread', 'pr-comment', 'pr-review', 'pr-merge'].includes(subcmd)) {
+        if (!fs.existsSync(GITHUB_PR_PATH)) {
+            console.error('[ERROR] GitHub PR collaboration module missing at src/git/github_pr.js');
+            process.exit(1);
+        }
+        const ghPr = require(GITHUB_PR_PATH);
+
+        try {
+            if (subcmd === 'init-pr') {
+                const res = ghPr.scaffoldGitHubPrFiles(cwd, { force: subArgs.includes('--force') });
+                if (isJson) {
+                    console.log(JSON.stringify(res, null, 2));
+                } else {
+                    console.log(`[OK] Scaffolded: ${res.created.length ? res.created.join(', ') : 'none'}`);
+                    if (res.skipped.length > 0) {
+                        console.log(`     Skipped existing (pass --force to overwrite): ${res.skipped.join(', ')}`);
+                    }
+                }
+                process.exit(0);
+            }
+
+            if (subcmd === 'pr-open') {
+                const res = ghPr.openPullRequest(cwd, {
+                    base: baseRef,
+                    title: readCliFlag(subArgs, '--title'),
+                    summary: readCliFlag(subArgs, '--summary'),
+                    nextAction: readCliFlag(subArgs, '--next'),
+                    agent: readCliFlag(subArgs, '--agent') || '@cxagents',
+                    to: readCliFlag(subArgs, '--to') || '@code_reviewer',
+                    bodyFile: readCliFlag(subArgs, '--body-file') ? path.resolve(readCliFlag(subArgs, '--body-file')) : '',
+                    draft: subArgs.includes('--draft'),
+                    noPush: subArgs.includes('--no-push'),
+                    strict: subArgs.includes('--strict')
+                });
+                if (isJson) {
+                    console.log(JSON.stringify(res, null, 2));
+                } else {
+                    console.log(`[OK] Opened PR: ${res.url}`);
+                    console.log(`     Branch: ${res.branch} -> ${res.baseBranch} (${res.headSha.slice(0, 10)})`);
+                }
+                process.exit(0);
+            }
+
+            if (subcmd === 'pr-thread') {
+                const prArg = subArgs[1] && !subArgs[1].startsWith('-') ? subArgs[1] : readCliFlag(subArgs, '--pr');
+                const thread = ghPr.readPullRequestThread(cwd, prArg);
+                if (isJson) {
+                    console.log(JSON.stringify(thread, null, 2));
+                } else {
+                    console.log('='.repeat(70));
+                    console.log(`PR #${thread.number}: ${thread.title} [${thread.state}]`);
+                    console.log(`URL:    ${thread.url}`);
+                    console.log(`Head:   ${thread.headRefName} (${thread.headRefOid.slice(0, 10)}) -> ${thread.baseRefName}`);
+                    console.log(`Status: ${thread.verdict.state} (approvals=${thread.verdict.approvalsCount}, rejections=${thread.verdict.rejectionsCount}, failedChecks=${thread.failedChecksCount})`);
+                    for (const ev of thread.agentEvents) {
+                        const arrow = ev.to ? ` -> ${ev.to}` : '';
+                        console.log(`  - ${ev.agent}${arrow} [${ev.status}] @ ${ev.sha.slice(0, 10)} (${ev.timestamp})`);
+                    }
+                    console.log('='.repeat(70));
+                }
+                process.exit(0);
+            }
+
+            if (subcmd === 'pr-comment') {
+                const res = ghPr.postAgentComment(cwd, {
+                    pr: readCliFlag(subArgs, '--pr'),
+                    agent: readCliFlag(subArgs, '--agent') || '@cxagents',
+                    to: readCliFlag(subArgs, '--to'),
+                    status: readCliFlag(subArgs, '--status') || 'COMMENT',
+                    sha: readCliFlag(subArgs, '--sha'),
+                    body: readCliFlag(subArgs, '--body'),
+                    bodyFile: readCliFlag(subArgs, '--body-file') ? path.resolve(readCliFlag(subArgs, '--body-file')) : '',
+                    checks: readCliFlag(subArgs, '--checks'),
+                    nextAction: readCliFlag(subArgs, '--next'),
+                    author: readCliFlag(subArgs, '--author')
+                });
+                if (isJson) {
+                    console.log(JSON.stringify(res, null, 2));
+                } else {
+                    console.log(`[OK] Posted ${res.agent}${res.to ? ` -> ${res.to}` : ''} [${res.status}] on PR: ${res.output}`);
+                }
+                process.exit(0);
+            }
+
+            if (subcmd === 'pr-review') {
+                const res = ghPr.postAgentReview(cwd, {
+                    pr: readCliFlag(subArgs, '--pr'),
+                    agent: readCliFlag(subArgs, '--agent') || '@code_reviewer',
+                    author: readCliFlag(subArgs, '--author'),
+                    to: readCliFlag(subArgs, '--to'),
+                    verdict: readCliFlag(subArgs, '--verdict') || 'APPROVED',
+                    sha: readCliFlag(subArgs, '--sha'),
+                    body: readCliFlag(subArgs, '--body'),
+                    bodyFile: readCliFlag(subArgs, '--body-file') ? path.resolve(readCliFlag(subArgs, '--body-file')) : '',
+                    checks: readCliFlag(subArgs, '--checks'),
+                    nextAction: readCliFlag(subArgs, '--next')
+                });
+                if (isJson) {
+                    console.log(JSON.stringify(res, null, 2));
+                } else {
+                    console.log(`[OK] Posted review by ${res.reviewer} [${res.verdict}] (${res.modeUsed}) @ ${res.sha.slice(0, 10)}`);
+                }
+                process.exit(0);
+            }
+
+            if (subcmd === 'pr-merge') {
+                const res = ghPr.mergePullRequest(cwd, {
+                    pr: readCliFlag(subArgs, '--pr'),
+                    method: readCliFlag(subArgs, '--method') || 'squash',
+                    deleteBranch: !subArgs.includes('--keep-branch')
+                });
+                if (isJson) {
+                    console.log(JSON.stringify(res, null, 2));
+                } else {
+                    console.log(`[OK] Merged PR #${res.number} (${res.method}) @ ${res.headSha.slice(0, 10)}`);
+                }
+                process.exit(0);
+            }
+        } catch (err) {
+            console.error(`[FAIL] ${err.message}`);
+            process.exit(1);
+        }
+    }
+
     const prBodyFile = readCliFlag(subArgs, '--pr-body');
     const report = prOps.runPreflight(cwd, {
         base: baseRef,
@@ -1041,7 +1166,7 @@ Commands:
   sources                   Inspect registered telemetry adapters and connection health
   rules [status|link|unlink] List or link modular engineering rules globally and per workspace
   route "<prompt>"          Preview automatic agent, rule, and workflow triggers for a prompt
-  git <subcommand>          Git, PR & merge gates (preflight, scope, pr-draft, verify-pr, verify-head, init-hooks)
+  git <subcommand>          Git & GitHub PR governance (preflight, scope, pr-open, pr-thread, pr-comment, pr-review, pr-merge, init-pr, init-hooks)
   status, dashboard         Display operational & token telemetry dashboard
   watch                     Continuously monitor the dashboard (auto-refresh)
   verify                    Verify all declarative subagent definitions

@@ -34,7 +34,7 @@ Authoritative skill for the Staff Security and Code Reviewer. Governs rigorous c
 - Architectural, Two-Axis Review & Clean Code Compliance:
   * Conduct separated two-axis review (`two-axis-code-review`): audit **Standards** (repository conventions, `no-comments`, `unslop`, and Fowler smells) independently from **Spec** compliance so neither axis masks the other; invoke `doubt-driven-development` (`ARTIFACT + CONTRACT` only) for critical decisions.
   * Enforce the quality floor (`constraint-driven-development`): block new linter/type suppressions, unimplemented stubs, silent fallback shims, and weakened test assertions.
-  * Enforce Git, PR & Merge governance (`git-pr-merge-mastery`): run `cxops git preflight`, verify fail-closed merge-base resolution and exact commit-SHA review binding, validate PR descriptions, and prohibit self-review of authored diffs.
+  * Enforce Git, PR & Merge governance (`git-pr-merge-mastery`): run `cxops git preflight`, verify fail-closed merge-base resolution and exact commit-SHA review binding, validate PR descriptions, prohibit self-review of authored diffs, and post SHA-bound review verdicts directly onto GitHub PRs via `cxops git pr-review`.
   * Verify adherence to ARCHITECTURE.md boundary contracts and DDD layers, and verify `cargo clippy --all-targets -- -D warnings` passes with zero warnings for Rust code.
   * Enforce the zero-emoji policy across all source code, comments, and log messages.
   * Confirm comments are minimized with strictly zero numbered step comments.

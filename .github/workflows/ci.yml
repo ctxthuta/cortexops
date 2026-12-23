@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: cortexops-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Tests, PR Governance & Plugin Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Node.js test suites
+        run: npm test
+
+      - name: Verify PR body, head binding & git preflight
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GITHUB_BASE_REF: ${{ github.base_ref }}
+        run: |
+          PR_BODY_FILE="$(mktemp)"
+          trap 'rm -f "$PR_BODY_FILE"' EXIT
+          printf '%s' "$PR_BODY" > "$PR_BODY_FILE"
+          node ./bin/cxops.js git verify-pr --body "$PR_BODY_FILE"
+          node ./bin/cxops.js git verify-head "$PR_HEAD_SHA"
+          node ./bin/cxops.js git preflight --base "$GITHUB_BASE_REF"
+
+      - name: Verify agent definitions
+        run: python3 verify_agents.py

@@ -34,5 +34,6 @@ Authoritative skill for the Senior QA and Evaluation Engineer. Governs determini
   * Pinpoint the exact failing file path and line number.
   * Construct a minimal reproducible test case.
   * Deliver concrete root-cause analysis and remediation instructions to the developer.
-- Deliverable:
+- Deliverable & GitHub PR Handoff:
   * Author TEST_REPORT.md documenting test pass/fail ratios, coverage metrics, and compiler diagnostic logs.
+  * When verifying a GitHub Pull Request, post exact test counts and exit codes onto the PR thread via `cxops git pr-comment --agent @qa_engineer --to @code_reviewer`.

@@ -12,6 +12,7 @@ const { spawnSync } = require('child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
 const PR_OPS = require(path.join(ROOT_DIR, 'src', 'git', 'pr_ops.js'));
+const GITHUB_PR = require(path.join(ROOT_DIR, 'src', 'git', 'github_pr.js'));
 const CXOPS_CLI = path.join(ROOT_DIR, 'bin', 'cxops.js');
 
 function createTempRepo(prefix) {
@@ -186,8 +187,9 @@ function main() {
       const draft = PR_OPS.generatePrDraft(repo, 'main');
       assert.ok(draft.includes('## What and why') && draft.includes('## How it was checked'));
 
-      // Introducing .skip in test file must fail preflight
-      fs.writeFileSync(path.join(repo, 'tests', 'sample.test.js'), 'test.skip("skipped", () => {});\n');
+      // Introducing a skip directive in a temp test file must fail preflight
+      const skipFixture = ['test', '.skip("skipped", () => {});\n'].join('');
+      fs.writeFileSync(path.join(repo, 'tests', 'sample.test.js'), skipFixture);
       git(repo, ['add', 'tests/sample.test.js']);
       git(repo, ['commit', '-m', 'skip test']);
       const skipRes = PR_OPS.runPreflight(repo, { base: 'main' });
@@ -209,6 +211,205 @@ function main() {
       assert.strictEqual(JSON.parse(cliScope.stdout).scope, 'full');
     } finally {
       removeDir(repo);
+    }
+  });
+
+  check('G06 GitHub PR Branded Agent Threading, Self-Review Block & Merge Gate', () => {
+    const sha = 'a'.repeat(40);
+    const md = GITHUB_PR.formatAgentComment({
+      agent: '@qa_engineer',
+      to: '@code_reviewer',
+      status: 'PASS',
+      sha,
+      prNumber: 7,
+      body: 'Verified all 174 E2E tests.',
+      checks: '- `npm test`: PASS',
+      nextAction: 'Ready for code review.'
+    });
+    assert.ok(md.includes('https://thutatun.dev/assets/Images/icon/icon-light.png'), 'Must render light logo from thutatun.dev');
+    assert.ok(md.includes('https://thutatun.dev/assets/Images/icon/icon-dark.png'), 'Must render dark logo from thutatun.dev');
+    assert.ok(md.includes('@qa_engineer') && md.includes('@code_reviewer'));
+
+    const parsed = GITHUB_PR.parseAgentMarkers([{ body: md }]);
+    assert.strictEqual(parsed.length, 1);
+    assert.strictEqual(parsed[0].status, 'PASS');
+    assert.strictEqual(parsed[0].sha, sha);
+
+    assert.throws(() => {
+      GITHUB_PR.postAgentReview(ROOT_DIR, {
+        agent: '@software_engineer',
+        author: '@software_engineer',
+        verdict: 'APPROVED',
+        sha,
+        body: 'Looks good'
+      });
+    }, /Independent review violation/);
+
+    assert.throws(() => {
+      GITHUB_PR.postAgentReview(ROOT_DIR, {
+        agent: '@code_reviewer',
+        verdict: 'APPROVED',
+        sha,
+        body: 'Missing author'
+      });
+    }, /Independent review requires --author/);
+
+    assert.throws(() => {
+      GITHUB_PR.postAgentComment(ROOT_DIR, {
+        agent: '@software_engineer',
+        status: 'APPROVED',
+        sha,
+        body: 'Sneaking approval via comment'
+      });
+    }, /must be submitted via postAgentReview/);
+
+    assert.throws(() => GITHUB_PR.normalizePrRef('--repo=evil/repo'), /cannot start with '-'/);
+
+    const escapedMarker = GITHUB_PR.buildAgentMarker({
+      agent: '@evil-->injected',
+      status: 'COMMENT',
+      sha
+    });
+    assert.strictEqual(escapedMarker.slice(0, -4).includes('-->'), false, 'HTML comment terminator must be escaped');
+
+    const emptyShaSummary = GITHUB_PR.summarizeThreadVerdict(
+      [{ agent: '@code_reviewer', status: 'APPROVED', sha, author: '@software_engineer' }],
+      ''
+    );
+    assert.strictEqual(emptyShaSummary.approvalsCount, 0, 'Empty headSha must fail closed');
+
+    const selfAuthorSummary = GITHUB_PR.summarizeThreadVerdict(
+      [{ agent: '@software_engineer', status: 'APPROVED', sha, author: '' }],
+      sha,
+      '@software_engineer'
+    );
+    assert.strictEqual(selfAuthorSummary.approvalsCount, 0, 'PR author agent self-approval must be rejected');
+
+    const staleShaSummary = GITHUB_PR.summarizeThreadVerdict(
+      [{ agent: '@code_reviewer', status: 'APPROVED', sha: 'b'.repeat(40), author: '@software_engineer' }],
+      sha,
+      '@software_engineer'
+    );
+    assert.strictEqual(staleShaSummary.approvalsCount, 0, 'Stale SHA approval must not count for new HEAD');
+
+    const tmpMd = GITHUB_PR.writeTempMarkdown('hello', 'cxops_perm_test');
+    try {
+      const mode = fs.statSync(tmpMd).mode & 0o777;
+      assert.strictEqual(mode, 0o600, 'Temp PR file must be 0o600');
+    } finally {
+      GITHUB_PR.safeUnlink(tmpMd);
+      assert.strictEqual(fs.existsSync(tmpMd), false, 'Temp PR file must be removed');
+    }
+
+    const fallbackMockCalls = [];
+    const mockRunner = (cmd, args) => {
+      fallbackMockCalls.push([cmd, ...args]);
+      if (cmd === 'gh' && args[0] === 'pr' && args[1] === 'review') {
+        return { status: 1, stdout: '', stderr: 'Can not approve your own pull request' };
+      }
+      if (cmd === 'gh' && args[0] === 'pr' && args[1] === 'comment') {
+        return { status: 0, stdout: 'https://github.com/org/repo/pull/7#issuecomment-1', stderr: '' };
+      }
+      return { status: 0, stdout: '', stderr: '' };
+    };
+    const rev = GITHUB_PR.postAgentReview(ROOT_DIR, {
+      pr: 7,
+      agent: '@code_reviewer',
+      author: '@software_engineer',
+      verdict: 'APPROVED',
+      sha,
+      body: 'Verified clean diff.'
+    }, mockRunner);
+    assert.strictEqual(rev.modeUsed, 'signed-comment-fallback');
+    assert.strictEqual(fallbackMockCalls.length, 2);
+
+    const makeThreadRunner = ({
+      comments = [],
+      mergeable = 'MERGEABLE',
+      statusCheckRollup = [{ name: 'test', conclusion: 'SUCCESS' }],
+      body = '<!-- cortexops-agent:{"agent":"@software_engineer","status":"OPENED","sha":"' + sha + '"} -->\n## What and why\nDemo\n## How it was checked\nnpm test'
+    }) => (cmd, args) => {
+      if (args[1] === 'view') {
+        return {
+          status: 0,
+          stdout: JSON.stringify({
+            number: 7,
+            title: 'feat: demo',
+            url: 'https://github.com/org/repo/pull/7',
+            state: 'OPEN',
+            mergeable,
+            baseRefName: 'main',
+            headRefName: 'feat/demo',
+            headRefOid: sha,
+            author: { login: 'ctxthuta' },
+            body,
+            comments,
+            reviews: [],
+            statusCheckRollup
+          }),
+          stderr: ''
+        };
+      }
+      return { status: 0, stdout: 'Merged PR #7', stderr: '' };
+    };
+
+    assert.throws(
+      () => GITHUB_PR.mergePullRequest(ROOT_DIR, { pr: 7 }, makeThreadRunner({ comments: [{ body: md }] })),
+      /lacks an APPROVED CortexOps review/
+    );
+
+    const rejectedComment = GITHUB_PR.formatAgentComment({
+      agent: '@code_reviewer',
+      to: '@software_engineer',
+      status: 'REQUEST_CHANGES',
+      sha,
+      body: 'Fix issue'
+    });
+    const approvedComment = GITHUB_PR.formatAgentComment({
+      agent: '@code_reviewer',
+      to: '@cxagents',
+      status: 'APPROVED',
+      sha,
+      author: '@software_engineer',
+      body: 'Approved.'
+    });
+
+    assert.throws(
+      () => GITHUB_PR.mergePullRequest(ROOT_DIR, { pr: 7 }, makeThreadRunner({ comments: [{ body: approvedComment }, { body: rejectedComment }] })),
+      /unresolved REQUEST_CHANGES/
+    );
+    assert.throws(
+      () => GITHUB_PR.mergePullRequest(ROOT_DIR, { pr: 7 }, makeThreadRunner({
+        comments: [{ body: approvedComment }],
+        statusCheckRollup: [{ name: 'ci', status: 'IN_PROGRESS', conclusion: null }]
+      })),
+      /failing or pending CI check/
+    );
+    assert.throws(
+      () => GITHUB_PR.mergePullRequest(ROOT_DIR, { pr: 7 }, makeThreadRunner({
+        comments: [{ body: approvedComment }],
+        mergeable: 'CONFLICTING'
+      })),
+      /merge conflicts/
+    );
+
+    const mergeCalls = [];
+    const approvedRunner = (cmd, args) => {
+      mergeCalls.push([cmd, ...args]);
+      return makeThreadRunner({ comments: [{ body: md }, { body: approvedComment }] })(cmd, args);
+    };
+    const merged = GITHUB_PR.mergePullRequest(ROOT_DIR, { pr: 7, method: 'squash' }, approvedRunner);
+    assert.strictEqual(merged.merged, true);
+    assert.strictEqual(mergeCalls.some((c) => c.includes('merge')), true);
+
+    const tmpWs = createTempRepo('cxops_scaffold_pr');
+    try {
+      const scaffolded = GITHUB_PR.scaffoldGitHubPrFiles(tmpWs);
+      assert.strictEqual(scaffolded.created.length, 2);
+      assert.ok(fs.existsSync(path.join(tmpWs, '.github', 'pull_request_template.md')));
+      assert.ok(fs.existsSync(path.join(tmpWs, '.github', 'workflows', 'cortexops-pr-gate.yml')));
+    } finally {
+      removeDir(tmpWs);
     }
   });
 

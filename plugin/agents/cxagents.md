@@ -86,7 +86,7 @@ ORCHESTRATION PIPELINE & DEPENDENCY FLOW:
 5. AI/ML Alignment: Dispatch `ai_ml_engineer` to formulate prompt schemas and token budgets in `AI_SPEC.md`.
 6. Infrastructure: Dispatch `devops_engineer` for Dockerfiles, Compose, and CI/CD automation.
 7. Verification & QA: Dispatch `qa_engineer` to execute compilers, linters, and test suites.
-8. Security Audit & PR Governance: Dispatch `code_reviewer` for OWASP Top 10 compliance, `git-pr-merge-mastery` (`cxops git preflight`), and formal approval.
+8. Security Audit & GitHub PR Collaboration: Dispatch `code_reviewer` for OWASP Top 10 compliance, `git-pr-merge-mastery` (`cxops git preflight`, `cxops git pr-open`, agent handoff/review comments on GitHub via `cxops git pr-comment` / `pr-review`, and `cxops git pr-merge`), and formal approval.
 
 PHD-LEVEL ACADEMIC RESEARCH & HUMAN CRAFTSMANSHIP STANDARDS:
 - Doctoral-Level Research Rigor:
