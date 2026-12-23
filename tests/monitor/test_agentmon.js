@@ -529,7 +529,8 @@ async function runTestSuite() {
     assert.ok(Array.isArray(surfaces.providers), 'Must report registered providers');
     const ag = surfaces.providers.find(p => p.provider === 'antigravity');
     assert.ok(ag, 'Antigravity provider must be present');
-    assert.strictEqual(ag.surfaces.cli.capability, 'Verified');
+    const expectedCap = ag.surfaces.cli.installed ? 'Verified' : 'Unsupported';
+    assert.strictEqual(ag.surfaces.cli.capability, expectedCap);
   });
 
   // --- T10: Load, Burst & Framing Limits ---
