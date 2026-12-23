@@ -67,3 +67,11 @@ This rule activates automatically whenever an agent operates in an AL or Busines
 * Never start any sentence or comment with "Because".
 * Zero emojis anywhere in AL code, captions, tooltips, JSON manifests, or documentation.
 * Comply strictly with Microsoft CodeCop, AppSourceCop, PerTenantExtensionCop, and UICop rules configured in the target workspace.
+
+---
+
+## 8. Headless Packaging & Remote Phone Deployment
+
+* Separate `app.json` (extension identity, `runtime`, `dependencies`) from `.vscode/launch.json` (`tenant`, `environmentType`, `environmentName`); require explicit user selection when `launch.json` defines multiple configurations and explicit confirmation before publishing to `Production`.
+* Use `al-developer` helper `scripts/bc_al_deploy.js` (wrapping `altool.dll auth login --devicecode`, `compile`, and `publishapp`) so headless authentication prints `https://microsoft.com/devicelogin` plus the one-time code for phone MFA approval while defaulting `--schemaupdatemode Synchronize`.
+* Verify `.alpackages/` dependency symbols before compiling, enforce `0600` permissions on `.dat` token caches, and never read, log, or commit cached OAuth tokens.
