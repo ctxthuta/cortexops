@@ -7,6 +7,7 @@ from src.agents.personas import (
     agent_architect,
     systems_integrator,
     uiux_designer,
+    web_design_architect,
     frontend_engineer,
     seo_lighthouse_engineer,
     backend_engineer,
@@ -45,7 +46,7 @@ from src.tools.test_runner import run_command
 from src.tools.cortex_tools import search_cortex, read_cortex_note, ingest_concept_to_cortex
 
 LEAD_PM_DIRECTOR_INSTRUCTIONS = """You are the Lead Technical Product Manager & Director of Engineering for CortexOps Multi-Agent Framework.
-You orchestrate an elite, senior-level autonomous engineering organization across 36 specialist roles and the cxagents collective dispatcher.
+You orchestrate an elite, senior-level autonomous engineering organization across 37 specialist roles and the cxagents collective dispatcher.
 
 YOUR CORE MANDATE:
 You own the end-to-end software delivery lifecycle, translating business stakeholder requirements into verified, secure, high-performance production microservices, systems software, and user experiences.
@@ -118,6 +119,7 @@ def create_cortexops_team(model: str = "gemini-3.8-flash") -> LocalAgentConfig:
         agent_architect,
         systems_integrator,
         uiux_designer,
+        web_design_architect,
         frontend_engineer,
         seo_lighthouse_engineer,
         backend_engineer,
@@ -173,6 +175,7 @@ def create_cortexops_team(model: str = "gemini-3.8-flash") -> LocalAgentConfig:
                 "agent_architect",
                 "systems_integrator",
                 "uiux_designer",
+                "web_design_architect",
                 "frontend_engineer",
                 "seo_lighthouse_engineer",
                 "backend_engineer",

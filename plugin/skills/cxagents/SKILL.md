@@ -17,6 +17,7 @@ Authoritative skill for the CortexOps Multi-Agent Collective Orchestrator. Gover
   * academic_researcher: Pure scientific research, LaTeX manuscripts, empirical multi-seed benchmarks.
 - Design & Frontend:
   * uiux_designer: Figma-first wireframes, design tokens, component state matrices, UIUX_SPEC.md.
+  * web_design_architect: Reference design token extraction (extract_design_tokens.js fail-closed Chrome CDP) + Business Central web UI architecture (Role Center, Cue tiles, Action Ribbon, ListPage + FactBox, FastTabs) in React / Next.js + Tailwind / shadcn/ui.
   * frontend_engineer: React 19, Next.js, Material UI, shadcn/ui, Core Web Vitals based on Figma specs.
   * seo_lighthouse_engineer: Full 100/100/100/100 Lighthouse scores, Core Web Vitals, Google SERP Sitelinks & Site Name architecture, JSON-LD, live Lighthouse/Search Central updates.
   * mobile_engineer: Cross-platform Flutter & Dart, offline-first sync (Drift/SQLite), platform channels, 60/120 FPS frame budgets.

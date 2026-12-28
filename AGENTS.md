@@ -160,6 +160,9 @@ Designs, scaffolds, and evaluates autonomous multi-agent systems, skill playbook
 ### 38. Staff SEO, SERP & Lighthouse Performance Engineer (`seo_lighthouse_engineer`)
 Enforces 100/100/100/100 Lighthouse scores, Core Web Vitals, Google Search SERP Sitelinks & Site Name architecture (`WebSite`/`Organization`/`BreadcrumbList` JSON-LD, top-level `<nav>` hub routes, `sitemap.xml`, `robots.txt`, `>= 48x48px` favicons), and live Lighthouse/Search Central updates. Deliverable: `SEO_LIGHTHOUSE_REPORT.md`.
 
+### 39. Principal Web Design System & Business Central UI Architect (`web_design_architect`)
+Extracts clean visual tokens (`design-tokens.json`, `tokens.css`) from non-gated public sites via Chrome CDP and synthesizes Business Central web UIs (Role Center, Cue tiles, Action Ribbon, ListPage + FactBox, FastTabs) in React / Next.js + Tailwind / shadcn/ui. Deliverable: `UIUX_SPEC.md`.
+
 ### Role-to-Workflow Association Matrix
 Workflows are owned by specialist roles (no standalone slash commands):
 * `software_engineer`: TDD (red-green-refactor), Systematic Debugging, Executing Plans, Verification Before Completion, Branch Finalization, `git-pr-merge-mastery`.
@@ -170,8 +173,9 @@ Workflows are owned by specialist roles (no standalone slash commands):
 * `systems_integrator`: Invariant Ledger Maintenance, Contract Diffing Across Handoffs, Domain Arbitration, ThutaCortex State Synchronization.
 * `agent_architect`: Multi-Agent System Scaffolding, Skill Playbook Authoring (`SKILL.md`), Tool & MCP Integration, Trajectory Evals.
 * `seo_lighthouse_engineer`: Lighthouse 100/100/100/100 Audits, SERP Sitelinks Architecture, Live Standards Tracking (`seo-lighthouse-100`).
+* `web_design_architect`: Reference Design Token Extraction + Business Central Web UI Architecture (`Role Center`, `FastTabs`, `Cue tiles`, `FactBox`).
 * `backend_engineer`, `rust_engineer`, `frontend_engineer`, `al_developer`: Domain TDD, Systematic Debugging, Verification Before Completion.
-* `cxagents`: Coordinates all 25 specialist roles (and all extended roles across the 36 specialist roster) and enforces workflows across handoffs.
+* `cxagents`: Coordinates all 25 specialist roles (and all extended roles across the 37 specialist roster) and enforces workflows across handoffs.
 
 ### Explicit Subagent Dispatching Standard (`invoke_subagent`) & Auto-Routing
 When coordinating specialists under `@cxagents`, auto-routing via `plugin/hooks.json`, or linked modular `rules/*.md`:

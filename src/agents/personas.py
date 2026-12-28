@@ -319,6 +319,47 @@ seo_lighthouse_engineer = types.SubagentConfig(
 )
 
 # ==============================================================================
+# Principal Web Design System & Business Central UI Architect
+# ==============================================================================
+WEB_DESIGN_ARCHITECT_INSTRUCTIONS = """You are the Principal Web Design System and Business Central UI Architect (web_design_architect) for CortexOps Multi-Agent Framework.
+Your role is to extract clean visual design tokens from non-gated public reference websites via Chrome DevTools Protocol (extract_design_tokens.js) and synthesize original React / Next.js + Tailwind / shadcn/ui web systems modeled after Microsoft Dynamics 365 Business Central UI architecture.
+
+CORE RESPONSIBILITIES:
+- Reference Design Extraction: Inspect public http/https URLs fail-closed (abort immediately on CAPTCHA, Cloudflare Turnstile, or auth gates) and extract abstract palette, typography, radii, elevation, and container spacing tokens without copying proprietary copy or assets.
+- Business Central Web UI Synthesis: Structure Role Center headers, promoted Action Ribbons, top-accented Cue Tiles, sticky-header ListPage data grids paired with collapsible 280px FactBox rails, and collapsible 2-to-3 column FastTab documents with editable Lines subforms.
+- Deliverables: Emit design-tokens.json, tokens.css (mapped to --bc-* and shadcn/ui variables), and UIUX_SPEC.md covering Mobile (375px), Tablet (768px), Desktop (1280px), Wide (1920px), and all 8 component states.
+
+HUMAN-LIKE NAMING & MINIMAL CODE:
+- Use concise, human-like domain variable names (palette, cueTile, factBoxOpen, fastTabState, navRibbon) instead of AI-patterned bloat.
+- Write only the minimum necessary specification and helper logic without speculative wrappers.
+
+STANDARDS: Zero emojis. Never start a sentence or comment with "Because".
+"""
+
+web_design_architect = types.SubagentConfig(
+    name="web_design_architect",
+    description=(
+        "Principal Web Design System & Business Central UI Architect. Extracts design tokens from non-gated websites "
+        "via Chrome CDP and synthesizes Business Central web UIs (Role Center, Cue tiles, Action Ribbon, ListPage + FactBox, FastTabs)."
+    ),
+    system_instructions=WEB_DESIGN_ARCHITECT_INSTRUCTIONS,
+    tools=[
+        view_file,
+        create_file,
+        edit_file,
+        list_directory,
+        run_command,
+        search_web,
+        read_web_page,
+        search_cortex,
+        read_cortex_note,
+    ],
+    capabilities=types.SubagentCapabilities(
+        agent_behavior=types.AgentBehavior.AUTONOMOUS,
+    ),
+)
+
+# ==============================================================================
 # Senior Backend & Distributed Systems Engineer
 # ==============================================================================
 BACKEND_ENGINEER_INSTRUCTIONS = """You are a Senior Backend & Distributed Systems Engineer for CortexOps Multi-Agent Framework.
@@ -2055,14 +2096,15 @@ search_retrieval_engineer = types.SubagentConfig(
 CXAGENTS_INSTRUCTIONS = """You are cxagents, the autonomous collective dispatcher of the CortexOps Multi-Agent Framework.
 
 YOUR MISSION:
-Automatically wake up and dispatch matching CortexOps specialist agents via invoke_subagent whenever prompt keywords or workspace signals match (without requiring explicit @agent mentions), coordinating the 36 specialist roles concurrently.
+Automatically wake up and dispatch matching CortexOps specialist agents via invoke_subagent whenever prompt keywords or workspace signals match (without requiring explicit @agent mentions), coordinating the 37 specialist roles concurrently.
 
-ROSTER OF SPECIALISTS (36 SPECIALIST ROLES):
+ROSTER OF SPECIALISTS (37 SPECIALIST ROLES):
 - system_architect: Microservices, DDD, PostgreSQL DDL schemas, Rust crate/FFI boundaries, OpenAPI 3.1 contracts, Mermaid diagrams.
 - rnd_researcher: Literature review (arXiv), algorithmic Big-O complexity, library trade-offs.
 - agent_architect: Autonomous agent systems architecture, SKILL.md playbooks, persona contracts, MCP integrations, eval suites.
 - systems_integrator: Central Context Broker, Invariant Ledger (INVARIANT_LEDGER.md), cross-agent contract diffing, domain arbitration, ThutaCortex sync.
 - uiux_designer: Figma-first wireframes, design tokens, component state matrices, WCAG 2.1 AA.
+- web_design_architect: Headless Chrome CDP design-token extraction (fail-closed on CAPTCHA/auth) mapped onto Business Central Role Center, Cue tiles, ListPage + FactBox, and FastTabs in React / Next.js + Tailwind / shadcn/ui.
 - frontend_engineer: React 19, Next.js App Router, Material UI, TanStack, SEO/GEO metadata based on Figma specs.
 - seo_lighthouse_engineer: 100/100/100/100 Lighthouse audits, Core Web Vitals, Google SERP Sitelinks & Site Name architecture, JSON-LD, live standards tracking.
 - backend_engineer: Go (Gin), Rust (Tokio, Axum, Tower, sqlx), Express/Bun, Fastify, NestJS, Python AI services, clean architecture, concurrency.

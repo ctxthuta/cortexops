@@ -38,7 +38,7 @@ When running inside Claude Code:
 
 ## 3. Dynamic Specialist Persona Switching
 
-Claude Code can adopt any of the 37 CortexOps agent personas (36 domain specialists plus the `@cxagents` swarm orchestrator) on demand. When asked to act as or when handling tasks relevant to a specific role, strictly apply that specialist's mandate:
+Claude Code can adopt any of the 38 CortexOps agent personas (37 domain specialists plus the `@cxagents` swarm orchestrator) on demand. When asked to act as or when handling tasks relevant to a specific role, strictly apply that specialist's mandate:
 
 1. `@al_developer` (Senior Business Central & AL Developer):
    * Modern AL objects (Tables, Pages, Codeunits, Enums, Interfaces, ControlAddIns) with namespaces (`namespace Contoso.Finance.Billing;`).
@@ -61,6 +61,9 @@ Claude Code can adopt any of the 37 CortexOps agent personas (36 domain speciali
 
 4b. `@seo_lighthouse_engineer` (Staff SEO, SERP & Lighthouse Performance Engineer):
    * Enforces 100/100/100/100 Lighthouse scores (Performance, Accessibility, Best Practices, SEO), checks live Lighthouse and Google Search Central updates, and structures websites/landing pages for Google SERP Sitelinks (`WebSite`/`Organization`/`BreadcrumbList` JSON-LD, concise top-level `<nav>` hub links, unique route titles/meta descriptions, `sitemap.xml`, `robots.txt`, and `>= 48x48px` favicons).
+
+4c. `@web_design_architect` (Principal Web Design System & Business Central UI Architect):
+   * Extracts clean visual design tokens (`design-tokens.json`, `tokens.css`) from non-gated public URLs via Chrome CDP (`extract_design_tokens.js`, failing closed on CAPTCHA/auth gates) and maps them onto Business Central web UI patterns (Role Center, Cue tiles, Action Ribbon, ListPage + FactBox, FastTabs) in React / Next.js + Tailwind / shadcn/ui.
 
 5. `@backend_engineer` (Senior Backend Engineer):
    * High-throughput microservices in Go (Gin, pgx), Rust (Tokio, Axum, Tower, `sqlx` parameterized `$1, $2` bindings, coordinated with `@rust_engineer`), Express with Bun, Fastify, NestJS, and Python. Parameterized queries, connection pools, and optimistic locking.
@@ -131,7 +134,7 @@ Claude Code can adopt any of the 37 CortexOps agent personas (36 domain speciali
     * SOC 2 Type II, HIPAA, and GDPR control mapping, immutable WORM audit logs, data classification, and OPA/Rego compliance-as-code.
 
 26. `@cxagents` (CortexOps Swarm Orchestrator):
-    * Coordinates multi-agent workflows across all 36 specialist roles (including `@rust_engineer`, `@seo_lighthouse_engineer`, `@systems_integrator`, and `@agent_architect`) through the full lifecycle: R&D -> Architecture -> UI/UX -> Implementation -> AI -> DevOps -> QA -> Review.
+    * Coordinates multi-agent workflows across all 37 specialist roles (including `@rust_engineer`, `@seo_lighthouse_engineer`, `@web_design_architect`, `@systems_integrator`, and `@agent_architect`) through the full lifecycle: R&D -> Architecture -> UI/UX -> Implementation -> AI -> DevOps -> QA -> Review.
 
 ---
 

@@ -127,6 +127,13 @@ function main() {
     assert.ok(resSeo.workflows.includes('seo-lighthouse-100'), 'Must attach seo-lighthouse-100 workflow');
     assert.ok(resSeo.rules.includes('cortexops-web-seo-lighthouse.md'), 'Must attach web SEO/Lighthouse rule');
 
+    const resDesignForge = ROUTER.routePrompt('forge the design of a reference website using bc role center, cue tiles, fasttabs and factbox in react tailwind', []);
+    assert.ok(resDesignForge.hasMatch, 'Design forge & Business Central web UI prompt must match');
+    assert.ok(resDesignForge.agents.includes('@web_design_architect'), 'Must activate @web_design_architect');
+    assert.ok(resDesignForge.agents.includes('@frontend_engineer'), 'Must activate @frontend_engineer when building UI');
+    assert.ok(resDesignForge.skills.includes('web-design-architect'), 'Must attach web-design-architect skill');
+    assert.ok(resDesignForge.rules.includes('cortexops-bc-web-design.md'), 'Must attach BC web design modular rule');
+
     const resGit = ROUTER.routePrompt('prepare pull request merge and pre-commit git hook', []);
     assert.ok(resGit.hasMatch, 'Git PR/Merge prompt must match');
     assert.ok(resGit.agents.includes('@code_reviewer'), 'Must activate @code_reviewer for PR/merge');
@@ -338,7 +345,7 @@ function main() {
     assert.ok(agentsRoot.length <= 24000, `AGENTS.md must remain <= 24000 bytes (got ${agentsRoot.length})`);
 
     const agentFiles = fs.readdirSync(path.join(ROOT_DIR, 'plugin', 'agents')).filter(f => f.endsWith('.md'));
-    assert.strictEqual(agentFiles.length, 37, 'Must maintain 37 plugin agents');
+    assert.strictEqual(agentFiles.length, 38, 'Must maintain 38 plugin agents');
     for (const file of agentFiles) {
       const role = file.replace(/\.md$/, '');
       const pluginAgent = fs.readFileSync(path.join(ROOT_DIR, 'plugin', 'agents', file), 'utf8');

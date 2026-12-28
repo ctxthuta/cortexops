@@ -52,6 +52,7 @@ ALL_SPECIALIST_ROLES: tuple[str, ...] = (
     "systems_integrator",
     "system_architect",
     "uiux_designer",
+    "web_design_architect",
 )
 
 ALL_ROLES: tuple[str, ...] = tuple(sorted((*ALL_SPECIALIST_ROLES, ORCHESTRATOR_ROLE)))

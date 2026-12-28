@@ -263,6 +263,39 @@ const ROUTE_REGISTRY = [
         guidance: 'Follow frontend-ui-engineering, codebase-design, code-simplification, and seo-lighthouse-100 (100/100/100/100 Lighthouse + Google SERP Sitelinks); avoid generic AI styling.'
     },
     {
+        id: 'web_design_architect',
+        label: 'Web Design Extraction & Business Central UI Architecture',
+        promptPatterns: [
+            { label: 'forge design', regex: /\bforge\s+(?:the\s+)?(?:design|ui|layout|website|system)\b/i },
+            { label: 'extract design', regex: /\bextract\s+(?:the\s+)?(?:design|tokens|palette|typography|styles)\b/i },
+            { label: 'design tokens', regex: /\bdesign\s+tokens?\b/i },
+            { label: 'reference website', regex: /\breference\s+web\s*site\b/i },
+            { label: 'bc design/ui', regex: /\bbc(?:'s)?\s+(?:design|ui|web\s*ui|architecture|shell)\b/i },
+            { label: 'role center', regex: /\brole\s*center\b/i },
+            { label: 'fasttab', regex: /\bfast\s*tabs?\b/i },
+            { label: 'factbox', regex: /\bfact\s*box(?:es)?\b/i },
+            { label: 'cue tile', regex: /\bcue\s*tiles?\b/i },
+            { label: 'action ribbon', regex: /\b(?:promoted\s+)?action\s+ribbon\b/i },
+            { label: 'listpage', regex: /\blist\s*page\b/i },
+            { label: 'web design architect', regex: /\bweb\s*design\s*architect\b/i }
+        ],
+        agents: ['@web_design_architect'],
+        resolveExtraAgents(promptText) {
+            const extra = [];
+            if (/\b(?:build|create|implement|generate|react|next\.?js|tailwind|shadcn|component|page|app|system)\b/i.test(promptText)) {
+                extra.push('@frontend_engineer');
+            }
+            if (/\b(?:figma|wireframe|mockups?)\b/i.test(promptText)) {
+                extra.push('@uiux_designer');
+            }
+            return extra;
+        },
+        skills: ['web-design-architect'],
+        workflows: ['codebase-design', 'source-driven-development'],
+        rules: ['cortexops-auto-dispatch.md', 'cortexops-bc-web-design.md'],
+        guidance: 'Extract only abstract visual primitives (palette, typography, radii, shadows, layout geometry) fail-closed from public non-gated URLs via extract_design_tokens.js, map tokens onto Business Central web UI patterns (Role Center, Cue tiles, Action Ribbon, ListPage + FactBox, FastTabs), and target React / Next.js + Tailwind / shadcn/ui.'
+    },
+    {
         id: 'seo_lighthouse',
         label: 'SEO, SERP Sitelinks & Lighthouse 100',
         promptPatterns: [

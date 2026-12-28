@@ -140,7 +140,7 @@ function detectCortexOps() {
         installed: true,
         version,
         capability: 'Verified',
-        specialist_count: 37
+        specialist_count: 38
       }
     }
   };

@@ -11,11 +11,12 @@ Integrated with the [ThutaCortex](file:///home/lenovo/Documents/ThutaCortex) sec
 ```text
 [Lead Technical Product Manager & Engineering Director] (Root Agent)
   │
-  ├── [Collective Swarm Orchestrator (@cxagents)]                      ── Multi-agent collective swarm orchestrator (36 specialists)
+  ├── [Collective Swarm Orchestrator (@cxagents)]                      ── Multi-agent collective swarm orchestrator (37 specialists)
   ├── [Principal Academic Researcher (@academic_researcher)]           ── Literature synthesis, experiment design, story-arc manuscripts
   ├── [Staff R&D Research Engineer (@rnd_researcher)]                  ── Academic search (arXiv), PDF analysis, web blogs
   ├── [Principal Systems Architect (@system_architect)]                ── Microservices, DDD, PostgreSQL DDL, Rust crate/FFI ABI contracts
   ├── [Senior UI/UX Engineer & Technologist (@uiux_designer)]          ── Wireframes, design tokens, Figma maps, WCAG AA
+  ├── [Principal Web Design Architect (@web_design_architect)]         ── Reference token extraction + Business Central web UI (Role Center, FastTabs, FactBox)
   ├── [Senior Frontend Engineer (@frontend_engineer)]                  ── Next.js, Material UI, TanStack, shadcn, SEO/GEO
   ├── [Staff SEO & Lighthouse Engineer (@seo_lighthouse_engineer)]     ── 100/100/100/100 Lighthouse, SERP Sitelinks, JSON-LD, live standards
   ├── [Senior Mobile Application Engineer (@mobile_engineer)]          ── Flutter & Dart, offline-first sync (Drift/Isar), platform channels
@@ -245,6 +246,7 @@ CortexOps automatically alerts and activates specialist agents, modular rules, a
 
 * **Frontend & UI Prompts** (`"fix the front end"`, `"fix the UI"`, `"react"`, `"tailwind"`): Automatically activates `@frontend_engineer` (and `@uiux_designer` on layout/wireframe terms) with anti-AI-aesthetic design scales and `code-simplification`.
 * **Web, Landing Page, SEO & Lighthouse Prompts** (`"landing page"`, `"website"`, `"seo"`, `"lighthouse"`, `"sitelinks"`): Automatically activates `@seo_lighthouse_engineer` (and `@frontend_engineer`) with `seo-lighthouse-100` and `cortexops-web-seo-lighthouse.md` to target 100/100/100/100 Lighthouse scores, Google SERP Sitelinks architecture, and live standards updates.
+* **Reference Design Extraction & Business Central Web UI** (`"forge design"`, `"design tokens"`, `"role center"`, `"fasttab"`, `"factbox"`, `"cue tile"`): Automatically activates `@web_design_architect` (and `@frontend_engineer`) with `web-design-architect` (`extract_design_tokens.js`) and `cortexops-bc-web-design.md` to synthesize clean React / Next.js + Tailwind / shadcn/ui designs.
 * **Git, Pull Request & Merge Prompts** (`"pull request"`, `"merge"`, `"rebase"`, `"git hook"`, `"pr template"`): Automatically activates `@code_reviewer`, `@devops_engineer`, and `@software_engineer` with `git-pr-merge-mastery` and `cortexops-git-pr-governance.md`.
 * **Backend & Database Prompts** (`"database"`, `"MySQL"`, `"PostgreSQL"`, `"API"`, `"backend"`): Automatically activates `@database_engineer` and `@backend_engineer` with parameterized query rules, index verification, and boundary validation.
 * **Business Central AL Auto-Detection** (`app.json`, `*.al`, `.alpackages/`, `"AL extension"`, `"AO project"`): Automatically recognizes AL workspaces, activates `@al_developer`, and links `cortexops-al-clean-code.md` (modern namespaces, `[EventSubscriber]`, `SetLoadFields`, zero unnecessary `ToolTip`s, zero unrequested fallbacks).
@@ -310,7 +312,7 @@ cxops monitor --no-color --no-motion
 
 ### Mode A: Native Antigravity Subagents (No External API Key Required)
 When working inside Google Antigravity (IDE or CLI):
-- All 37 agents (36 specialists plus `@cxagents`) are loaded globally via the linked plugin (`~/.gemini/config/plugins/cortexops`) and locally in `.agents/`.
+- All 38 agents (37 specialists plus `@cxagents`) are loaded globally via the linked plugin (`~/.gemini/config/plugins/cortexops`) and locally in `.agents/`.
 - Subagents execute directly through Antigravity's authenticated session.
 - Mention individual specialists directly (`@rust_engineer`, `@backend_engineer`, `@system_architect`, `@code_reviewer`), or mention `@cxagents` to mobilize the entire relevant team concurrently.
 
@@ -386,7 +388,7 @@ Execute commands via `./cx [command]` (Linux/macOS) or `.\cx.ps1 [command]` (Win
 # Continuously monitor session telemetry (auto-refresh)
 ./cx watch
 
-# Verify all 37 declarative subagents and plugin link
+# Verify all 38 declarative subagents and plugin link
 ./cx verify
 
 # Run Git/PR preflight, inspect merge-base scope, or open/collaborate on GitHub PRs
