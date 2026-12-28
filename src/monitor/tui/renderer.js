@@ -102,6 +102,7 @@ const ROLE_THEMES = {
   frontend_engineer: { color: 'brightGreen', bold: false },
   seo_lighthouse_engineer: { color: 'brightGreen', bold: true },
   uiux_designer: { color: 'brightYellow', bold: false },
+  web_design_architect: { color: 'brightCyan', bold: true },
   mobile_engineer: { color: 'brightCyan', bold: false },
   al_developer: { color: 'brightBlue', bold: false },
 

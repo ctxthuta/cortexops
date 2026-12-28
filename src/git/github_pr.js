@@ -49,7 +49,8 @@ const AGENT_DISPLAY_NAMES = {
   synthetic_data_engineer: 'Synthetic Data Engineer',
   system_architect: 'System Architect',
   systems_integrator: 'Systems Integrator',
-  uiux_designer: 'UI/UX Designer'
+  uiux_designer: 'UI/UX Designer',
+  web_design_architect: 'Web Design Architect'
 };
 
 const VALID_STATUSES = new Set([
