@@ -102,6 +102,13 @@ class CdpClient {
     this.pending = new Map();
   }
 
+  _rejectPending(err) {
+    for (const entry of this.pending.values()) {
+      entry.reject(err);
+    }
+    this.pending.clear();
+  }
+
   async connect() {
     await new Promise((resolve, reject) => {
       const onOpen = () => {
@@ -118,6 +125,14 @@ class CdpClient {
       };
       this.ws.addEventListener('open', onOpen);
       this.ws.addEventListener('error', onError);
+    });
+
+    this.ws.addEventListener('close', () => {
+      this._rejectPending(new Error('CDP socket closed unexpectedly'));
+    });
+
+    this.ws.addEventListener('error', () => {
+      this._rejectPending(new Error('CDP socket error'));
     });
 
     this.ws.addEventListener('message', (event) => {
@@ -152,10 +167,7 @@ class CdpClient {
   }
 
   close() {
-    for (const entry of this.pending.values()) {
-      entry.reject(new Error('CDP connection closed'));
-    }
-    this.pending.clear();
+    this._rejectPending(new Error('CDP connection closed'));
     try {
       this.ws.close();
     } catch {
@@ -164,7 +176,7 @@ class CdpClient {
   }
 }
 
-async function launchChromeBrowser(chromeBin, userDataDir) {
+function launchChromeBrowser(chromeBin, userDataDir) {
   const proc = spawn(
     chromeBin,
     [
@@ -179,11 +191,16 @@ async function launchChromeBrowser(chromeBin, userDataDir) {
     { stdio: ['ignore', 'ignore', 'pipe'] }
   );
 
-  const wsUrl = await new Promise((resolve, reject) => {
+  const wsUrlPromise = new Promise((resolve, reject) => {
     let stderrBuf = '';
     const timer = setTimeout(() => {
       reject(new Error('Timed out waiting for headless Chrome DevTools endpoint'));
     }, 15000);
+
+    proc.on('error', (err) => {
+      clearTimeout(timer);
+      reject(new Error(`Failed to spawn headless Chrome: ${err.message}`));
+    });
 
     proc.stderr.on('data', (chunk) => {
       stderrBuf += chunk.toString('utf8');
@@ -200,7 +217,7 @@ async function launchChromeBrowser(chromeBin, userDataDir) {
     });
   });
 
-  return { proc, wsUrl };
+  return { proc, wsUrlPromise };
 }
 
 const IN_PAGE_EXTRACT_SCRIPT = `(() => {
@@ -324,9 +341,10 @@ async function extractRemoteTokens(targetUrl) {
   let cdp;
 
   try {
-    const launched = await launchChromeBrowser(chromeBin, tmpDir);
+    const launched = launchChromeBrowser(chromeBin, tmpDir);
     proc = launched.proc;
-    cdp = new CdpClient(launched.wsUrl);
+    const wsUrl = await launched.wsUrlPromise;
+    cdp = new CdpClient(wsUrl);
     await cdp.connect();
 
     const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
@@ -345,10 +363,10 @@ async function extractRemoteTokens(targetUrl) {
     for (let attempt = 0; attempt < 25; attempt++) {
       const stateRes = await cdp.send(
         'Runtime.evaluate',
-        { expression: 'document.readyState', returnByValue: true },
+        { expression: "location.href !== 'about:blank' && document.readyState === 'complete'", returnByValue: true },
         sessionId
       );
-      if (stateRes.result && stateRes.result.value === 'complete') {
+      if (stateRes.result && stateRes.result.value === true) {
         break;
       }
       await new Promise((r) => setTimeout(r, 300));
@@ -391,12 +409,14 @@ async function extractRemoteTokens(targetUrl) {
     if (cdp) {
       cdp.close();
     }
-    if (proc && !proc.killed) {
+    if (proc && proc.exitCode === null && proc.signalCode === null) {
       proc.kill('SIGTERM');
       await new Promise((resolve) => {
         const killTimer = setTimeout(() => {
           try {
-            proc.kill('SIGKILL');
+            if (proc.exitCode === null && proc.signalCode === null) {
+              proc.kill('SIGKILL');
+            }
           } catch {
             // Ignore errors if Chrome already exited.
           }
@@ -518,8 +538,19 @@ function buildDesignSystem(sourceLabel, rawExtract, overrides = {}) {
   return tokens;
 }
 
+function sanitizeCssValue(raw, fallback) {
+  if (!raw || typeof raw !== 'string') {
+    return fallback;
+  }
+  const cleaned = raw.replace(/[\r\n{};]/g, '').replace(/\/\*/g, '').trim();
+  return cleaned || fallback;
+}
+
 function renderTokensCss(tokens) {
   const p = tokens.palette;
+  const safeFont = sanitizeCssValue(tokens.typography.fontFamily, '"Segoe UI", "Inter", system-ui, sans-serif');
+  const safeMono = sanitizeCssValue(tokens.typography.monoFamily, '"JetBrains Mono", "Cascadia Code", monospace');
+  const safeShadow = sanitizeCssValue(tokens.elevation.surfaceShadow, '0 1px 3px rgba(15, 23, 42, 0.08)');
   return [
     ':root {',
     `  --bc-bg: ${p.background};`,
@@ -533,13 +564,13 @@ function renderTokensCss(tokens) {
     `  --bc-success: ${p.success};`,
     `  --bc-warning: ${p.warning};`,
     `  --bc-danger: ${p.danger};`,
-    `  --bc-font-sans: ${tokens.typography.fontFamily};`,
-    `  --bc-font-mono: ${tokens.typography.monoFamily};`,
+    `  --bc-font-sans: ${safeFont};`,
+    `  --bc-font-mono: ${safeMono};`,
     `  --bc-radius-card: ${tokens.radii.card};`,
     `  --bc-radius-control: ${tokens.radii.button};`,
     `  --bc-row-height: ${tokens.spacing.rowDensityHeight};`,
     `  --bc-header-height: ${tokens.spacing.topHeaderHeight};`,
-    `  --bc-shadow-surface: ${tokens.elevation.surfaceShadow};`,
+    `  --bc-shadow-surface: ${safeShadow};`,
     '',
     '  /* shadcn/ui semantic aliases */',
     '  --background: var(--bc-bg);',
